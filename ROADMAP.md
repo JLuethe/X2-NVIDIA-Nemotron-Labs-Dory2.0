@@ -2,7 +2,9 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**Start with Phase 1.** Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
+**11 of 80 tasks complete.** Phase 1 is complete. Next, measure HVX utilization and DMA overhead in Phase 2.
+
+Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
 ## Phase 1 — Validate the custom kernel
 
@@ -17,7 +19,7 @@ Before optimizing, compare outputs and saved states with an independent recurren
 - [x] 7. Validate FP16 intermediate accuracy, including input rounding. [Exactly representable inputs](results/rect/types.txt) are the first control. [Results](results/phase1/)
 - [x] 8. Test multi-turn conversation state preservation and reset. [Results](results/phase1/)
 - [x] 9. Verify unsupported tensor shapes fall back correctly, including the resulting CPU outputs. [Results](results/phase1/)
-- [ ] 10. Run continuous inference for one hour and report failures, drift, temperatures and throughput.
+- [x] 10. Run continuous inference for one hour and report failures, drift, temperatures and throughput. [Results](results/phase1/#one-hour-stability-test)
 
 ## Phase 2 — Optimize the 64 × 32 Hexagon kernel
 

@@ -40,6 +40,21 @@ For `len("otter")`, BF16 always gave the correct answer of 5. Fast gave 4 at thr
 
 For the rectangular build, both two-turn code-word conversations succeeded at every loop count (8/8). A fresh conversation answered NONE each time (4/4). The client replayed chat history with prompt caching disabled. Persistent server cache restoration remains untested.
 
+## One-hour stability test
+
+On December 22, 2026, the [two-loop test](../../scripts/soak.py) completed **9,573 requests in 3,600.1 seconds** with zero request failures and zero changes from each prompt's first answer. The rectangular Hexagon build produced 28,719 completion tokens, averaging 7.98 completion tokens per second including prompt processing and HTTP overhead.
+
+| Elapsed minutes | Requests in interval | Completion tokens/s | Highest sampled system temperature |
+|---|---:|---:|---:|
+| 0–15 | 2,374 | 7.91 | 86.9 °C |
+| 15–30 | 2,400 | 8.00 | 55.6 °C |
+| 30–45 | 2,402 | 8.01 | 61.7 °C |
+| 45–60 | 2,397 | 7.99 | 62.5 °C |
+
+The [sample log](hour.jsonl) contains the first request and one checkpoint per minute for 60 minutes. Each temperature is the hottest readable system sensor at that instant. The CPU was also running the BF16 comparison at the start, so the readings cannot be attributed to the NPU alone.
+
+The server cycled through four short prompts in a single slot. One answer was consistently wrong. It returned `74.` for the last three characters of `AC-174`. The test measures repeatability under this workload. Long conversations and simultaneous users remain untested.
+
 ## Reproduce
 
 Use the [Hexagon setup](../../HEXAGON.md) and [rectangular build](../../kernels/README.md). The tests ran with external power on the Zenbook A16, kernel revision c392419 and llama.cpp c7a2009584dce855eb7dece379010e89f1ceb521. See [GGUF hashes](sha256.txt).
@@ -53,4 +68,4 @@ python scripts/phase1.py rect
 python scripts/soak.py
 ```
 
-The Python tests start private loopback servers on temporary ports. Results go to `.local/phase1/`. The hour test repeats the four prompts at two loops. It logs cumulative request failures, changes from the first response per prompt, completion tokens per wall second including prefill, and the hottest readable system thermal zone at each sample. That reading can include CPU heat. The start overlapped the BF16 checks. Only a complete run counts toward task 10.
+The Python tests start private loopback servers on temporary ports. Results go to `.local/phase1/`. The hour test repeats the four prompts at two loops. It logs cumulative request failures, changes from the first response per prompt, completion tokens per wall second including prefill, and the hottest readable system thermal zone at each sample. That reading can include CPU heat. The start overlapped the BF16 checks.

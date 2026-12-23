@@ -14,16 +14,17 @@ The [2.52 GB mixed-precision GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotr
 |---|---|
 | [Kernel arithmetic](results/rect/errors.csv) | All 34 cases passed. Maximum absolute state error was below 0.0000004. |
 | [Phase 1 validation](results/phase1/) | 1,915 stress tests, eight FP16 rounding checks and two CPU fallback checks passed. |
+| [One-hour stability](results/phase1/#one-hour-stability-test) | 9,573 requests at two loops. No failures or changes in repeated answers across four short prompts. |
 | [New prompts](results/phase1/answers.json) | Both X2 builds scored 11/16, with different misses. BF16 scored 12/16. |
 | [Hexagon execution](results/rect/trace-example.txt) | 408 rectangular update records in the two-loop probe including warm-up. |
 | [Answer comparison](results/rect/summary.json) | All 48 answers matched the previous build. Both missed the same one-loop question. |
 | [Speed comparison](kernels/README.md) | Median inference time fell from 872 to 752 ms at one loop and from 1,301 to 1,121 ms at two loops. |
 
-The timing test used 128 input tokens and 16 generated tokens. The original 48 answers came from 12 prompts at four loop counts. The new set adds four prompts at the same loop counts. Longer conversations, sustained speed and accuracy on unseen tasks are still open.
+The timing test used 128 input tokens and 16 generated tokens. The original 48 answers came from 12 prompts at four loop counts. The new set adds four prompts at the same loop counts. Longer conversations, sustained long-form generation speed and accuracy on unseen tasks are still open.
 
 ## Engineering plan
 
-[Follow all 80 tasks across eight phases](ROADMAP.md). Next, finish the one-hour stability test and investigate the differing Python answers. Use the [408 kernel timings](results/phase2/) to guide HVX and DMA profiling. The later phases cover mixed precision, loop-aware calibration, inference policies and a 400-task evaluation.
+[Follow all 80 tasks across eight phases](ROADMAP.md). Phase 1 is complete. Next, investigate the differing Python answers at three and four loops. Use the [408 kernel timings](results/phase2/) to guide HVX and DMA profiling. The later phases cover mixed precision, loop-aware calibration, inference policies and a 400-task evaluation.
 
 ## Try it locally
 
