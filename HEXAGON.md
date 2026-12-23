@@ -2,6 +2,10 @@
 
 The [experimental 64 × 32 HVX path](kernels/) now runs the gated delta update on the NPU. This page documents the original control build unless stated otherwise.
 
+## Opt-in HMX and HVX preview
+
+The [preview build and results](results/v05/) use Select Q5/Q6 and a custom FastRPC allocator. The launcher selects padded HMX for eligible prompts and HVX for recurrent decode. It also caches learned loop projections. The standard installer alone does not build this preview. See the [operator error measurements](results/v05/#raw-operator-times-in-microseconds) before using the HMX path.
+
 ## First results
 
 On the 48 GB Zenbook A16 the custom GGUF produced the same answer text on Oryon and Hexagon for all 48 requests. The two devices made the same mistake at one loop, returning `snapdragon` for `print('snapdragon'[:4])`. Both returned `snap` at higher loop counts. The test used four host threads, thinking off, per-loop caches and the v81 build with link-time optimization disabled. All eight servers exited cleanly.

@@ -1,6 +1,6 @@
 # Experimental Dory X2 runtime
 
-These tests use the v0.2 Select GGUF, per-loop KV, four host threads, a 64-token microbatch, the private PRIME allocator and the v0.4 fused graph on a Snapdragon X2. The installed default and public GGUF files are unchanged.
+These tests use the [v0.2 Select Q5/Q6](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/Dory2.0-4B-X2-Select-Q5-Q6-v0.2.gguf) GGUF installed by `./install.sh --mixed`, per-loop KV, four host threads, a 64-token microbatch, the private PRIME allocator and the v0.4 fused graph on a Snapdragon X2. The installed default and public GGUF files are unchanged.
 
 ## Short on-device results
 

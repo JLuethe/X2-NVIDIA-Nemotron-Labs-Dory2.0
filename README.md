@@ -2,7 +2,9 @@
 
 [![Dory loops through 24 shared layers up to four times. The Snapdragon X2 build shrinks from 8.24 GB to 2.52 GB. The original roadmap shows the 64 × 32 recurrent state.](social/dory-snapdragon-x2.png)](social/dory-snapdragon-x2.png)
 
-**[X2 runtime preview](results/v05/)** · Four-loop generation reached 14.80 tokens/s in a short matched Select test. Try `./dory --x2-preview 4` on a prepared checkout.
+**[X2 runtime preview](results/v05/)** · Four-loop generation rose from 13.19 to 14.80 tokens/s (+12.2%) with the same [v0.2 Select Q5/Q6](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/Dory2.0-4B-X2-Select-Q5-Q6-v0.2.gguf) weights. The short test used 32 prompt tokens and eight generated tokens. HMX accelerates longer prompt processing and HVX handles recurrent decode.
+
+After the [preview build](results/v05/#reproduction-on-this-x2), run `./dory --x2-preview 4`. HMX exceeded the original numerical tolerance in state tests, so the preview stays opt-in.
 
 [Previous X2 decode results](results/v04/hexagon.md) · Four-loop generation reached 13.21 tokens/s on a short v0.2 Select test. The default runtime is unchanged.
 
