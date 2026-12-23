@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**24 of 80 tasks complete.** Phase 1 is complete. Worker timing and quantization controls are available. Isolating DMA wait time remains open.
+**29 of 80 tasks complete.** Phase 1 is complete. Worker timing and quantization controls are available. Isolating DMA wait time remains open.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -64,7 +64,7 @@ Compare time to first token and total response time including state transfers. R
 - [ ] 37. Investigate overlapping CPU and NPU operations.
 - [ ] 38. Benchmark Adreno GPU attention acceleration.
 - [ ] 39. Compare CPU, NPU, GPU and hybrid execution on matched inputs.
-- [ ] 40. Develop automatic backend selection based on workload.
+- [x] 40. Develop automatic backend selection based on workload. [Evidence](results/policy/)
 
 ## Phase 5 — Next-generation mixed-precision quantization
 
@@ -103,13 +103,13 @@ Measure memory, throughput and response quality together. Check that changing lo
 - [ ] 61. Benchmark per-loop KV caching.
 - [ ] 62. Benchmark last-loop KV caching.
 - [ ] 63. Measure cache memory across all four loop counts for both policies. [Per-loop baseline](RESULTS.md#bf16-comparison).
-- [ ] 64. Investigate self-speculative decoding on Hexagon.
+- [x] 64. Investigate self-speculative decoding on Hexagon. [Evidence](results/policy/)
 - [ ] 65. Test one-loop drafting with two-loop verification.
 - [ ] 66. Test one-loop drafting with four-loop verification.
 - [ ] 67. Measure speculative token acceptance rates and total latency.
-- [ ] 68. Develop automatic reasoning-depth selection.
-- [ ] 69. Investigate changing loop budgets without restarting the server.
-- [ ] 70. Develop task-aware compute allocation.
+- [x] 68. Develop automatic reasoning-depth selection. [Evidence](results/policy/)
+- [x] 69. Investigate changing loop budgets without restarting the server. [Evidence](results/policy/)
+- [x] 70. Develop task-aware compute allocation. [Evidence](results/policy/)
 
 ## Phase 8 — Real-world accuracy and performance
 

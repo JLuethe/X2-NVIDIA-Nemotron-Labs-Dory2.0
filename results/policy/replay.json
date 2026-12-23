@@ -1,0 +1,178 @@
+{
+  "fixed": {
+    "cpu-1": {
+      "solved": 11,
+      "seconds": 7.362,
+      "seconds_per_correct": 0.6693
+    },
+    "cpu-2": {
+      "solved": 12,
+      "seconds": 8.3549,
+      "seconds_per_correct": 0.6962
+    },
+    "cpu-3": {
+      "solved": 12,
+      "seconds": 10.2488,
+      "seconds_per_correct": 0.8541
+    },
+    "cpu-4": {
+      "solved": 12,
+      "seconds": 14.6003,
+      "seconds_per_correct": 1.2167
+    },
+    "rect-1": {
+      "solved": 11,
+      "seconds": 3.5183,
+      "seconds_per_correct": 0.3198
+    },
+    "rect-2": {
+      "solved": 12,
+      "seconds": 5.1012,
+      "seconds_per_correct": 0.4251
+    },
+    "rect-3": {
+      "solved": 12,
+      "seconds": 6.8184,
+      "seconds_per_correct": 0.5682
+    },
+    "rect-4": {
+      "solved": 12,
+      "seconds": 8.4499,
+      "seconds_per_correct": 0.7042
+    }
+  },
+  "routed": [
+    {
+      "id": "addition",
+      "loops": 2,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 598.22,
+        "rect": 396.98
+      },
+      "correct": true,
+      "seconds": 0.3706
+    },
+    {
+      "id": "product",
+      "loops": 2,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 598.22,
+        "rect": 396.98
+      },
+      "correct": true,
+      "seconds": 0.3714
+    },
+    {
+      "id": "change",
+      "loops": 2,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 598.22,
+        "rect": 396.98
+      },
+      "correct": true,
+      "seconds": 0.3864
+    },
+    {
+      "id": "code",
+      "loops": 2,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 598.22,
+        "rect": 396.98
+      },
+      "correct": true,
+      "seconds": 0.3769
+    },
+    {
+      "id": "slice",
+      "loops": 2,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 598.22,
+        "rect": 396.98
+      },
+      "correct": true,
+      "seconds": 0.3926
+    },
+    {
+      "id": "sort",
+      "loops": 1,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 565.96,
+        "rect": 268.58
+      },
+      "correct": true,
+      "seconds": 0.4634
+    },
+    {
+      "id": "lookup",
+      "loops": 1,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 565.96,
+        "rect": 268.58
+      },
+      "correct": true,
+      "seconds": 0.2371
+    },
+    {
+      "id": "extract",
+      "loops": 1,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 565.96,
+        "rect": 268.58
+      },
+      "correct": true,
+      "seconds": 0.2651
+    },
+    {
+      "id": "missing",
+      "loops": 1,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 565.96,
+        "rect": 268.58
+      },
+      "correct": true,
+      "seconds": 0.2312
+    },
+    {
+      "id": "format",
+      "loops": 1,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 565.96,
+        "rect": 268.58
+      },
+      "correct": true,
+      "seconds": 0.3701
+    },
+    {
+      "id": "copy",
+      "loops": 1,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 565.96,
+        "rect": 268.58
+      },
+      "correct": true,
+      "seconds": 0.3681
+    },
+    {
+      "id": "case",
+      "loops": 1,
+      "backend": "rect",
+      "estimated_ms": {
+        "cpu": 565.96,
+        "rect": 268.58
+      },
+      "correct": true,
+      "seconds": 0.2391
+    }
+  ]
+}
