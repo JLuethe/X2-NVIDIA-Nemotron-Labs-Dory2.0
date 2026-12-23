@@ -3,7 +3,7 @@
 import hashlib
 import json
 import re
-import shutil
+import sys
 from pathlib import Path
 
 import gguf
@@ -13,9 +13,49 @@ root = Path(".local/study")
 paths = [root / f"im-{k}.gguf" for k in range(1, 5)]
 
 
-def tensors(path, mode="r"):
-    reader = gguf.GGUFReader(str(path), mode)
-    return {t.name: t.data for t in reader.tensors}
+def tensors(path):
+    reader = gguf.GGUFReader(str(path))
+    result = {}
+    invalid = []
+    for t in reader.tensors:
+        if t.name.endswith((".stats", ".in_sum")):
+            if not np.isfinite(t.data).all():
+                invalid.append(t.name)
+            continue
+        if (
+            not t.name.endswith((".counts", ".in_sum2"))
+            or not np.isfinite(t.data).all()
+            or np.any(t.data < 0)
+        ):
+            raise ValueError(t.name)
+        result[t.name] = t.data
+    return result, invalid
+
+
+def write(path, tensors_by_name):
+    first = gguf.GGUFReader(str(paths[0]))
+    tmp = path.with_suffix(".tmp.gguf")
+    writer = gguf.GGUFWriter(tmp, "imatrix")
+    writer.add_string("general.type", "imatrix")
+    for key in ("imatrix.chunk_size", "imatrix.chunk_count"):
+        if key in first.fields:
+            writer.add_uint32(key, int(first.fields[key].contents()))
+    if "imatrix.datasets" in first.fields:
+        writer.add_array(
+            "imatrix.datasets", first.fields["imatrix.datasets"].contents()
+        )
+    for name, data in tensors_by_name.items():
+        writer.add_tensor(name, np.array(data, dtype=np.float32, copy=True))
+    writer.write_header_to_file()
+    writer.write_kv_data_to_file()
+    writer.write_tensors_to_file()
+    writer.close()
+    actual, _ = tensors(tmp)
+    if actual.keys() != tensors_by_name.keys() or any(
+        not np.array_equal(a, tensors_by_name[k]) for k, a in actual.items()
+    ):
+        raise ValueError("round trip failed")
+    return tmp.replace(path)
 
 
 def sha(path):
@@ -23,12 +63,32 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-sources = [tensors(path) for path in paths]
-if not sources[0] or any(s.keys() != sources[0].keys() for s in sources):
+first, invalid = tensors(paths[0])
+baseline = write(root / "conventional-im.gguf", first)
+if sys.argv[1:] == ["--baseline"]:
+    rows = {key: int(x.item()) for key, x in first.items() if key.endswith(".counts")}
+    if (
+        len(rows) != 308
+        or set(rows.values()) != {384}
+        or any(key.removesuffix(".counts") + ".in_sum2" not in first for key in rows)
+    ):
+        raise ValueError("unexpected pilot coverage")
+    print(
+        json.dumps(
+            {
+                "raw_sha256": sha(paths[0]),
+                "clean_sha256": sha(baseline),
+                "nonfinite_optional": invalid,
+                "observations": rows,
+            },
+            indent=2,
+        )
+    )
+    sys.exit()
+sources = [first] + [tensors(path)[0] for path in paths[1:]]
+if not first or any(s.keys() != first.keys() for s in sources):
     raise ValueError("Mismatched tensor sets")
-out = root / "combined.tmp.gguf"
-shutil.copyfile(paths[0], out)
-target = tensors(out, "r+")
+target = {name: data.copy() for name, data in first.items()}
 counts = {}
 shared = set()
 fixed = set()
@@ -60,10 +120,7 @@ for key in target:
         raise ValueError("normalization mismatch")
 if not shared or not fixed or len(counts) * 2 != len(target):
     raise ValueError("unhandled statistics")
-for data in target.values():
-    if hasattr(data, "flush"):
-        data.flush()
-out = out.replace(root / "combined.gguf")
+out = write(root / "combined.gguf", target)
 report = {
     "source_sha256": [sha(p) for p in paths],
     "combined_sha256": sha(out),

@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**32 of 80 tasks complete.** Phase 1 is complete. Worker timing, the compact kernel and nine local quantization builds are available. The [calibration pilot](calibration/) is in progress. New full-model HTP comparisons are blocked by FastRPC allocation failures. Operator tests remain available.
+**33 of 80 tasks complete.** Phase 1 is complete. Worker timing, the compact kernel and nine local quantization builds are available. The [calibration pilot](calibration/) is in progress. New full-model HTP comparisons are blocked by FastRPC allocation failures. Operator tests remain available.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -86,7 +86,7 @@ Start every build from the same verified BF16 checkpoint. Record tensor exceptio
 Does sharing the calibration budget across loop counts improve fidelity at the same file size? Hold the input token budget and tensor layout constant to isolate calibration effects.
 
 - [x] 51. Build a diverse calibration dataset with no evaluation overlap. [Evidence](calibration/)
-- [ ] 52. Generate a one-loop importance matrix.
+- [x] 52. Generate a one-loop importance matrix. [Evidence](results/phase6/)
 - [ ] 53. Generate a two-loop importance matrix.
 - [ ] 54. Generate a three-loop importance matrix.
 - [ ] 55. Generate a four-loop importance matrix.
