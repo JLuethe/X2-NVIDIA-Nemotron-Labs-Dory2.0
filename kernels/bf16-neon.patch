@@ -1,0 +1,31 @@
+--- a/vec.cpp
++++ b/vec.cpp
+@@ -145,7 +145,27 @@
+     int i = 0;
+     ggml_float sumf = 0;
+ 
+-#if defined(__AVX512BF16__)
++#if defined(__aarch64__) && defined(__ARM_NEON)
++    // Widen BF16 exactly. Sum FP32 products in double precision as in the
++    // scalar reference, using independent pairs before the final reduction.
++    float64x2_t acc[4] = {};
++    for (; i + 8 <= n; i += 8) {
++        uint16x8_t a, b;
++        __builtin_memcpy(&a, x + i, sizeof(a));
++        __builtin_memcpy(&b, y + i, sizeof(b));
++        const float32x4_t lo = vmulq_f32(
++            vreinterpretq_f32_u32(vshll_n_u16(vget_low_u16(a), 16)),
++            vreinterpretq_f32_u32(vshll_n_u16(vget_low_u16(b), 16)));
++        const float32x4_t hi = vmulq_f32(
++            vreinterpretq_f32_u32(vshll_high_n_u16(a, 16)),
++            vreinterpretq_f32_u32(vshll_high_n_u16(b, 16)));
++        acc[0] = vaddq_f64(acc[0], vcvt_f64_f32(vget_low_f32(lo)));
++        acc[1] = vaddq_f64(acc[1], vcvt_high_f64_f32(lo));
++        acc[2] = vaddq_f64(acc[2], vcvt_f64_f32(vget_low_f32(hi)));
++        acc[3] = vaddq_f64(acc[3], vcvt_high_f64_f32(hi));
++    }
++    sumf = vaddvq_f64(vaddq_f64(vaddq_f64(acc[0], acc[1]), vaddq_f64(acc[2], acc[3])));
++#elif defined(__AVX512BF16__)
+     __m512 c1 = _mm512_setzero_ps();
+     __m512 c2 = _mm512_setzero_ps();
+     for (; i + 64 <= n; i += 64) {

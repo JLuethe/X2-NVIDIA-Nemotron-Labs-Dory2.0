@@ -1,0 +1,89 @@
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -22,6 +22,25 @@
+ #include <stdexcept>
+ #include <string>
+ #include <unordered_map>
++#include <mutex>
++
++// Isolated single-sequence Dory worker. Keep the inactive graph together
++// with its scheduler, so its tensor assignments and arena remain valid.
++// The side table keeps the pinned binary context ABI unchanged.
++namespace {
++struct dory_slot {
++    ggml_backend_sched_ptr scheduler;
++    std::array<llm_graph_result_ptr, 2> graphs;
++    llm_graph_result * active = nullptr;
++    bool decoding = false;
++};
++std::mutex dory_slots_mutex;
++std::unordered_map<llama_context *, dory_slot> dory_slots;
++void dory_drop_slot(llama_context * ctx) {
++    std::lock_guard<std::mutex> lock(dory_slots_mutex);
++    dory_slots.erase(ctx);
++}
++}
+ 
+ //
+ // llama_context
+@@ -619,6 +638,8 @@
+ llama_context::~llama_context() {
+     // wait for any pending asynchronous copies into the output buffers before they are freed
+     synchronize();
++
++    dory_drop_slot(this);
+ 
+     // when training, ggml_opt allocates extra buffers through the scheduler, so the sizes no longer match the expectation
+     if (!model.no_alloc() && !opt_ctx) {
+@@ -1801,6 +1822,32 @@
+         return nullptr;
+     }
+ 
++    const bool dual = !graph_reuse_disable && !opt_ctx && !sched_params_cur.parallel &&
++            model.arch == LLM_ARCH_DORY2 && cparams.n_seq_max == 1 && getenv("DORY_DUAL_GRAPH");
++    if (dual) {
++        const bool decode = ubatch.n_tokens == 1;
++        std::lock_guard<std::mutex> lock(dory_slots_mutex);
++        auto & slot = dory_slots[this];
++        if (slot.decoding != decode) {
++            ggml_backend_sched_synchronize(sched.get());
++            if (!slot.scheduler) {
++                slot.scheduler.reset(ggml_backend_sched_new(backend_ptrs.data(), backend_buft.data(),
++                    backend_ptrs.size(), sched_params_cur.max_nodes, false, sched_params_cur.op_offload));
++                if (!slot.scheduler) {
++                    ret = GGML_STATUS_ALLOC_FAILED;
++                    return nullptr;
++                }
++                ggml_backend_sched_set_copy_callback(slot.scheduler.get(), sched_copy_experts, this);
++                ggml_backend_sched_set_realloc_callback(slot.scheduler.get(), sched_graph_realloc, this);
++                for (auto & graph : slot.graphs) graph = std::make_unique<llm_graph_result>(graph_max_nodes());
++            }
++            std::swap(sched, slot.scheduler);
++            std::swap(gf_res_prev, slot.graphs);
++            std::swap(gf_res_prev_active, slot.active);
++            slot.decoding = decode;
++        }
++    }
++
+     auto * res = get_gf_res_prev();
+     auto * gf  = res->get_gf();
+ 
+@@ -1808,7 +1855,9 @@
+     // in order to correctly reuse a graph, it's full topology has to be uniquely determined by these parameters
+     const auto gparams = graph_params(res, ubatch, mctx, gtype);
+ 
+-    if (!graph_reuse_disable && gf_res_prev_active == res && res->can_reuse(gparams)) {
++    const bool hit = !graph_reuse_disable && gf_res_prev_active == res && res->can_reuse(gparams);
++    if (dual) LLAMA_LOG_DEBUG("Dory graph tokens=%u hit=%d\n", unsigned(ubatch.n_tokens), int(hit));
++    if (hit) {
+         //LLAMA_LOG_DEBUG("%s: reusing previous graph\n", __func__);
+ 
+         n_reused++;
+@@ -2973,6 +3022,7 @@
+         LLAMA_LOG_DEBUG("%s: making n_tokens a multiple of n_seqs - n_tokens = %u, n_seqs = %u, n_outputs = %u\n", __func__, n_tokens, n_seqs, n_outputs);
+     }
+ 
++    dory_drop_slot(this);
+     ggml_backend_sched_reset(sched.get());
+ 
+     // when the scheduler is reset, we cannot reuse old graphs, so we reset the previous graph results

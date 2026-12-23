@@ -15,7 +15,14 @@ parser.add_argument("--glu", action="store_true")
 parser.add_argument("--learned", action="store_true")
 parser.add_argument("--views", action="store_true")
 parser.add_argument("--resident", action="store_true")
+parser.add_argument("--static", action="store_true")
+parser.add_argument("--fold", action="store_true")
 args = parser.parse_args()
+if args.fold:
+    args.static = True
+if args.static:
+    if args.resident: parser.error("Choose one table lifetime")
+    args.views = True
 if args.resident:
     args.views = True
 if args.views:
@@ -37,6 +44,10 @@ if args.views:
     out = root / ".local/v05/views"
 if args.resident:
     out = root / ".local/v06/resident"
+if args.static:
+    out = root / ".local/v07/static"
+if args.fold:
+    out = root / ".local/v07/fold"
 dest = out / "src/models/dory2.cpp"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_bytes(src.read_bytes())
@@ -53,6 +64,11 @@ if args.views:
     patches.append("views")
 if args.resident:
     patches.append("resident")
+if args.static:
+    (out/"src/llama-model.cpp").write_bytes((src.parents[1]/"llama-model.cpp").read_bytes())
+    patches.append("static")
+if args.fold:
+    patches.append("fold")
 for patch in patches:
     subprocess.run(["git", "apply", "--no-index", str(root / "kernels" / (patch + ".patch"))],
                    cwd=out, check=True)
@@ -68,5 +84,13 @@ subprocess.run(["c++", *flags, "-I"+str(src.parent), "-c", str(override), "-o", 
                cwd=build, check=True)
 link = [x for x in shlex.split((cache / "link.txt").read_text()) if not x.startswith("-Wl,--dependency-file=")]
 link[link.index(str(unit.relative_to(build))+".o")] = str(obj)
+if args.fold:
+    link[link.index("CMakeFiles/llama.dir/llama-model.cpp.o")] = str(out.parent/"static/model.o")
+    link[link.index("CMakeFiles/llama.dir/llama-context.cpp.o")] = str(out.parent/"phases/context.o")
+elif args.static:
+    model_obj = out / "model.o"
+    subprocess.run(["c++", *flags, "-I"+str(src.parents[1]), "-c", str(out/"src/llama-model.cpp"), "-o", str(model_obj)],
+                   cwd=build, check=True)
+    link[link.index("CMakeFiles/llama.dir/llama-model.cpp.o")] = str(model_obj)
 link[link.index("-o")+1] = str(out / "libllama.so.1")
 subprocess.run(link, cwd=build, check=True)

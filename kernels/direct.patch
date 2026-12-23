@@ -1,0 +1,106 @@
+--- a/ggml/src/ggml-hexagon/htp/hvx-mm-kernels-tiled.h
++++ b/ggml/src/ggml-hexagon/htp/hvx-mm-kernels-tiled.h
+@@ -715,11 +715,13 @@
+     const HVX_Vector * restrict v_act
+ ) {
+     HVX_Vector v_sum = Q6_V_vzero();
++    HVX_Vector odd = Q6_V_vzero();
+     #pragma unroll
+-    for (int g = 0; g < 8; g++) {
++    for (int g = 0; g < 8; g+=2) {
+         v_sum = Q6_Vw_vrmpyacc_VwVbVb(v_sum, vptr[g], v_act[g]);
+-    }
+-    return v_sum;
++        odd = Q6_Vw_vrmpyacc_VwVbVb(odd, vptr[g+1], v_act[g+1]);
++    }
++    return Q6_Vw_vadd_VwVw(v_sum, odd);
+ }
+ 
+ static inline HVX_VectorPair accum_q8_0_32x2(
+@@ -843,15 +845,22 @@
+     HVX_Vector mask_0f = Q6_Vb_vsplat_R(0x0F);
+     HVX_Vector mask_03 = Q6_Vb_vsplat_R(0x03);
+ 
++    // Four independent integer chains before the two distinct half scales.
++    HVX_Vector odd_lo = Q6_V_vzero(), odd_hi = Q6_V_vzero();
+     #pragma unroll
+     for (int g = 0; g < 4; g++) {
+         HVX_Vector v_W_lo = unpack_q6_k_group(vptr, g,     mask_0f, mask_03, i32);
+         HVX_Vector v_W_hi = unpack_q6_k_group(vptr, g + 4, mask_0f, mask_03, i32);
++        if (g & 1) {
++            odd_lo = Q6_Vw_vrmpyacc_VwVbVb(odd_lo, v_W_lo, v_act[g]);
++            odd_hi = Q6_Vw_vrmpyacc_VwVbVb(odd_hi, v_W_hi, v_act[g + 4]);
++            continue;
++        }
+         v_sum_lo = Q6_Vw_vrmpyacc_VwVbVb(v_sum_lo, v_W_lo, v_act[g]);
+         v_sum_hi = Q6_Vw_vrmpyacc_VwVbVb(v_sum_hi, v_W_hi, v_act[g + 4]);
+     }
+ 
+-    return Q6_W_vcombine_VV(v_sum_hi, v_sum_lo);
++    return Q6_W_vcombine_VV(Q6_Vw_vadd_VwVw(v_sum_hi, odd_hi), Q6_Vw_vadd_VwVw(v_sum_lo, odd_lo));
+ }
+ 
+ static inline void accum_q6_k_32x2(
+@@ -1440,6 +1449,8 @@
+     HVX_Vector v_sum_float = Q6_V_vzero();
+ 
+     uint32_t n_k_tiles = n / 32;
++    // Pipeline Q5 sign-plane extraction across two K tiles.
++    #pragma clang loop unroll_count(2)
+     for (uint32_t kt = 0; kt < n_k_tiles; kt++) {
+         const HVX_Vector * restrict vptr = (const HVX_Vector *) (tile_ptr + kt * 768);
+         const HVX_Vector * restrict v_act = (const HVX_Vector *) (y_q + kt * 1152);
+--- a/ggml/src/ggml-hexagon/htp/matmul-hvx.c
++++ b/ggml/src/ggml-hexagon/htp/matmul-hvx.c
+@@ -236,18 +236,26 @@
+         return;
+     }
+ 
+-    const hvx_tiled_store_row_fn_t vec_store = mmctx->vtcm_scale ? hvx_tiled_store_row_f32_scale : hvx_tiled_store_row_f32_none;
++    // Bypass the FP32 staging pass when no per-row correction remains.
++    const bool direct = !bias && !mmctx->vtcm_scale && dst_elem_size == sizeof(__fp16);
++    const hvx_tiled_store_row_fn_t vec_store = direct ? mmctx->store_row : mmctx->vtcm_scale ? hvx_tiled_store_row_f32_scale : hvx_tiled_store_row_f32_none;
+ 
+     for (uint32_t ct = ct_start; ct < ct_end; ct++) {
+         const uint8_t * w_tile = (void *) dma_queue_pop(dma_q).dst;
+         const float * w_scale_ptr = mmctx->vtcm_scale ? (mmctx->vtcm_scale + (size_t) ct * mmctx->scale_ct_stride) : NULL;
+ 
+-        float * dst_ptr = &tmp[ct * 32 - src0_start_row];
++        void * dst_ptr = vtcm_dst_ptr + (ct * 32 - src0_start_row) * (direct ? sizeof(__fp16) : sizeof(float));
+         int valid_rows = (int)ne0 - (int)(ct * 32);
+         valid_rows = MIN(32, MAX(0, valid_rows));
+ 
+         htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_COMP, ct);
+-        mmctx->vec_dot_32x1(ne10, dst_ptr, w_tile, act_col, valid_rows, w_scale_ptr, vec_store);
++        if (direct && src0->type == HTP_TYPE_Q4_0 && ne10 == 12288) {
++            tiled_vec_dot_q4_0_32x1(12288, dst_ptr, w_tile, act_col, valid_rows, NULL, vec_store);
++        } else if (src0->type == HTP_TYPE_Q8_0 && ne10 == 3072 && ne0 == 131072) {
++            tiled_vec_dot_q8_0_32x1(3072, dst_ptr, w_tile, act_col, valid_rows, w_scale_ptr, vec_store);
++        } else {
++            mmctx->vec_dot_32x1(ne10, dst_ptr, w_tile, act_col, valid_rows, w_scale_ptr, vec_store);
++        }
+         htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_COMP, ct);
+ 
+         if (push_ct < ct_end) {
+@@ -269,7 +277,7 @@
+                 HVX_Vector v_sum = *(const HVX_UVector *) (tmp + c);
+                 store_row(vtcm_dst_ptr + (size_t) c * dst_elem_size, valid_c, v_sum, bias_in + (size_t) c * bias_elem_size);
+             }
+-        } else if (dst_elem_size != sizeof(float)) {
++        } else if (!direct && dst_elem_size != sizeof(float)) {
+             for (uint32_t c = 0; c < copy_cnt; c += 32) {
+                 const uint32_t valid_c = MIN(32u, copy_cnt - c);
+                 HVX_Vector v_sum = *(const HVX_UVector *) (tmp + c);
+@@ -359,7 +367,11 @@
+ 
+                 htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_COMP, ct);
+                 void * dst_ptr = vtcm_dst_ptr + (size_t) (ct - ct_start) * 32 * dst_elem_size;
+-                mmctx->vec_dot_32x1(ne10, dst_ptr, w_tile, act_data, valid_rows, w_scale_ptr, store_row);
++                if (src_w->type == HTP_TYPE_Q4_0 && ne10 == 3072 && !w_scale_base) {
++                    tiled_vec_dot_q4_0_32x1(3072, dst_ptr, w_tile, act_data, valid_rows, NULL, store_row);
++                } else {
++                    mmctx->vec_dot_32x1(ne10, dst_ptr, w_tile, act_data, valid_rows, w_scale_ptr, store_row);
++                }
+                 htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_COMP, ct);
+ 
+                 if (push_ct < ct_end) {

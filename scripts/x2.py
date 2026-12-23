@@ -64,24 +64,34 @@ if args.device == 'htp':
         if os.environ.get('DORY_NO_OP_OFFLOAD') == '1':
             params.append('--no-op-offload')
 graph = None
+v07 = {"rect-pack4-dma", "rect-direct-dma", "rect-pipeline-dma", "rect-decay-dma"}
+device_graphs = {"static", "dual", "phases", "fold"}
+table_graphs = {"learned", "views", "resident"} | device_graphs
+
 # A CPU retry must use the ordinary graph, even after a preview HTP failure.
 graph_mode = os.environ.get("DORY_GRAPH", "0") if rect else "0"
-if graph_mode not in ("0", "1", "features", "decode-features", "glu", "learned", "views", "resident"):
+if graph_mode not in ({"0", "1", "features", "decode-features", "glu"} | table_graphs):
     parser.error("Unknown DORY_GRAPH")
 if graph_mode != "0":
-    allowed = {"rect-glu-dma", "rect-square-dma", "rect-mv-dma", "rect-hmx-dma", "rect-meter-dma", "rect-meter-o3", "rect-meter-lto"} if graph_mode in ("glu", "learned", "views", "resident") else {"rect-last-dma"}
-    if not rect or htp.name not in allowed:
+    allowed = {"rect-glu-dma", "rect-square-dma", "rect-mv-dma", "rect-hmx-dma", "rect-meter-dma", "rect-meter-o3", "rect-meter-lto"} if graph_mode in ({"glu"} | table_graphs) else {"rect-last-dma"}
+    if not rect or htp.name not in (allowed | v07 if graph_mode in ("views", "static") else allowed):
         parser.error("DORY_GRAPH requires the matching HTP build")
     graph = ROOT / ".local/v04" / ("graph" if graph_mode == "1" else graph_mode) / "libllama.so.1"
-    if graph_mode in ("learned", "views", "resident"):
+    if graph_mode in table_graphs:
         if args.draft or model.resolve() != (ROOT / ".local/v02/mixed/select.gguf").resolve():
             parser.error("The learned table requires the Select model with no draft")
-        graph = ROOT / (".local/v06" if graph_mode == "resident" else ".local/v05") / graph_mode / "libllama.so.1"
-        table = ROOT / f".local/v05/constants/k{args.loops}.bin"
+        graph = ROOT / (".local/v07" if graph_mode in device_graphs else ".local/v06" if graph_mode == "resident" else ".local/v05") / graph_mode / "libllama.so.1"
+        table = ROOT / (".local/v07/folded" if graph_mode == "fold" else ".local/v05/constants") / f"k{args.loops}.bin"
         meta = json.loads(table.with_suffix(".json").read_text())
         if meta != dict(model=sha(model), depth=args.loops, digest=sha(table)):
             parser.error("Conditioning table does not match the model and loop count")
         env["DORY_CONDITION_FILE"] = str(table)
+    if graph_mode in device_graphs:
+        if args.low_memory:
+            parser.error("Device table requires full offload")
+        params.extend(["--fit", "off"])
+        if graph_mode in ("dual", "phases", "fold"):
+            env["DORY_DUAL_GRAPH"] = "1"
     if not graph.is_file():
         parser.error("Build the isolated Dory graph first")
     env["LD_LIBRARY_PATH"] = f"{graph.parent}:{env['LD_LIBRARY_PATH']}"
@@ -138,7 +148,7 @@ if args.draft:
 if args.low_memory:
     name += '-hybrid'
 log = Path(os.getenv('DORY_LOG', f'.local/{name}.log'))
-result = dict(model_sha256=meta["model"] if graph_mode in ("learned", "views", "resident") else sha(model), device=args.device, loops=args.loops, command=cmd, cases=[])
+result = dict(model_sha256=meta["model"] if graph_mode in table_graphs else sha(model), device=args.device, loops=args.loops, command=cmd, cases=[])
 if args.device == 'htp':
     if args.low_memory:
         result['offload'] = 'hybrid'
@@ -146,26 +156,30 @@ if args.device == 'htp':
                   fastrpc=sha(rpc / 'libcdsprpc.so'))
 if graph:
     result['graph_lib'] = sha(graph)
-    if graph_mode in ("learned", "views", "resident"):
+    if graph_mode in table_graphs:
         result['conditioning'] = meta['digest']
 if rect:
     result.update(ggml_base=sha(base_lib), patch=sha(Path('kernels/hexagon-64x32.patch')))
     if htp.name.startswith('rect-meter-') or htp.name.endswith('-dma') or htp.name in ('rect-decode', 'rect-overlap', 'rect-prefill'):
         result.update(htp_build=htp.name, allocator_patch=sha(Path('kernels/msm-prime.patch')))
+    if htp.name in v07:
+        if htp.name == "rect-pipeline-dma":
+            result["pack4_patch"] = sha(Path("kernels/pack4.patch"))
+        result["experiment_patch"] = sha(Path("kernels") / (htp.name.split("-")[1]+".patch"))
     if htp.name == "rect-square-dma":
         result.update(square_patch=sha(Path("kernels/square.patch")))
     if htp.name == 'rect-mv-dma':
         result.update(mv_patch=sha(Path('kernels/mv.patch')))
-    if htp.name in ('rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
+    if htp.name in v07 or htp.name in ('rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
         result.update(hmx_patch=sha(Path('kernels/hmx-rect.patch')),
                       gdn_select=env.get("GGML_HEXAGON_GDN_SELECT", "2"))
-    if htp.name in ('rect-glu-dma', 'rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
+    if htp.name in v07 or htp.name in ('rect-glu-dma', 'rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
         result.update(glu_patch=sha(Path('kernels/glu.patch')))
-    if htp.name in ('rect-last-dma', 'rect-glu-dma', 'rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
+    if htp.name in v07 or htp.name in ('rect-last-dma', 'rect-glu-dma', 'rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
         result.update(last_patch=sha(Path('kernels/last-output.patch')))
-    if htp.name in ('rect-prefill', 'rect-last-dma', 'rect-glu-dma', 'rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
+    if htp.name in v07 or htp.name in ('rect-prefill', 'rect-last-dma', 'rect-glu-dma', 'rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
         result.update(prefill_patch=sha(Path('kernels/prefill.patch')))
-    if htp.name in ('rect-decode', 'rect-prefill', 'rect-last-dma', 'rect-glu-dma', 'rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
+    if htp.name in v07 or htp.name in ('rect-decode', 'rect-prefill', 'rect-last-dma', 'rect-glu-dma', 'rect-square-dma', 'rect-mv-dma', 'rect-hmx-dma', 'rect-meter-dma', 'rect-meter-o3', 'rect-meter-lto'):
         result.update(decode_patch=sha(Path('kernels/decode.patch')))
 with log.open('w') as f:
     proc = sp.Popen(cmd, env=env, stdout=f, stderr=sp.STDOUT)

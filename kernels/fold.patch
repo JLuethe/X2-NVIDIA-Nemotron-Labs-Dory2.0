@@ -1,0 +1,24 @@
+--- a/src/models/dory2.cpp
++++ b/src/models/dory2.cpp
+@@ -233,7 +233,9 @@
+     const auto & l = model.layers[il];
+     const auto & c = model.cond[il];
+     auto * residual = cur;
+-    cur = build_norm(cur, l.attn_norm, nullptr, LLM_NORM_RMS, il);
++    // A conditioned layer's learned gamma already includes the RMS weight.
++    cur = condition ? ggml_rms_norm(ctx0, cur, hparams.f_norm_rms_eps)
++                    : build_norm(cur, l.attn_norm, nullptr, LLM_NORM_RMS, il);
+     ggml_tensor * gate = nullptr;
+     if (condition) {
+         const size_t offset = 12288 + (model.physical[il]-14)*9472;
+@@ -244,8 +246,8 @@
+         cur = ggml_add(ctx0, ggml_mul(ctx0, cur, scale), field(1));
+         gate = field(2);
+         if (c.adapter_down) {
+-            auto * adapter = build_lora_mm(c.adapter_down, cur);
+-            adapter = ggml_mul(ctx0, adapter, field(3, 256));
++            // The 256-element gate scales output channels of the down projection.
++            auto * adapter = ggml_mul_mat_ext(ctx0, c.adapter_down, cur, field(3, 256), nullptr);
+             cur = ggml_add(ctx0, cur, build_lora_mm(c.adapter_up, adapter));
+         }
+     }

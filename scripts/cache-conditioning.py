@@ -1,12 +1,16 @@
 """Generate one per-depth FP32 table from the actual Select GGUF weights."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import gguf
 import numpy as np
 
 model = Path(".local/v02/mixed/select.gguf")
-out = Path(".local/v05/constants")
+parser = argparse.ArgumentParser()
+parser.add_argument("--fold", action="store_true")
+args = parser.parse_args()
+out = Path(".local/v07/folded" if args.fold else ".local/v05/constants")
 out.mkdir(parents=True, exist_ok=True)
 tensors = {t.name:t for t in gguf.GGUFReader(model).tensors}
 with model.open("rb") as f:
@@ -37,7 +41,10 @@ for depth in range(1, 5):
                       project("loop_input_mix", c), (i==0)+project("loop_exit_gate", c)])
         for layer in range(14, 52 if i == depth-1 else 38):
             prefix = f"blk.{layer}.loop_"
-            table.extend([1+project(prefix+"gamma", c), project(prefix+"beta", c),
+            gamma = 1+project(prefix+"gamma", c)
+            if args.fold:
+                gamma *= load(f"blk.{layer}.attn_norm.weight")
+            table.extend([gamma, project(prefix+"beta", c),
                           1+project(prefix+"gate", c), project(prefix+"adapter_gate", c)])
     data = np.concatenate(table).astype("<f4")
     if not np.isfinite(data).all() or data.size != 3072+depth*12288+(24*depth+14)*9472:

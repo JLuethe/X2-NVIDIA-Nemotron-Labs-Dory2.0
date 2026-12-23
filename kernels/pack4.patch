@@ -1,0 +1,53 @@
+--- a/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ b/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -2218,12 +2218,40 @@
+     }
+ }
+ 
++// A group occupies four consecutive head slots in each VTCM tile array.
++// Evaluate only the diagonal of the stacked product. State columns and
++// activations have four 32x32 tiles per head, including the padded column.
++// Process four heads at the same row before moving on to the next row.
++static inline uint32_t dory_hmx_state4(const struct htp_gdn_batch_context * bctx, bool query) {
++    if (bctx->S_v != 64 || bctx->kparams->S_v != 32) return 0;
++    const size_t tile = HMX_FP16_TILE_N_ELMS;
++    const uint32_t columns = bctx->kparams->rect_rows == 32 ? 1 : 2;
++    uint32_t h = 0;
++    for (; h + 4 <= bctx->n_batch; h += 4) {
++        const struct htp_gdn_head_ptrs * first = &bctx->heads[h];
++        const __fp16 * x = query ? first->q_prime_row_tiles : first->k_prime_row_tiles;
++        __fp16 * y = query ? first->o_inter_tiles : first->v_inter_tiles;
++        for (uint32_t r = 0; r < 2; ++r) {
++            for (uint32_t c = 0; c < columns; ++c) {
++                #pragma unroll
++                for (uint32_t lane = 0; lane < 4; ++lane) {
++                    const size_t base = 4 * lane;
++                    hmx_fa_qk_dot_tile(x + (base + 2*r)*tile,
++                        first->s_col_tiles + (base + 2*c)*tile,
++                        y + (base + 2*r + c)*tile, 2);
++                }
++            }
++        }
++    }
++    return h;
++}
++
+ static void gdn_hmx_ks_worker(const htp_thread_t * th, void * data) {
+     (void) th;
+     const struct htp_gdn_batch_context * bctx = (const struct htp_gdn_batch_context *) data;
+     asm volatile(HMX_SET_BIAS("%0") :: "r"((unsigned int) bctx->hmx_scales));
+     const uint32_t n_sv_tiles = bctx->S_v >> 5;
+-    for (uint32_t h = 0; h < bctx->n_batch; ++h) {
++    for (uint32_t h = dory_hmx_state4(bctx, false); h < bctx->n_batch; ++h) {
+         gdn_hmx_run_gemm(bctx->heads[h].k_prime_row_tiles, bctx->heads[h].s_col_tiles, bctx->heads[h].v_inter_tiles, 2u, n_sv_tiles, n_sv_tiles, bctx->kparams->rect_rows == 32);
+     }
+ }
+@@ -2233,7 +2261,7 @@
+     const struct htp_gdn_batch_context * bctx = (const struct htp_gdn_batch_context *) data;
+     asm volatile(HMX_SET_BIAS("%0") :: "r"((unsigned int) bctx->hmx_scales));
+     const uint32_t n_sv_tiles = bctx->S_v >> 5;
+-    for (uint32_t h = 0; h < bctx->n_batch; ++h) {
++    for (uint32_t h = dory_hmx_state4(bctx, true); h < bctx->n_batch; ++h) {
+         gdn_hmx_run_gemm(bctx->heads[h].q_prime_row_tiles, bctx->heads[h].s_col_tiles, bctx->heads[h].o_inter_tiles, 2u, n_sv_tiles, n_sv_tiles, bctx->kparams->rect_rows == 32);
+     }
+ }

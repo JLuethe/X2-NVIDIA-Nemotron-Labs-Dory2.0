@@ -1,0 +1,84 @@
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -21,6 +21,7 @@
+ 
+ #include "llama.h"
+ #include "models/models.h"
++#include <fstream>
+ 
+ #include "ggml.h"
+ #include "ggml-cpp.h"
+@@ -2172,6 +2173,38 @@
+ 
+     load_tensors_hadamard();
+ 
++    // Keep immutable conditioning in a device buffer owned by this model.
++    // Graph resets and scheduler buffer reuse cannot invalidate this storage.
++    if (arch == LLM_ARCH_DORY2 && getenv("DORY_CONDITION_FILE")) {
++        const auto & dory = static_cast<const llama_model_dory2 &>(*this);
++        const size_t k = dory.n_loops;
++        if (k < 1 || k > 4 || !output_norm || !output_norm->buffer) {
++            throw std::runtime_error("invalid Dory table placement");
++        }
++        const size_t count = 3072 + k*12288 + (24*k+14)*9472;
++        std::vector<float> values(count);
++        std::ifstream in(getenv("DORY_CONDITION_FILE"), std::ios::binary);
++        if (!in.read((char *) values.data(), count*sizeof(float)) || in.peek() != EOF)
++            throw std::runtime_error("invalid Dory table length");
++        const auto dev = ggml_backend_buft_get_device(ggml_backend_buffer_get_type(output_norm->buffer));
++        if (!dev || ggml_backend_dev_type(dev) == GGML_BACKEND_DEVICE_TYPE_CPU)
++            throw std::runtime_error("static table requires full offload");
++        ggml_context_ptr ctx(ggml_init({ggml_tensor_overhead()*2, nullptr, true}));
++        if (!ctx) throw std::bad_alloc();
++        auto * table = ggml_new_tensor_1d(ctx.get(), GGML_TYPE_F32, count);
++        ggml_set_name(table, "dory_condition_table");
++        ggml_backend_buffer_ptr buf(ggml_backend_alloc_ctx_tensors_from_buft(
++                ctx.get(), ggml_backend_dev_buffer_type(dev)));
++        if (!buf) throw std::runtime_error("failed to allocate Dory table");
++        ggml_backend_buffer_set_usage(buf.get(), GGML_BACKEND_BUFFER_USAGE_WEIGHTS);
++        ggml_backend_tensor_set(table, values.data(), 0, count*sizeof(float));
++        LLAMA_LOG_INFO("Dory static table %zu bytes on %s\n", count*sizeof(float), ggml_backend_buffer_name(buf.get()));
++        std::vector<ggml_backend_buffer_ptr> buffers;
++        buffers.emplace_back(std::move(buf));
++        pimpl->ctxs_bufs.emplace_back(std::move(ctx), std::move(buffers));
++        tensors_by_name.emplace_back(table->name, table);
++    }
++
+     return true;
+ }
+ 
+--- a/src/models/dory2.cpp
++++ b/src/models/dory2.cpp
+@@ -178,29 +178,10 @@
+         model.adapter_rank != 256 || !model.input_mixing || hparams.n_embd != 3072) {
+         throw std::runtime_error("invalid Dory conditioning configuration");
+     }
+-    struct table_input final : llm_graph_input_i {
+-        ggml_tensor * dst;
+-        const std::vector<float> * values;
+-        void set_input(const llama_ubatch *) override {
+-            ggml_backend_tensor_set(dst, values->data(), 0, values->size()*sizeof(float));
+-        }
+-        bool can_reuse(const llm_graph_params &) override { return true; }
+-    };
++    auto * data = const_cast<ggml_tensor *>(model.get_tensor("dory_condition_table"));
+     const size_t count = 3072 + model.n_loops*12288 + (24*model.n_loops+14)*9472;
+-    static const std::vector<float> values = [path, count]() {
+-        std::ifstream file(path, std::ios::binary);
+-        std::vector<float> v(count);
+-        if (!file.read((char *) v.data(), count*sizeof(float)) || file.peek() != EOF)
+-            throw std::runtime_error("invalid Dory table length");
+-        return v;
+-    }();
+-    if (values.size() != count) throw std::runtime_error("unexpected Dory depth change");
+-    auto table = std::make_unique<table_input>();
+-    table->values = &values;
+-    auto * data = table->dst = ggml_new_tensor_1d(ctx0, GGML_TYPE_F32, count);
+-    ggml_set_input(data);
+-    ggml_set_name(data, "dory_condition_table");
+-    res->add_input(std::move(table));
++    if (!data || ggml_nbytes(data) != count*sizeof(float))
++        throw std::runtime_error("missing model-owned Dory table");
+     auto * alpha = ggml_view_1d(ctx0, data, 3072, 0);
+     std::vector<ggml_tensor *> conditions;
+     for (uint32_t k = 0; k < model.n_loops; ++k) {

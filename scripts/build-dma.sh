@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 base=$PWD/.local
 variant=${1:-rect}
-[[ $variant == rect || $variant == rect-eight || $variant == rect-last || $variant == rect-glu || $variant == rect-hmx || $variant == rect-square || $variant == rect-vtcm || $variant == rect-meter ]] || exit 2
+[[ $variant == rect || $variant == rect-eight || $variant == rect-last || $variant == rect-glu || $variant == rect-hmx || $variant == rect-square || $variant == rect-vtcm || $variant == rect-pack4 || $variant == rect-pipeline || $variant == rect-meter ]] || exit 2
 src_tree=$base/${variant#rect-}-src
 out=$base/$variant-dma
 flags=(-O1)

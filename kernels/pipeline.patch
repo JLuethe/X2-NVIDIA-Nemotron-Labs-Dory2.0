@@ -1,0 +1,55 @@
+--- a/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ b/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -3554,10 +3554,12 @@
+         work_queue_run(wp, gdn_hvx_phase1a_worker, &bctx, n_batch);
+         hmx_queue_push(hmx_q, hmx_queue_make_desc(gdn_hmx_kk_worker, &bctx));
+ 
++        // K prime and the initial state are ready. KS can run before Q
++        // packing is complete. Both KS and QK are joined before phase 3.
++        hmx_queue_push(hmx_q, hmx_queue_make_desc(gdn_hmx_ks_worker, &bctx));
+         work_queue_run(wp, gdn_hvx_phase1b_worker, &bctx, n_batch);
+         hmx_queue_pop(hmx_q);
+         hmx_queue_push(hmx_q, hmx_queue_make_desc(gdn_hmx_qk_worker, &bctx));
+-        hmx_queue_push(hmx_q, hmx_queue_make_desc(gdn_hmx_ks_worker, &bctx));
+ 
+         // Pipelined chunk loop: overlap chunk c tail with chunk c+1 prep
+         for (uint32_t c = 0u; c < n_chunks; ++c) {
+--- a/ggml/src/ggml-hexagon/htp-kparams.cpp
++++ b/ggml/src/ggml-hexagon/htp-kparams.cpp
+@@ -634,7 +634,8 @@
+                              (htp_session_n_hmx(sess) > 0) &&
+                              ((S_v % 64 == 0) || (rect && (opt_gdn_select == 3 || opt_gdn_select == 4 ||
+                               (opt_gdn_select == 5 && H == 96 && n_seqs == 1 && n_tokens >= 33)))) &&
+-                             (n_tokens >= HTP_GDN_MIN_TOKENS) &&
++                             (n_tokens >= HTP_GDN_MIN_TOKENS ||
++                              (rect && opt_gdn_select == 3 && n_seqs == 1 && n_tokens == 3)) &&
+                              (g->ne[0] == 1) &&
+                              (K == 1);
+ 
+@@ -979,7 +980,7 @@
+             kparams->act_row_size = htp_mm_tiled_act_row_size(wtype, ne10);
+ 
+             struct htp_mm_hvx_vtcm_layout L;
+-            uint32_t max_prefetch    = (src1_nrows > HTP_MM_HMX_MIN_NROWS) ? 2 : 16;
++            uint32_t max_prefetch    = (src1_nrows == 1 || src1_nrows > HTP_MM_HMX_MIN_NROWS) ? 2 : 16;
+             uint32_t best_n_prefetch = 2;
+             for (uint32_t d = max_prefetch; d >= 2; d /= 2) {
+                 htp_mm_hvx_vtcm_layout_build_ex(
+@@ -1007,7 +1008,7 @@
+                                       ? HTP_MM_KERNEL_HVX_QUANT_BLOCK : HTP_MM_KERNEL_HVX_QUANT_ROW;
+ 
+                 struct htp_mm_hvx_vtcm_layout L;
+-                uint32_t max_prefetch    = (src1_nrows > HTP_MM_HMX_MIN_NROWS) ? 2 : 16;
++                uint32_t max_prefetch    = (src1_nrows == 1 || src1_nrows > HTP_MM_HMX_MIN_NROWS) ? 2 : 16;
+                 uint32_t best_n_prefetch = 2;
+                 for (uint32_t d = max_prefetch; d >= 2; d /= 2) {
+                     htp_mm_hvx_vtcm_layout_build_ex(
+@@ -1359,7 +1360,7 @@
+         const size_t  src0_row_size = src0->nb[1];
+         const size_t  dst_row_size  = (size_t) src0->ne[1] * sizeof(float);
+ 
+-        const uint32_t max_prefetch = (act_nrows > HTP_MM_HMX_MIN_NROWS) ? 2 : 16;
++        const uint32_t max_prefetch = (act_nrows == 1 || act_nrows > HTP_MM_HMX_MIN_NROWS) ? 2 : 16;
+         uint32_t best_n_prefetch = 2;
+         for (uint32_t d = max_prefetch; d >= 2; d /= 2) {
+             struct htp_mm_hvx_vtcm_layout L;
