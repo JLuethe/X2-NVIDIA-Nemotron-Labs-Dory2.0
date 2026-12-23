@@ -35,6 +35,10 @@ class Recovery(unittest.TestCase):
         self.assertEqual(self.exercise("fastrpc_mmap failed"),
                          [("rect", False), ("rect", True), ("cpu", False)])
 
+    def test_allocation(self):
+        self.assertEqual(self.exercise("rpcmem_alloc failed"),
+                         [("rect", False), ("rect", True), ("cpu", False)])
+
     def test_interrupted_reply(self):
         with redirect_stdout(io.StringIO()), self.assertRaises(ConnectionError):
             read_stream([b'data: {"choices":[{"delta":{"content":"partial"}}]}'])

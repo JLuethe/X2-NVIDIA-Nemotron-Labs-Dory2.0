@@ -1,0 +1,1112 @@
+{
+  "mixed": {
+    "bytes": 2654008032,
+    "sha256": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "loops": {
+      "1": {
+        "correct": 11,
+        "median_seconds": 0.9460500000000001,
+        "seconds_per_correct": 1.0438,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 0.8644
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 0.8647
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 1.0319
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 0.8813
+          },
+          {
+            "case": "slice",
+            "answer": "snapd",
+            "correct": false,
+            "bf16": "snapdragon",
+            "seconds": 1.0887
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 1.2936
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 0.8336
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 1.0032
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 0.9019
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 0.9902
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 1.0234
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 0.705
+          }
+        ]
+      },
+      "2": {
+        "correct": 12,
+        "median_seconds": 1.41005,
+        "seconds_per_correct": 1.4217,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 1.2923
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 1.2921
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 1.5507
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 1.3194
+          },
+          {
+            "case": "slice",
+            "answer": "snap",
+            "correct": true,
+            "bf16": "snap",
+            "seconds": 1.5538
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 1.9126
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 1.2447
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 1.5023
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 1.3533
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 1.4668
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 1.519
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 1.0532
+          }
+        ]
+      },
+      "3": {
+        "correct": 12,
+        "median_seconds": 1.8761,
+        "seconds_per_correct": 1.8927,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 1.72
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 1.7203
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 2.0684
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 1.7579
+          },
+          {
+            "case": "slice",
+            "answer": "snap",
+            "correct": true,
+            "bf16": "snap",
+            "seconds": 2.0751
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 2.5331
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 1.6616
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 2.005
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 1.8054
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 1.9468
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 2.0147
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 1.4043
+          }
+        ]
+      },
+      "4": {
+        "correct": 12,
+        "median_seconds": 2.3385,
+        "seconds_per_correct": 2.3602,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 2.1463
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 2.1453
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 2.5885
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 2.1967
+          },
+          {
+            "case": "slice",
+            "answer": "snap",
+            "correct": true,
+            "bf16": "snap",
+            "seconds": 2.5889
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 3.1475
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 2.072
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 2.5023
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 2.2552
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 2.4218
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 2.5074
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 1.751
+          }
+        ]
+      }
+    }
+  },
+  "compact": {
+    "bytes": 2452681632,
+    "sha256": "92352a67bcfccf905624dc06a34e5d54726968afa8c1f6094c2fe076de0213e8",
+    "loops": {
+      "1": {
+        "correct": 11,
+        "median_seconds": 0.9338500000000001,
+        "seconds_per_correct": 1.0356,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 0.8577
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 0.8557
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 1.0235
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 0.8715
+          },
+          {
+            "case": "slice",
+            "answer": "snapdragon",
+            "correct": false,
+            "bf16": "snapdragon",
+            "seconds": 1.1219
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 1.2672
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 0.8272
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 0.9947
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 0.8963
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 0.9714
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 1.0063
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 0.6978
+          }
+        ]
+      },
+      "2": {
+        "correct": 12,
+        "median_seconds": 1.39815,
+        "seconds_per_correct": 1.4114,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 1.2863
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 1.2849
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 1.5421
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 1.3106
+          },
+          {
+            "case": "slice",
+            "answer": "snap",
+            "correct": true,
+            "bf16": "snap",
+            "seconds": 1.5465
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 1.8851
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 1.2418
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 1.4966
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 1.3479
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 1.4484
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 1.5005
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 1.0463
+          }
+        ]
+      },
+      "3": {
+        "correct": 12,
+        "median_seconds": 1.86265,
+        "seconds_per_correct": 1.88,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 1.7102
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 1.7097
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 2.0606
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 1.7492
+          },
+          {
+            "case": "slice",
+            "answer": "snap",
+            "correct": true,
+            "bf16": "snap",
+            "seconds": 2.0635
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 2.5036
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 1.6544
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 1.9957
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 1.7993
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 1.926
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 1.9948
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 1.3936
+          }
+        ]
+      },
+      "4": {
+        "correct": 12,
+        "median_seconds": 2.32465,
+        "seconds_per_correct": 2.3487,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 2.1399
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 2.1377
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 2.5794
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 2.1867
+          },
+          {
+            "case": "slice",
+            "answer": "snap",
+            "correct": true,
+            "bf16": "snap",
+            "seconds": 2.5786
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 3.1199
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 2.0672
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 2.4957
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 2.2488
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 2.4005
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 2.4885
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 1.7411
+          }
+        ]
+      }
+    }
+  },
+  "head": {
+    "bytes": 2654008032,
+    "sha256": "5136c6229e3b37e54c7e95faec5d68350c075ec5b2d5fca2adf7307594a79c3d",
+    "loops": {
+      "1": {
+        "correct": 11,
+        "median_seconds": 0.9460999999999999,
+        "seconds_per_correct": 1.0487,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 0.8655
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 0.8652
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 1.0326
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 0.8815
+          },
+          {
+            "case": "slice",
+            "answer": "snapdragon",
+            "correct": false,
+            "bf16": "snapdragon",
+            "seconds": 1.1356
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 1.2934
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 0.8346
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 1.0037
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 0.9021
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 0.9901
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 1.026
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 0.7057
+          }
+        ]
+      },
+      "2": {
+        "correct": 12,
+        "median_seconds": 1.40945,
+        "seconds_per_correct": 1.4219,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 1.2946
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 1.2923
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 1.55
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 1.3192
+          },
+          {
+            "case": "slice",
+            "answer": "snap",
+            "correct": true,
+            "bf16": "snap",
+            "seconds": 1.5546
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 1.9108
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 1.2462
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 1.5036
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 1.3523
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 1.4666
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 1.5184
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 1.0537
+          }
+        ]
+      },
+      "3": {
+        "correct": 12,
+        "median_seconds": 1.87395,
+        "seconds_per_correct": 1.8906,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 1.7188
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 1.7188
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 2.0684
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 1.7569
+          },
+          {
+            "case": "slice",
+            "answer": "snap",
+            "correct": true,
+            "bf16": "snap",
+            "seconds": 2.0706
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 2.5298
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 1.6595
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 2.0018
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 1.8036
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 1.9443
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 2.0137
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 1.4016
+          }
+        ]
+      },
+      "4": {
+        "correct": 12,
+        "median_seconds": 2.3373,
+        "seconds_per_correct": 2.3593,
+        "cases": [
+          {
+            "case": "addition",
+            "answer": "42",
+            "correct": true,
+            "bf16": "42",
+            "seconds": 2.1461
+          },
+          {
+            "case": "product",
+            "answer": "91",
+            "correct": true,
+            "bf16": "91",
+            "seconds": 2.1447
+          },
+          {
+            "case": "change",
+            "answer": "20",
+            "correct": true,
+            "bf16": "20",
+            "seconds": 2.5878
+          },
+          {
+            "case": "code",
+            "answer": "32",
+            "correct": true,
+            "bf16": "32",
+            "seconds": 2.1949
+          },
+          {
+            "case": "slice",
+            "answer": "snap",
+            "correct": true,
+            "bf16": "snap",
+            "seconds": 2.5886
+          },
+          {
+            "case": "sort",
+            "answer": "[2, 5, 8]",
+            "correct": true,
+            "bf16": "[2, 5, 8]",
+            "seconds": 3.1457
+          },
+          {
+            "case": "lookup",
+            "answer": "blue",
+            "correct": true,
+            "bf16": "blue",
+            "seconds": 2.0727
+          },
+          {
+            "case": "extract",
+            "answer": "19",
+            "correct": true,
+            "bf16": "19",
+            "seconds": 2.5021
+          },
+          {
+            "case": "missing",
+            "answer": "no",
+            "correct": true,
+            "bf16": "no",
+            "seconds": 2.2547
+          },
+          {
+            "case": "format",
+            "answer": "{\"count\": 3}",
+            "correct": true,
+            "bf16": "{\"count\": 3}",
+            "seconds": 2.4199
+          },
+          {
+            "case": "copy",
+            "answer": "ZX-482",
+            "correct": true,
+            "bf16": "ZX-482",
+            "seconds": 2.5056
+          },
+          {
+            "case": "case",
+            "answer": "RIVER",
+            "correct": true,
+            "bf16": "RIVER",
+            "seconds": 1.7492
+          }
+        ]
+      }
+    }
+  }
+}

@@ -21,8 +21,18 @@ if [[ ${1:-} == --mixed && $# == 1 ]]; then
     mkdir -p .local/v02/mixed
     digest=7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3
     name=Dory2.0-4B-X2-Select-Q5-Q6-v0.2.gguf
+elif [[ ${1:-} == --compact && $# == 1 ]]; then
+    file=.local/v03/compact.gguf
+    mkdir -p .local/v03
+    digest=92352a67bcfccf905624dc06a34e5d54726968afa8c1f6094c2fe076de0213e8
+    name=Dory2.0-4B-X2-Compact-v0.3.gguf
+elif [[ ${1:-} == --head && $# == 1 ]]; then
+    file=.local/v03/head.gguf
+    mkdir -p .local/v03
+    digest=5136c6229e3b37e54c7e95faec5d68350c075ec5b2d5fca2adf7307594a79c3d
+    name=Dory2.0-4B-X2-Q8-Head-v0.3.gguf
 elif (( $# )); then
-    echo 'Usage: ./install.sh [--cpu] [--mixed]' >&2
+    echo 'Usage: ./install.sh [--cpu] [--mixed|--compact|--head]' >&2
     exit 2
 fi
 if [[ ! -f $file ]]; then
@@ -42,11 +52,6 @@ if [[ $device == htp ]]; then
 fi
 DORY_MODEL=$file HTP_BUILD=rect-eight-dma python3 scripts/x2.py "$device" --loops 1 --count 1 | tee .local/v02/install.log
 grep -q "addition .42. True " .local/v02/install.log
-if [[ $device == cpu ]]; then
-    echo 'CPU check passed. Append --cpu to your chat command.'
-fi
-if [[ $file == */mixed/* ]]; then
-    echo 'Ready. Start ./dory --mixed 2 or ./dory --mixed auto'
-else
-    echo 'Ready. Start ./dory 2 or ./dory auto'
-fi
+suffix=
+if [[ $device == cpu ]]; then suffix=" --cpu"; fi
+echo "Ready. Start ./dory${1:+ $1} 2$suffix or ./dory${1:+ $1} auto$suffix"

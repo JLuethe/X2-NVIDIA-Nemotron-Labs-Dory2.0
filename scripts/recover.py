@@ -43,7 +43,8 @@ class Workers(ExitStack):
                     with path.open("rb") as f:
                         f.seek(max(0, path.stat().st_size - 8192))
                         log = f.read().lower()
-                mapping = any(x in log for x in (b"fastrpc_mmap", b"failed to allocate", b"map buffer"))
+                mapping = any(x in log for x in (b"fastrpc_mmap", b"rpcmem_alloc failed",
+                                                   b"failed to allocate", b"map buffer"))
                 session = any(x in log for x in (b"open session", b"enospc", b"no space left"))
                 self.partial = mapping and not session and not self.partial
                 if not self.partial:
