@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**33 of 80 tasks complete.** Phase 1 is complete. Worker timing, the compact kernel and nine local quantization builds are available. The [calibration pilot](calibration/) is in progress. New full-model HTP comparisons are blocked by FastRPC allocation failures. Operator tests remain available.
+**61 of 80 tasks complete.** [Overnight results](results/overnight/) include 1,600 CPU responses, four calibration matrices and the combined V2 pilot. Full-model Hexagon allocation, the eight-row build and cross-backend comparisons remain open.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -49,7 +49,7 @@ Trace actual DSP execution, CPU fallback and synchronization. Compare each new o
 - [x] 27. Support multiple concurrent sequences and verify isolation. [Evidence](results/compact/)
 - [ ] 28. Investigate rectangular state snapshots and restore behavior.
 - [ ] 29. Profile every remaining CPU fallback on the test workloads.
-- [ ] 30. Measure CPU–NPU synchronization overhead.
+- [x] 30. Measure CPU–NPU synchronization overhead. [Evidence](results/overnight/)
 
 ## Phase 4 — Hybrid Snapdragon inference
 
@@ -59,8 +59,8 @@ Compare time to first token and total response time including state transfers. R
 - [ ] 32. Measure recurrent-state migration costs.
 - [ ] 33. Measure KV cache migration costs.
 - [x] 34. Investigate shared-buffer inference. [Evidence](results/hybrid/)
-- [ ] 35. Test CPU thread counts from 1 through 18.
-- [ ] 36. Benchmark Oryon core affinity configurations.
+- [x] 35. Test CPU thread counts from 1 through 18. [Evidence](results/overnight/)
+- [x] 36. Benchmark Oryon core affinity configurations. [Evidence](results/overnight/)
 - [x] 37. Investigate overlapping CPU and NPU operations. [Evidence](results/hybrid/)
 - [ ] 38. Benchmark Adreno GPU attention acceleration.
 - [ ] 39. Compare CPU, NPU, GPU and hybrid execution on matched inputs.
@@ -74,12 +74,12 @@ Start every build from the same verified BF16 checkpoint. Record tensor exceptio
 - [x] 42. Build a pure Q4_0 control where supported. [Evidence](results/phase5/)
 - [x] 43. Build a standard Q4_K_M comparison. [Evidence](results/phase5/)
 - [x] 44. Build a Q8_0 quality reference. [Evidence](results/phase5/)
-- [ ] 45. Compare Q5 and Q6 recurrent projections.
-- [ ] 46. Evaluate higher-precision attention weights.
-- [ ] 47. Evaluate higher-precision GDP weights.
-- [ ] 48. Test alternative output-head precision.
-- [ ] 49. Compare embedding quantization formats.
-- [ ] 50. Produce a size-versus-accuracy leaderboard.
+- [x] 45. Compare Q5 and Q6 recurrent projections. [Evidence](results/overnight/)
+- [x] 46. Evaluate higher-precision attention weights. [Evidence](results/overnight/)
+- [x] 47. Evaluate higher-precision GDP weights. [Evidence](results/overnight/)
+- [x] 48. Test alternative output-head precision. [Evidence](results/overnight/)
+- [x] 49. Compare embedding quantization formats. [Evidence](results/overnight/)
+- [x] 50. Produce a size-versus-accuracy leaderboard. [Evidence](results/overnight/)
 
 ## Phase 6 — Loop-aware IMatrix calibration
 
@@ -87,22 +87,22 @@ Does sharing the calibration budget across loop counts improve fidelity at the s
 
 - [x] 51. Build a diverse calibration dataset with no evaluation overlap. [Evidence](calibration/)
 - [x] 52. Generate a one-loop importance matrix. [Evidence](results/phase6/)
-- [ ] 53. Generate a two-loop importance matrix.
-- [ ] 54. Generate a three-loop importance matrix.
-- [ ] 55. Generate a four-loop importance matrix.
-- [ ] 56. Verify shared tensors accumulate statistics correctly.
-- [ ] 57. Normalize importance scores across loop counts.
-- [ ] 58. Develop a combined loop-aware importance matrix.
-- [ ] 59. Compare combined calibration against conventional calibration.
-- [ ] 60. Produce Dory X2 IMatrix V2 with a reproducible recipe.
+- [x] 53. Generate a two-loop importance matrix. [Evidence](results/overnight/)
+- [x] 54. Generate a three-loop importance matrix. [Evidence](results/overnight/)
+- [x] 55. Generate a four-loop importance matrix. [Evidence](results/overnight/)
+- [x] 56. Verify shared tensors accumulate statistics correctly. [Evidence](results/overnight/)
+- [x] 57. Normalize importance scores across loop counts. [Evidence](results/overnight/)
+- [x] 58. Develop a combined loop-aware importance matrix. [Evidence](results/overnight/)
+- [x] 59. Compare combined calibration against conventional calibration. [Evidence](results/overnight/)
+- [x] 60. Produce Dory X2 IMatrix V2 with a reproducible recipe. [Evidence](results/overnight/)
 
 ## Phase 7 — Dory-specific inference improvements
 
 Measure memory, throughput and response quality together. Check that changing loop budgets never reuses incompatible state.
 
-- [ ] 61. Benchmark per-loop KV caching.
-- [ ] 62. Benchmark last-loop KV caching.
-- [ ] 63. Measure cache memory across all four loop counts for both policies. [Per-loop baseline](RESULTS.md#bf16-comparison).
+- [x] 61. Benchmark per-loop KV caching. [Evidence](results/overnight/)
+- [x] 62. Benchmark last-loop KV caching. [Evidence](results/overnight/)
+- [x] 63. Measure cache memory across all four loop counts for both policies. [Per-loop baseline](RESULTS.md#bf16-comparison). [Evidence](results/overnight/)
 - [x] 64. Investigate self-speculative decoding on Hexagon. [Evidence](results/policy/)
 - [ ] 65. Test one-loop drafting with two-loop verification.
 - [ ] 66. Test one-loop drafting with four-loop verification.
@@ -116,12 +116,12 @@ Measure memory, throughput and response quality together. Check that changing lo
 Prepare and freeze the held-out split before tuning. Score the final comparison only after choosing candidates on separate development data. Include failures and timeouts in the cost calculation.
 
 - [x] 71. Build a 400-task held-out evaluation dataset with scoring rules and hashes. [Fixtures](evaluation/)
-- [ ] 72. Evaluate mathematical reasoning.
-- [ ] 73. Evaluate Python code generation using isolated tests.
-- [ ] 74. Evaluate debugging and code repair.
-- [ ] 75. Evaluate JSON and structured outputs.
-- [ ] 76. Evaluate document question answering.
-- [ ] 77. Evaluate instruction following.
-- [ ] 78. Evaluate multi-turn conversation quality.
-- [ ] 79. Measure KL divergence against BF16 on identical token prefixes.
+- [x] 72. Evaluate mathematical reasoning. [Evidence](results/overnight/)
+- [x] 73. Evaluate Python code generation using isolated tests. [Evidence](results/overnight/)
+- [x] 74. Evaluate debugging and code repair. [Evidence](results/overnight/)
+- [x] 75. Evaluate JSON and structured outputs. [Evidence](results/overnight/)
+- [x] 76. Evaluate document question answering. [Evidence](results/overnight/)
+- [x] 77. Evaluate instruction following. [Evidence](results/overnight/)
+- [x] 78. Evaluate multi-turn conversation quality. [Evidence](results/overnight/)
+- [x] 79. Measure KL divergence against BF16 on identical token prefixes. [Evidence](results/overnight/)
 - [ ] 80. Calculate total inference time divided by correctly solved tasks by backend and loop count.

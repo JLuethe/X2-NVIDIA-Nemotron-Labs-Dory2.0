@@ -1,0 +1,4 @@
+{
+  ".local/dory-x2-loop-q8.gguf": "6a363bbfed3204c91c2ee9258d063034f2e94bf639e7e430ee957ff59a6518a1",
+  ".local/build/bin/llama-server": "57173af15d64345f712d1a35cabe567df442fbda61cee16944981a51e76b5fc2"
+}

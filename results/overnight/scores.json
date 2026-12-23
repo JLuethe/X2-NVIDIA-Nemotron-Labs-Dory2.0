@@ -1,0 +1,266 @@
+{
+  "cpu-k1": {
+    "math": {
+      "cases": 60,
+      "correct": 6,
+      "errors": 0,
+      "truncated": 8,
+      "seconds": 90.12762,
+      "seconds_per_correct": 15.02127
+    },
+    "overall": {
+      "cases": 400,
+      "correct": 134,
+      "errors": 0,
+      "truncated": 68,
+      "seconds": 723.59309,
+      "seconds_per_correct": 5.39995
+    },
+    "python": {
+      "cases": 60,
+      "correct": 45,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 102.64485,
+      "seconds_per_correct": 2.281
+    },
+    "repair": {
+      "cases": 60,
+      "correct": 30,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 104.24495,
+      "seconds_per_correct": 3.47483
+    },
+    "json": {
+      "cases": 60,
+      "correct": 0,
+      "errors": 0,
+      "truncated": 60,
+      "seconds": 170.36055,
+      "seconds_per_correct": null
+    },
+    "document": {
+      "cases": 60,
+      "correct": 46,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 85.12411,
+      "seconds_per_correct": 1.85052
+    },
+    "instructions": {
+      "cases": 60,
+      "correct": 1,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 104.23446,
+      "seconds_per_correct": 104.23446
+    },
+    "dialogue": {
+      "cases": 40,
+      "correct": 6,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 66.85654,
+      "seconds_per_correct": 11.14276
+    }
+  },
+  "cpu-k2": {
+    "math": {
+      "cases": 60,
+      "correct": 11,
+      "errors": 0,
+      "truncated": 1,
+      "seconds": 111.71339,
+      "seconds_per_correct": 10.15576
+    },
+    "overall": {
+      "cases": 400,
+      "correct": 199,
+      "errors": 0,
+      "truncated": 62,
+      "seconds": 1027.06548,
+      "seconds_per_correct": 5.16113
+    },
+    "python": {
+      "cases": 60,
+      "correct": 47,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 149.30475,
+      "seconds_per_correct": 3.1767
+    },
+    "repair": {
+      "cases": 60,
+      "correct": 31,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 147.93177,
+      "seconds_per_correct": 4.77199
+    },
+    "json": {
+      "cases": 60,
+      "correct": 0,
+      "errors": 0,
+      "truncated": 60,
+      "seconds": 243.31441,
+      "seconds_per_correct": null
+    },
+    "document": {
+      "cases": 60,
+      "correct": 58,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 124.05868,
+      "seconds_per_correct": 2.13894
+    },
+    "instructions": {
+      "cases": 60,
+      "correct": 12,
+      "errors": 0,
+      "truncated": 1,
+      "seconds": 153.34407,
+      "seconds_per_correct": 12.77867
+    },
+    "dialogue": {
+      "cases": 40,
+      "correct": 40,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 97.39841,
+      "seconds_per_correct": 2.43496
+    }
+  },
+  "cpu-k3": {
+    "math": {
+      "cases": 60,
+      "correct": 14,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 143.05162,
+      "seconds_per_correct": 10.21797
+    },
+    "overall": {
+      "cases": 400,
+      "correct": 224,
+      "errors": 0,
+      "truncated": 60,
+      "seconds": 1335.59533,
+      "seconds_per_correct": 5.96248
+    },
+    "python": {
+      "cases": 60,
+      "correct": 46,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 194.33952,
+      "seconds_per_correct": 4.22477
+    },
+    "repair": {
+      "cases": 60,
+      "correct": 32,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 193.37597,
+      "seconds_per_correct": 6.043
+    },
+    "json": {
+      "cases": 60,
+      "correct": 0,
+      "errors": 0,
+      "truncated": 60,
+      "seconds": 316.35731,
+      "seconds_per_correct": null
+    },
+    "document": {
+      "cases": 60,
+      "correct": 58,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 162.93608,
+      "seconds_per_correct": 2.80924
+    },
+    "instructions": {
+      "cases": 60,
+      "correct": 34,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 197.41627,
+      "seconds_per_correct": 5.80636
+    },
+    "dialogue": {
+      "cases": 40,
+      "correct": 40,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 128.11857,
+      "seconds_per_correct": 3.20296
+    }
+  },
+  "cpu-k4": {
+    "math": {
+      "cases": 60,
+      "correct": 13,
+      "errors": 0,
+      "truncated": 1,
+      "seconds": 181.14978,
+      "seconds_per_correct": 13.9346
+    },
+    "overall": {
+      "cases": 400,
+      "correct": 233,
+      "errors": 0,
+      "truncated": 61,
+      "seconds": 1657.65629,
+      "seconds_per_correct": 7.1144
+    },
+    "python": {
+      "cases": 60,
+      "correct": 51,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 241.2626,
+      "seconds_per_correct": 4.73064
+    },
+    "repair": {
+      "cases": 60,
+      "correct": 42,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 238.78646,
+      "seconds_per_correct": 5.68539
+    },
+    "json": {
+      "cases": 60,
+      "correct": 0,
+      "errors": 0,
+      "truncated": 60,
+      "seconds": 391.51327,
+      "seconds_per_correct": null
+    },
+    "document": {
+      "cases": 60,
+      "correct": 58,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 202.49726,
+      "seconds_per_correct": 3.49133
+    },
+    "instructions": {
+      "cases": 60,
+      "correct": 29,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 244.40785,
+      "seconds_per_correct": 8.42786
+    },
+    "dialogue": {
+      "cases": 40,
+      "correct": 40,
+      "errors": 0,
+      "truncated": 0,
+      "seconds": 158.03906,
+      "seconds_per_correct": 3.95098
+    }
+  }
+}

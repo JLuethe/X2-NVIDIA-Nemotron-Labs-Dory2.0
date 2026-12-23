@@ -1,0 +1,400 @@
+{"id": 1, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "1011", "seconds": 2.99139}
+{"id": 2, "group": "python", "correct": true, "finish": "stop", "tokens": 10, "answer": "x * 23 + 43", "seconds": 3.998737}
+{"id": 3, "group": "repair", "correct": false, "finish": "stop", "tokens": 8, "answer": "x+12*43", "seconds": 3.881475}
+{"id": 4, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-140\",\n  \"count\": 43,\n  \"insured", "seconds": 6.339013}
+{"id": 5, "group": "document", "correct": true, "finish": "stop", "tokens": 2, "answer": "Theo", "seconds": 3.180328}
+{"id": 6, "group": "instructions", "correct": false, "finish": "stop", "tokens": 11, "answer": "WREN-THEO-BRAM-RAE", "seconds": 3.810772}
+{"id": 7, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 3, "answer": "35", "seconds": 3.948014}
+{"id": 8, "group": "math", "correct": false, "finish": "stop", "tokens": 3, "answer": "51", "seconds": 2.705675}
+{"id": 9, "group": "python", "correct": false, "finish": "stop", "tokens": 9, "answer": "x + 47 % 7", "seconds": 3.916126}
+{"id": 10, "group": "repair", "correct": true, "finish": "stop", "tokens": 6, "answer": "x % 43", "seconds": 3.424361}
+{"id": 11, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-141\",\n  \"count\": 7,\n  \"insured\":", "seconds": 6.674819}
+{"id": 12, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "59", "seconds": 3.42014}
+{"id": 13, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "KATO-WREN-THEO-IRIS", "seconds": 4.183204}
+{"id": 14, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 3, "answer": "90", "seconds": 3.937902}
+{"id": 15, "group": "math", "correct": true, "finish": "stop", "tokens": 3, "answer": "78", "seconds": 3.077274}
+{"id": 16, "group": "python", "correct": true, "finish": "stop", "tokens": 7, "answer": "x**2-12", "seconds": 3.260665}
+{"id": 17, "group": "repair", "correct": true, "finish": "stop", "tokens": 8, "answer": "x*(x-25)", "seconds": 3.700041}
+{"id": 18, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-142\",\n  \"count\": 41,\n  \"insured", "seconds": 6.403489}
+{"id": 19, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Wren", "seconds": 3.361853}
+{"id": 20, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "WREN-BRAM-LILA-JUNO", "seconds": 4.196514}
+{"id": 21, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 3, "answer": "37", "seconds": 3.88369}
+{"id": 22, "group": "math", "correct": false, "finish": "stop", "tokens": 3, "answer": "11", "seconds": 2.433872}
+{"id": 23, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "(x - 22) // 49", "seconds": 4.180141}
+{"id": 24, "group": "repair", "correct": true, "finish": "stop", "tokens": 8, "answer": "x*38-22", "seconds": 3.925682}
+{"id": 25, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-143\",\n  \"count\": 49,\n  \"insured", "seconds": 6.520071}
+{"id": 26, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Nora", "seconds": 3.37729}
+{"id": 27, "group": "instructions", "correct": true, "finish": "stop", "tokens": 13, "answer": "WREN-NORA-FINN-LILA", "seconds": 4.418026}
+{"id": 28, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 3, "answer": "60", "seconds": 3.923121}
+{"id": 29, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "328", "seconds": 2.915359}
+{"id": 30, "group": "python", "correct": true, "finish": "stop", "tokens": 10, "answer": "x * 91 + 35", "seconds": 4.020699}
+{"id": 31, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+102*35", "seconds": 3.846538}
+{"id": 32, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-144\",\n  \"count\": 35,\n  \"insured", "seconds": 6.475233}
+{"id": 33, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "80", "seconds": 3.481034}
+{"id": 34, "group": "instructions", "correct": true, "finish": "stop", "tokens": 11, "answer": "BRAM-ENO-LILA-THEO", "seconds": 4.023418}
+{"id": 35, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "193", "seconds": 4.038711}
+{"id": 36, "group": "math", "correct": false, "finish": "stop", "tokens": 3, "answer": "75", "seconds": 2.695209}
+{"id": 37, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "(x + 75) % 19", "seconds": 4.359738}
+{"id": 38, "group": "repair", "correct": true, "finish": "stop", "tokens": 5, "answer": "x%74", "seconds": 3.263282}
+{"id": 39, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-145\",\n  \"count\": 19,\n  \"insured", "seconds": 6.347808}
+{"id": 40, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Kato", "seconds": 3.428387}
+{"id": 41, "group": "instructions", "correct": false, "finish": "stop", "tokens": 11, "answer": "PIA-THEO-KATO-BRAM", "seconds": 3.961342}
+{"id": 42, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "149", "seconds": 4.122124}
+{"id": 43, "group": "math", "correct": true, "finish": "stop", "tokens": 4, "answer": "217", "seconds": 3.236232}
+{"id": 44, "group": "python", "correct": true, "finish": "stop", "tokens": 7, "answer": "x**2-94", "seconds": 3.243236}
+{"id": 45, "group": "repair", "correct": true, "finish": "stop", "tokens": 8, "answer": "x*(x-84)", "seconds": 3.737101}
+{"id": 46, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-146\",\n  \"count\": 39,\n  \"insured", "seconds": 6.565338}
+{"id": 47, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Wren", "seconds": 3.454277}
+{"id": 48, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "WREN-KATO-BRAM-ENO", "seconds": 4.125417}
+{"id": 49, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "178", "seconds": 4.238393}
+{"id": 50, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "1465", "seconds": 2.821388}
+{"id": 51, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "(x - 77) // 21", "seconds": 4.233957}
+{"id": 52, "group": "repair", "correct": true, "finish": "stop", "tokens": 8, "answer": "x*79-77", "seconds": 4.044609}
+{"id": 53, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-147\",\n  \"count\": 21,\n  \"insured", "seconds": 6.563005}
+{"id": 54, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "61", "seconds": 3.431929}
+{"id": 55, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "ENO-IRIS-THEO-PIA", "seconds": 4.140651}
+{"id": 56, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "156", "seconds": 4.241496}
+{"id": 57, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "4833", "seconds": 2.984279}
+{"id": 58, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 111 + 43", "seconds": 4.140106}
+{"id": 59, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+150*43", "seconds": 4.054464}
+{"id": 60, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-148\",\n  \"count\": 43,\n  \"insured", "seconds": 6.601036}
+{"id": 61, "group": "document", "correct": false, "finish": "stop", "tokens": 3, "answer": "34", "seconds": 3.465137}
+{"id": 62, "group": "instructions", "correct": true, "finish": "stop", "tokens": 13, "answer": "WREN-ENO-THEO-KATO", "seconds": 4.339256}
+{"id": 63, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "261", "seconds": 3.973957}
+{"id": 64, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "133", "seconds": 2.966679}
+{"id": 65, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x + 132) % 36", "seconds": 4.49423}
+{"id": 66, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 107", "seconds": 3.640149}
+{"id": 67, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-149\",\n  \"count\": 36,\n  \"insured", "seconds": 6.603621}
+{"id": 68, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Eno", "seconds": 3.362151}
+{"id": 69, "group": "instructions", "correct": true, "finish": "stop", "tokens": 11, "answer": "LILA-ENO-NORA-BRAM", "seconds": 3.997145}
+{"id": 70, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "239", "seconds": 3.900941}
+{"id": 71, "group": "math", "correct": true, "finish": "stop", "tokens": 4, "answer": "285", "seconds": 3.134561}
+{"id": 72, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-117", "seconds": 3.344588}
+{"id": 73, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "(x - 141) * x", "seconds": 4.21848}
+{"id": 74, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-150\",\n  \"count\": 27,\n  \"insured", "seconds": 6.377705}
+{"id": 75, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "90", "seconds": 3.340227}
+{"id": 76, "group": "instructions", "correct": true, "finish": "stop", "tokens": 11, "answer": "PIA-LILA-BRAM-RAE", "seconds": 3.944793}
+{"id": 77, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "258", "seconds": 3.874623}
+{"id": 78, "group": "math", "correct": true, "finish": "stop", "tokens": 4, "answer": "150", "seconds": 2.682005}
+{"id": 79, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 149) // 10", "seconds": 4.41896}
+{"id": 80, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*150-149", "seconds": 4.439085}
+{"id": 81, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-151\",\n  \"count\": 10,\n  \"insured", "seconds": 6.499667}
+{"id": 82, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Kato", "seconds": 3.380592}
+{"id": 83, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "PIA-KATO-LILA-NORA", "seconds": 4.081619}
+{"id": 84, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "299", "seconds": 3.937025}
+{"id": 85, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "6213", "seconds": 2.945873}
+{"id": 86, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 179 + 33", "seconds": 4.074099}
+{"id": 87, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+156*33", "seconds": 3.98019}
+{"id": 88, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-152\",\n  \"count\": 33,\n  \"insured", "seconds": 6.481264}
+{"id": 89, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Kato", "seconds": 3.29902}
+{"id": 90, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "KATO-BRAM-WREN-FINN", "seconds": 4.19986}
+{"id": 91, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "335", "seconds": 3.943982}
+{"id": 92, "group": "math", "correct": false, "finish": "stop", "tokens": 3, "answer": "16", "seconds": 2.795936}
+{"id": 93, "group": "python", "correct": false, "finish": "stop", "tokens": 11, "answer": "x + 156 % 37", "seconds": 4.260919}
+{"id": 94, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 178", "seconds": 3.562964}
+{"id": 95, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-153\",\n  \"count\": 37,\n  \"insured", "seconds": 6.516656}
+{"id": 96, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "33", "seconds": 3.359533}
+{"id": 97, "group": "instructions", "correct": true, "finish": "stop", "tokens": 11, "answer": "FINN-IRIS-ENO-LILA", "seconds": 3.985152}
+{"id": 98, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "334", "seconds": 3.936508}
+{"id": 99, "group": "math", "correct": true, "finish": "stop", "tokens": 4, "answer": "372", "seconds": 3.140194}
+{"id": 100, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-164", "seconds": 3.358652}
+{"id": 101, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "(x - 190) * x", "seconds": 4.225829}
+{"id": 102, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-154\",\n  \"count\": 18,\n  \"insured", "seconds": 6.539929}
+{"id": 103, "group": "document", "correct": false, "finish": "stop", "tokens": 3, "answer": "Wren", "seconds": 3.374832}
+{"id": 104, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "KATO-BRAM-IRIS-WREN", "seconds": 4.200035}
+{"id": 105, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "354", "seconds": 3.886772}
+{"id": 106, "group": "math", "correct": false, "finish": "stop", "tokens": 3, "answer": "11", "seconds": 2.497898}
+{"id": 107, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 175) // 12", "seconds": 4.49929}
+{"id": 108, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*185-175", "seconds": 4.474522}
+{"id": 109, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-155\",\n  \"count\": 12,\n  \"insured", "seconds": 6.499893}
+{"id": 110, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Wren", "seconds": 3.381759}
+{"id": 111, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "JUNO-LILA-WREN-BRAM", "seconds": 4.203653}
+{"id": 112, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "360", "seconds": 3.940068}
+{"id": 113, "group": "math", "correct": false, "finish": "stop", "tokens": 6, "answer": "12626", "seconds": 3.094232}
+{"id": 114, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 251 + 46", "seconds": 4.08115}
+{"id": 115, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+218*46", "seconds": 4.001193}
+{"id": 116, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-156\",\n  \"count\": 46,\n  \"insured", "seconds": 6.539249}
+{"id": 117, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "21", "seconds": 3.424476}
+{"id": 118, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "WREN-BRAM-THEO-PIA", "seconds": 4.134444}
+{"id": 119, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "469", "seconds": 3.940256}
+{"id": 120, "group": "math", "correct": false, "finish": "stop", "tokens": 3, "answer": "25", "seconds": 2.779725}
+{"id": 121, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x + 250) % 27", "seconds": 4.463136}
+{"id": 122, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 215", "seconds": 3.601663}
+{"id": 123, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-157\",\n  \"count\": 27,\n  \"insured", "seconds": 6.574404}
+{"id": 124, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Bram", "seconds": 3.240163}
+{"id": 125, "group": "instructions", "correct": true, "finish": "stop", "tokens": 11, "answer": "FINN-LILA-WREN-BRAM", "seconds": 4.023904}
+{"id": 126, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "465", "seconds": 3.942106}
+{"id": 127, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "517", "seconds": 3.134452}
+{"id": 128, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-243", "seconds": 3.360833}
+{"id": 129, "group": "repair", "correct": true, "finish": "stop", "tokens": 9, "answer": "x*(x-228)", "seconds": 4.079606}
+{"id": 130, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-158\",\n  \"count\": 26,\n  \"insured", "seconds": 6.557951}
+{"id": 131, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Bram", "seconds": 3.421333}
+{"id": 132, "group": "instructions", "correct": false, "finish": "stop", "tokens": 10, "answer": "ENO-IRIS-NORA-BRAM", "seconds": 3.765014}
+{"id": 133, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "471", "seconds": 3.935504}
+{"id": 134, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "112", "seconds": 2.71804}
+{"id": 135, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 246) // 27", "seconds": 4.460943}
+{"id": 136, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*232-246", "seconds": 4.539306}
+{"id": 137, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-159\",\n  \"count\": 27,\n  \"insured", "seconds": 6.521838}
+{"id": 138, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "48", "seconds": 3.458414}
+{"id": 139, "group": "instructions", "correct": false, "finish": "stop", "tokens": 11, "answer": "PIA RAE LILA JUNO", "seconds": 3.944216}
+{"id": 140, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "478", "seconds": 3.955478}
+{"id": 141, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "5112", "seconds": 2.962506}
+{"id": 142, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 289 + 16", "seconds": 4.117637}
+{"id": 143, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+298*16", "seconds": 3.961941}
+{"id": 144, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-160\",\n  \"count\": 16,\n  \"insured", "seconds": 6.560262}
+{"id": 145, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Eno", "seconds": 3.417484}
+{"id": 146, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "Iris-WREN-ENO-PIA", "seconds": 4.224214}
+{"id": 147, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "587", "seconds": 3.959228}
+{"id": 148, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "313", "seconds": 2.938741}
+{"id": 149, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x + 286) % 10", "seconds": 4.423194}
+{"id": 150, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 293", "seconds": 3.51684}
+{"id": 151, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-161\",\n  \"count\": 10,\n  \"insured", "seconds": 6.462617}
+{"id": 152, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Bram", "seconds": 3.397592}
+{"id": 153, "group": "instructions", "correct": false, "finish": "stop", "tokens": 10, "answer": "THO-BRA-NE-ORA", "seconds": 3.741409}
+{"id": 154, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "579", "seconds": 3.916351}
+{"id": 155, "group": "math", "correct": true, "finish": "stop", "tokens": 4, "answer": "566", "seconds": 3.042783}
+{"id": 156, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-269", "seconds": 3.316192}
+{"id": 157, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "(x - 293) * x", "seconds": 4.240789}
+{"id": 158, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-162\",\n  \"count\": 4,\n  \"insured\":", "seconds": 6.619491}
+{"id": 159, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "33", "seconds": 3.439925}
+{"id": 160, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "KATO-WREN-FINN-BRAM", "seconds": 4.041046}
+{"id": 161, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "562", "seconds": 3.919574}
+{"id": 162, "group": "math", "correct": false, "finish": "stop", "tokens": 2, "answer": "1", "seconds": 2.240229}
+{"id": 163, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "(x - 254) // 8", "seconds": 4.185802}
+{"id": 164, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*301-254", "seconds": 4.479302}
+{"id": 165, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-163\",\n  \"count\": 8,\n  \"insured\":", "seconds": 6.599622}
+{"id": 166, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Pia", "seconds": 3.394045}
+{"id": 167, "group": "instructions", "correct": false, "finish": "stop", "tokens": 8, "answer": "ENO-WREN-PIA", "seconds": 3.420815}
+{"id": 168, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "555", "seconds": 3.92472}
+{"id": 169, "group": "math", "correct": false, "finish": "stop", "tokens": 6, "answer": "10106", "seconds": 3.175488}
+{"id": 170, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 304 + 26", "seconds": 4.040524}
+{"id": 171, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+316*26", "seconds": 3.978189}
+{"id": 172, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-164\",\n  \"count\": 26,\n  \"insured", "seconds": 6.540774}
+{"id": 173, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Eno", "seconds": 3.424993}
+{"id": 174, "group": "instructions", "correct": true, "finish": "stop", "tokens": 10, "answer": "FINN-ENO-IRIS-THEO", "seconds": 3.658352}
+{"id": 175, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "620", "seconds": 3.956337}
+{"id": 176, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "351", "seconds": 3.001828}
+{"id": 177, "group": "python", "correct": false, "finish": "stop", "tokens": 11, "answer": "x + 351 % 41", "seconds": 4.260208}
+{"id": 178, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 346", "seconds": 3.584756}
+{"id": 179, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-165\",\n  \"count\": 41,\n  \"insured", "seconds": 6.552998}
+{"id": 180, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "95", "seconds": 3.240764}
+{"id": 181, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "WREN-KATO-BRAM-JUNO", "seconds": 4.220164}
+{"id": 182, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "697", "seconds": 3.938477}
+{"id": 183, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "612", "seconds": 3.140544}
+{"id": 184, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-338", "seconds": 3.345483}
+{"id": 185, "group": "repair", "correct": true, "finish": "stop", "tokens": 9, "answer": "x*(x-334)", "seconds": 4.078132}
+{"id": 186, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-166\",\n  \"count\": 40,\n  \"insured", "seconds": 6.595473}
+{"id": 187, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Eno", "seconds": 3.361955}
+{"id": 188, "group": "instructions", "correct": false, "finish": "stop", "tokens": 11, "answer": "ENO-PIA-LILA-JUNO", "seconds": 4.038063}
+{"id": 189, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "672", "seconds": 3.92266}
+{"id": 190, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "120", "seconds": 2.724077}
+{"id": 191, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 320) // 23", "seconds": 4.495276}
+{"id": 192, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*309-320", "seconds": 4.483997}
+{"id": 193, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-167\",\n  \"count\": 23,\n  \"insured", "seconds": 6.554304}
+{"id": 194, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Iris", "seconds": 3.379574}
+{"id": 195, "group": "instructions", "correct": false, "finish": "stop", "tokens": 11, "answer": "IRIS-BRAM-THEO-PIA", "seconds": 3.860195}
+{"id": 196, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "629", "seconds": 3.90016}
+{"id": 197, "group": "math", "correct": false, "finish": "stop", "tokens": 6, "answer": "12616", "seconds": 3.179295}
+{"id": 198, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 395 + 31", "seconds": 4.100837}
+{"id": 199, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+357*31", "seconds": 4.005115}
+{"id": 200, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-168\",\n  \"count\": 31,\n  \"insured", "seconds": 6.635672}
+{"id": 201, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "77", "seconds": 3.424242}
+{"id": 202, "group": "instructions", "correct": true, "finish": "stop", "tokens": 11, "answer": "IRIS-WREN-NORA-BRAM", "seconds": 3.940961}
+{"id": 203, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "752", "seconds": 3.893989}
+{"id": 204, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "360", "seconds": 3.080805}
+{"id": 205, "group": "python", "correct": false, "finish": "stop", "tokens": 11, "answer": "x + 357 % 40", "seconds": 4.28108}
+{"id": 206, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 378", "seconds": 3.616861}
+{"id": 207, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-169\",\n  \"count\": 40,\n  \"insured", "seconds": 6.580695}
+{"id": 208, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Bram", "seconds": 3.384633}
+{"id": 209, "group": "instructions", "correct": true, "finish": "stop", "tokens": 10, "answer": "IRIS-ENO-BRAM-KATO", "seconds": 3.801787}
+{"id": 210, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "735", "seconds": 3.95883}
+{"id": 211, "group": "math", "correct": true, "finish": "stop", "tokens": 4, "answer": "783", "seconds": 3.154588}
+{"id": 212, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-383", "seconds": 3.367056}
+{"id": 213, "group": "repair", "correct": true, "finish": "stop", "tokens": 9, "answer": "x*(x-364)", "seconds": 4.078168}
+{"id": 214, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-170\",\n  \"count\": 36,\n  \"insured", "seconds": 6.602141}
+{"id": 215, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Juno", "seconds": 3.452369}
+{"id": 216, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "JUNO-BRAM-NORA-FINN", "seconds": 4.079895}
+{"id": 217, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "747", "seconds": 3.884816}
+{"id": 218, "group": "math", "correct": false, "finish": "stop", "tokens": 3, "answer": "11", "seconds": 2.362441}
+{"id": 219, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "(x - 387) // 7", "seconds": 4.197079}
+{"id": 220, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*382-387", "seconds": 4.438635}
+{"id": 221, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-171\",\n  \"count\": 7,\n  \"insured\":", "seconds": 6.621961}
+{"id": 222, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "88", "seconds": 3.495842}
+{"id": 223, "group": "instructions", "correct": false, "finish": "stop", "tokens": 13, "answer": "WREN-LILA-KATO-THEO", "seconds": 4.26306}
+{"id": 224, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "769", "seconds": 3.935392}
+{"id": 225, "group": "math", "correct": false, "finish": "stop", "tokens": 6, "answer": "16237", "seconds": 3.142193}
+{"id": 226, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 442 + 39", "seconds": 4.000722}
+{"id": 227, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+437*39", "seconds": 3.981797}
+{"id": 228, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-172\",\n  \"count\": 39,\n  \"insured", "seconds": 6.479872}
+{"id": 229, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Iris", "seconds": 3.376665}
+{"id": 230, "group": "instructions", "correct": false, "finish": "stop", "tokens": 13, "answer": "JUNO-IRIS-PIA-RAE", "seconds": 4.205579}
+{"id": 231, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "879", "seconds": 3.938693}
+{"id": 232, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "445", "seconds": 3.035919}
+{"id": 233, "group": "python", "correct": false, "finish": "stop", "tokens": 11, "answer": "x + 448 % 35", "seconds": 4.245807}
+{"id": 234, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 441", "seconds": 3.578751}
+{"id": 235, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-173\",\n  \"count\": 35,\n  \"insured", "seconds": 6.493972}
+{"id": 236, "group": "document", "correct": true, "finish": "stop", "tokens": 2, "answer": "Finn", "seconds": 3.282267}
+{"id": 237, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "WREN-JUNO-FINN-PIA", "seconds": 4.099197}
+{"id": 238, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "889", "seconds": 3.920832}
+{"id": 239, "group": "math", "correct": true, "finish": "stop", "tokens": 4, "answer": "841", "seconds": 3.12344}
+{"id": 240, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-407", "seconds": 3.374753}
+{"id": 241, "group": "repair", "correct": true, "finish": "stop", "tokens": 9, "answer": "x*(x-419)", "seconds": 4.085023}
+{"id": 242, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-174\",\n  \"count\": 15,\n  \"insured", "seconds": 6.415482}
+{"id": 243, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "86", "seconds": 3.420681}
+{"id": 244, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "ENO-NORA-PIA-WREN", "seconds": 4.199415}
+{"id": 245, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "826", "seconds": 3.918937}
+{"id": 246, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "2201", "seconds": 2.879102}
+{"id": 247, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 443) // 15", "seconds": 4.447401}
+{"id": 248, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*418-443", "seconds": 4.453758}
+{"id": 249, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-175\",\n  \"count\": 15,\n  \"insured", "seconds": 6.559622}
+{"id": 250, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Lila", "seconds": 3.439676}
+{"id": 251, "group": "instructions", "correct": false, "finish": "stop", "tokens": 11, "answer": "JUNO-LILA-BRAM-PIA", "seconds": 3.925713}
+{"id": 252, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "861", "seconds": 3.934478}
+{"id": 253, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "1722", "seconds": 3.002036}
+{"id": 254, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 456 + 29", "seconds": 4.08187}
+{"id": 255, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+494*29", "seconds": 3.99617}
+{"id": 256, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-176\",\n  \"count\": 29,\n  \"insured", "seconds": 6.518983}
+{"id": 257, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Lila", "seconds": 3.423268}
+{"id": 258, "group": "instructions", "correct": false, "finish": "stop", "tokens": 13, "answer": "NORA-RAE-PIA-LILA", "seconds": 4.279328}
+{"id": 259, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "950", "seconds": 3.938228}
+{"id": 260, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "465", "seconds": 3.039618}
+{"id": 261, "group": "python", "correct": false, "finish": "stop", "tokens": 11, "answer": "x + 467 % 43", "seconds": 4.279991}
+{"id": 262, "group": "repair", "correct": true, "finish": "stop", "tokens": 6, "answer": "x%495", "seconds": 3.419552}
+{"id": 263, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-177\",\n  \"count\": 43,\n  \"insured", "seconds": 6.541343}
+{"id": 264, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "85", "seconds": 3.420241}
+{"id": 265, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "WREN-THEO-IRIS-NORA", "seconds": 4.158809}
+{"id": 266, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "962", "seconds": 3.860084}
+{"id": 267, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "1037", "seconds": 3.359798}
+{"id": 268, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-498", "seconds": 3.359813}
+{"id": 269, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x - 474 * x", "seconds": 3.979608}
+{"id": 270, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-178\",\n  \"count\": 15,\n  \"insured", "seconds": 6.600715}
+{"id": 271, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Lila", "seconds": 3.441026}
+{"id": 272, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "LILA-RAE-THEO-FINN", "seconds": 4.119254}
+{"id": 273, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "972", "seconds": 3.923253}
+{"id": 274, "group": "math", "correct": false, "finish": "stop", "tokens": 2, "answer": "1", "seconds": 2.436522}
+{"id": 275, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 487) // 43", "seconds": 4.502053}
+{"id": 276, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*486-487", "seconds": 4.359727}
+{"id": 277, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-179\",\n  \"count\": 43,\n  \"insured", "seconds": 6.596928}
+{"id": 278, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Nora", "seconds": 3.482039}
+{"id": 279, "group": "instructions", "correct": true, "finish": "stop", "tokens": 11, "answer": "LILA-RAE-NORA-BRAM", "seconds": 3.945053}
+{"id": 280, "group": "dialogue", "correct": true, "finish": "stop", "tokens": 4, "answer": "973", "seconds": 3.993355}
+{"id": 281, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "1614", "seconds": 2.981185}
+{"id": 282, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 521 + 24", "seconds": 4.018645}
+{"id": 283, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+550*24", "seconds": 4.026015}
+{"id": 284, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-180\",\n  \"count\": 24,\n  \"insured", "seconds": 6.653349}
+{"id": 285, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "29", "seconds": 3.439904}
+{"id": 286, "group": "instructions", "correct": false, "finish": "stop", "tokens": 13, "answer": "LILA-ENO-REA-THEO", "seconds": 4.425027}
+{"id": 287, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "512", "seconds": 3.059864}
+{"id": 288, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x + 516) % 32", "seconds": 4.456002}
+{"id": 289, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 537", "seconds": 3.600974}
+{"id": 290, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-181\",\n  \"count\": 32,\n  \"insured", "seconds": 6.438226}
+{"id": 291, "group": "document", "correct": true, "finish": "stop", "tokens": 2, "answer": "Finn", "seconds": 3.10231}
+{"id": 292, "group": "instructions", "correct": false, "finish": "stop", "tokens": 11, "answer": "RAE-IRIS-FINN-THEO", "seconds": 3.897837}
+{"id": 293, "group": "math", "correct": true, "finish": "stop", "tokens": 5, "answer": "1051", "seconds": 3.302343}
+{"id": 294, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-505", "seconds": 3.337442}
+{"id": 295, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x - 504 * x", "seconds": 4.08618}
+{"id": 296, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-182\",\n  \"count\": 42,\n  \"insured", "seconds": 6.457949}
+{"id": 297, "group": "document", "correct": true, "finish": "stop", "tokens": 2, "answer": "Finn", "seconds": 3.182195}
+{"id": 298, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "WREN-KATO-FINN-PIA", "seconds": 4.194578}
+{"id": 299, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "100", "seconds": 2.781135}
+{"id": 300, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 509) // 35", "seconds": 4.442}
+{"id": 301, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*515-509", "seconds": 4.441789}
+{"id": 302, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-183\",\n  \"count\": 35,\n  \"insured", "seconds": 6.294527}
+{"id": 303, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "16", "seconds": 3.386061}
+{"id": 304, "group": "instructions", "correct": true, "finish": "stop", "tokens": 13, "answer": "JUNO-WREN-KATO-FINN", "seconds": 4.338769}
+{"id": 305, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "1653", "seconds": 2.936241}
+{"id": 306, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 570 + 27", "seconds": 4.063144}
+{"id": 307, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+558*27", "seconds": 3.961012}
+{"id": 308, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-184\",\n  \"count\": 27,\n  \"insured", "seconds": 6.514363}
+{"id": 309, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Nora", "seconds": 3.304178}
+{"id": 310, "group": "instructions", "correct": false, "finish": "stop", "tokens": 13, "answer": "IRIS-NORA-LAILA-RAE", "seconds": 4.24077}
+{"id": 311, "group": "math", "correct": false, "finish": "length", "tokens": 24, "answer": "6347 / 11 = 577 remainder 0 (since 577 * ", "seconds": 6.713979}
+{"id": 312, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x + 577) % 11", "seconds": 4.403008}
+{"id": 313, "group": "repair", "correct": true, "finish": "stop", "tokens": 6, "answer": "x%598", "seconds": 3.417587}
+{"id": 314, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-185\",\n  \"count\": 11,\n  \"insured", "seconds": 6.480943}
+{"id": 315, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Wren", "seconds": 3.403065}
+{"id": 316, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "RAE-LILA-IRIS-WREN", "seconds": 4.195911}
+{"id": 317, "group": "math", "correct": true, "finish": "stop", "tokens": 5, "answer": "1176", "seconds": 3.342221}
+{"id": 318, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-562", "seconds": 3.298605}
+{"id": 319, "group": "repair", "correct": true, "finish": "stop", "tokens": 9, "answer": "x*(x-567)", "seconds": 4.045695}
+{"id": 320, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-186\",\n  \"count\": 47,\n  \"insured", "seconds": 6.45399}
+{"id": 321, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "48", "seconds": 3.442709}
+{"id": 322, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "LILA-JUNO-THEO-BRAM", "seconds": 4.136453}
+{"id": 323, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "101", "seconds": 2.685603}
+{"id": 324, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 578) // 10", "seconds": 4.477298}
+{"id": 325, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*589-578", "seconds": 4.463118}
+{"id": 326, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-187\",\n  \"count\": 10,\n  \"insured", "seconds": 6.539404}
+{"id": 327, "group": "document", "correct": true, "finish": "stop", "tokens": 2, "answer": "Finn", "seconds": 3.126744}
+{"id": 328, "group": "instructions", "correct": true, "finish": "stop", "tokens": 11, "answer": "NORA-PIA-FINN-BRAM", "seconds": 3.812833}
+{"id": 329, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "1254", "seconds": 2.961531}
+{"id": 330, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 607 + 20", "seconds": 4.11916}
+{"id": 331, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+641*20", "seconds": 4.01604}
+{"id": 332, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"LA-188\",\n  \"count\": 20,\n  \"insured", "seconds": 6.537677}
+{"id": 333, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Lila", "seconds": 3.420703}
+{"id": 334, "group": "instructions", "correct": false, "finish": "stop", "tokens": 13, "answer": "WREN-KATO-NORA-LILA", "seconds": 4.300418}
+{"id": 335, "group": "math", "correct": false, "finish": "stop", "tokens": 3, "answer": "65", "seconds": 2.840938}
+{"id": 336, "group": "python", "correct": false, "finish": "stop", "tokens": 11, "answer": "x + 642 % 49", "seconds": 4.002518}
+{"id": 337, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 641", "seconds": 3.618199}
+{"id": 338, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-189\",\n  \"count\": 49,\n  \"insured", "seconds": 6.579829}
+{"id": 339, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "12", "seconds": 3.376916}
+{"id": 340, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "RAE-NORA-FINN-THEO", "seconds": 4.081007}
+{"id": 341, "group": "math", "correct": true, "finish": "stop", "tokens": 5, "answer": "1297", "seconds": 3.419547}
+{"id": 342, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-605", "seconds": 3.366862}
+{"id": 343, "group": "repair", "correct": true, "finish": "stop", "tokens": 9, "answer": "x*(x-649)", "seconds": 3.881069}
+{"id": 344, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-190\",\n  \"count\": 43,\n  \"insured", "seconds": 6.534305}
+{"id": 345, "group": "document", "correct": true, "finish": "stop", "tokens": 2, "answer": "Finn", "seconds": 3.121932}
+{"id": 346, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "NORA-BRAM-JUNO-FINN", "seconds": 4.055531}
+{"id": 347, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "2500", "seconds": 2.9661}
+{"id": 348, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 631) // 40", "seconds": 4.495127}
+{"id": 349, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*610-631", "seconds": 4.458349}
+{"id": 350, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-191\",\n  \"count\": 40,\n  \"insured", "seconds": 6.600069}
+{"id": 351, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Juno", "seconds": 3.346863}
+{"id": 352, "group": "instructions", "correct": false, "finish": "stop", "tokens": 13, "answer": "LILA-WREN-JUNO-NORA", "seconds": 4.418268}
+{"id": 353, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "1460", "seconds": 2.956938}
+{"id": 354, "group": "python", "correct": true, "finish": "stop", "tokens": 11, "answer": "x * 699 + 20", "seconds": 4.099506}
+{"id": 355, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x+662*20", "seconds": 4.018631}
+{"id": 356, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-192\",\n  \"count\": 20,\n  \"insured", "seconds": 6.565554}
+{"id": 357, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "68", "seconds": 3.380319}
+{"id": 358, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "IRIS-JUNO-REA-PIA", "seconds": 4.059625}
+{"id": 359, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "670", "seconds": 2.873685}
+{"id": 360, "group": "python", "correct": false, "finish": "stop", "tokens": 10, "answer": "x + 668 % 9", "seconds": 4.186246}
+{"id": 361, "group": "repair", "correct": true, "finish": "stop", "tokens": 7, "answer": "x % 701", "seconds": 3.595694}
+{"id": 362, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-193\",\n  \"count\": 9,\n  \"insured\":", "seconds": 6.718201}
+{"id": 363, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Iris", "seconds": 3.403332}
+{"id": 364, "group": "instructions", "correct": false, "finish": "stop", "tokens": 13, "answer": "KATO - ENO - IRIS - FINN", "seconds": 4.417318}
+{"id": 365, "group": "math", "correct": true, "finish": "stop", "tokens": 5, "answer": "1387", "seconds": 3.379477}
+{"id": 366, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-685", "seconds": 3.384111}
+{"id": 367, "group": "repair", "correct": false, "finish": "stop", "tokens": 9, "answer": "x - 662 * x", "seconds": 4.07999}
+{"id": 368, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-194\",\n  \"count\": 40,\n  \"insured", "seconds": 6.575625}
+{"id": 369, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Juno", "seconds": 3.346039}
+{"id": 370, "group": "instructions", "correct": false, "finish": "stop", "tokens": 12, "answer": "WREN-ENO-JUNO-PIA", "seconds": 4.236558}
+{"id": 371, "group": "math", "correct": false, "finish": "stop", "tokens": 6, "answer": "13658", "seconds": 3.218694}
+{"id": 372, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 700) // 20", "seconds": 4.498645}
+{"id": 373, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*658-700", "seconds": 4.482293}
+{"id": 374, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-195\",\n  \"count\": 20,\n  \"insured", "seconds": 6.423753}
+{"id": 375, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "55", "seconds": 3.394384}
+{"id": 376, "group": "instructions", "correct": false, "finish": "stop", "tokens": 11, "answer": "PIA-IRIS-JUNO-FINN", "seconds": 3.765971}
+{"id": 377, "group": "math", "correct": false, "finish": "stop", "tokens": 5, "answer": "5160", "seconds": 3.076669}
+{"id": 378, "group": "python", "correct": true, "finish": "stop", "tokens": 10, "answer": "x * 732 + 7", "seconds": 3.996657}
+{"id": 379, "group": "repair", "correct": false, "finish": "stop", "tokens": 8, "answer": "x+746*7", "seconds": 3.762193}
+{"id": 380, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"RV-196\",\n  \"count\": 7,\n  \"insured\":", "seconds": 6.504439}
+{"id": 381, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Kato", "seconds": 3.474023}
+{"id": 382, "group": "instructions", "correct": true, "finish": "stop", "tokens": 11, "answer": "KATO-BRAM-IRIS-NORA", "seconds": 3.883551}
+{"id": 383, "group": "math", "correct": false, "finish": "stop", "tokens": 4, "answer": "752", "seconds": 3.035936}
+{"id": 384, "group": "python", "correct": false, "finish": "stop", "tokens": 11, "answer": "x + 752 % 29", "seconds": 4.244453}
+{"id": 385, "group": "repair", "correct": true, "finish": "stop", "tokens": 6, "answer": "x%746", "seconds": 3.397462}
+{"id": 386, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-197\",\n  \"count\": 29,\n  \"insured", "seconds": 6.464019}
+{"id": 387, "group": "document", "correct": true, "finish": "stop", "tokens": 2, "answer": "Finn", "seconds": 3.220739}
+{"id": 388, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "IRIS-JUNO-THEO-FINN", "seconds": 4.013074}
+{"id": 389, "group": "math", "correct": true, "finish": "stop", "tokens": 5, "answer": "1474", "seconds": 3.325835}
+{"id": 390, "group": "python", "correct": true, "finish": "stop", "tokens": 8, "answer": "x**2-749", "seconds": 3.360815}
+{"id": 391, "group": "repair", "correct": true, "finish": "stop", "tokens": 9, "answer": "x*(x-708)", "seconds": 4.052773}
+{"id": 392, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"ST-198\",\n  \"count\": 17,\n  \"insured", "seconds": 6.461892}
+{"id": 393, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "46", "seconds": 3.424238}
+{"id": 394, "group": "instructions", "correct": false, "finish": "stop", "tokens": 11, "answer": "ENO-BRAM-REA-NORA", "seconds": 3.916877}
+{"id": 395, "group": "math", "correct": false, "finish": "stop", "tokens": 3, "answer": "12", "seconds": 2.519632}
+{"id": 396, "group": "python", "correct": true, "finish": "stop", "tokens": 12, "answer": "(x - 719) // 28", "seconds": 4.419376}
+{"id": 397, "group": "repair", "correct": true, "finish": "stop", "tokens": 10, "answer": "x*706-719", "seconds": 4.423746}
+{"id": 398, "group": "json", "correct": false, "finish": "length", "tokens": 24, "answer": "{\n  \"id\": \"OD-199\",\n  \"count\": 28,\n  \"insured", "seconds": 6.380244}
+{"id": 399, "group": "document", "correct": true, "finish": "stop", "tokens": 3, "answer": "Iris", "seconds": 3.458447}
+{"id": 400, "group": "instructions", "correct": true, "finish": "stop", "tokens": 12, "answer": "IRIS-FINN-LILA-NORA", "seconds": 4.116729}

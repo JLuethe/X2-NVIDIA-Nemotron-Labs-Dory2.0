@@ -16,5 +16,5 @@ for model in .local/dory-x2-loop-q8.gguf "$out"/{pure,km,q8,conventional,combine
     [[ -s "$model" ]] || continue
     name=$(basename "$model" .gguf)
     "$ppl" "${opts[@]}" -m "$model" --kl-divergence-base "$base" --kl-divergence >"$out/kl-$name.log" 2>&1
-    grep -q 'KL divergence statistics' "$out/kl-$name.log"
+    grep -Eq '^[[:space:]]*1[[:space:]]+[0-9]+[.][0-9]+.*±.*%' "$out/kl-$name.log"
 done

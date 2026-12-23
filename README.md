@@ -8,6 +8,8 @@ Dory can run the same 24 layers one to four times per token. You can change the 
 
 ## Current status
 
+[Overnight CPU results](results/overnight/) cover 400 synthetic tasks at each loop count. Four loops solved 233/400. Two loops gave the lowest time per correct answer under a 160% CPU quota. Full-model NPU evaluation remains blocked by FastRPC allocation failures.
+
 The [2.52 GB mixed-precision GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) is public. The [64 × 32 Hexagon kernel](kernels/) shown as “Next up” in the illustration now runs on the Zenbook. It is opt-in and uses the same weights.
 
 | Check | Result |
