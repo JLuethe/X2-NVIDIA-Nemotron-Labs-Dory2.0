@@ -15,7 +15,9 @@ import urllib.request
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('loops', nargs='?', type=int, default=2, choices=range(1, 5))
-parser.add_argument('--cpu', action='store_true', help='Run on Oryon instead of Hexagon')
+mode = parser.add_mutually_exclusive_group()
+mode.add_argument('--low-memory', action='store_true', help='Use partial Hexagon offload')
+mode.add_argument('--cpu', action='store_true', help='Run on Oryon instead of Hexagon')
 args = parser.parse_args()
 os.chdir(Path(__file__).resolve().parent)
 device = 'cpu' if args.cpu else 'htp'
@@ -72,8 +74,11 @@ def chat():
             print(error.read().decode()[:500], 'Use /new to reset the conversation.')
 
 
-print(f"Starting Dory on {'Oryon' if args.cpu else 'Hexagon'} with {args.loops} loop(s)...", flush=True)
+target = 'Oryon' if args.cpu else 'Oryon + Hexagon' if args.low_memory else 'Hexagon'
+print(f"Starting Dory on {target} with {args.loops} loop(s)...", flush=True)
 cmd = [sys.executable, 'scripts/x2.py', device, '--loops', str(args.loops), '--serve', port]
+if args.low_memory:
+    cmd.append('--low-memory')
 with tempfile.TemporaryFile() as log:
     proc = subprocess.Popen(cmd, stdout=log, stderr=log, env=env, start_new_session=True)
     try:
@@ -82,7 +87,7 @@ with tempfile.TemporaryFile() as log:
             if proc.poll() is not None or time.monotonic() > deadline:
                 log.seek(max(0, log.tell() - 800))
                 print(log.read().decode(errors='replace'), file=sys.stderr)
-                raise SystemExit('Startup failed. See HEXAGON.md for setup or try ./chat --cpu.')
+                raise SystemExit('Startup failed. See HEXAGON.md or try ./chat --low-memory or ./chat --cpu.')
             try:
                 req = urllib.request.Request(url + '/v1/models', headers=headers)
                 with urllib.request.urlopen(req, timeout=3) as r:
