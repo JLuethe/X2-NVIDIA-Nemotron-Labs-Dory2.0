@@ -1,0 +1,237 @@
+[
+  {
+    "model": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "rpc": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a",
+    "loops": 1,
+    "prompt_tokens": 32,
+    "measured_trials": 2,
+    "builds": {
+      "rect-overlap": {
+        "dsp": "7753ebb25b32d72a20f3665a9fb32aa04a6840849252a4b962bdd83b63d3634d",
+        "graph": null,
+        "prompt_ms": 196.79149999999998,
+        "decode_tps": 24.241166345212,
+        "wall_ms": 486.4127579999149
+      },
+      "rect-decode": {
+        "dsp": "3527a8c06241283c7d4a84b98ee90dbfae52f57182642ca5c6f08354c3b91065",
+        "graph": null,
+        "prompt_ms": 197.27100000000002,
+        "decode_tps": 24.517671422250558,
+        "wall_ms": 483.61328099997536
+      }
+    }
+  },
+  {
+    "model": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "rpc": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a",
+    "loops": 2,
+    "prompt_tokens": 32,
+    "measured_trials": 2,
+    "builds": {
+      "rect-overlap": {
+        "dsp": "7753ebb25b32d72a20f3665a9fb32aa04a6840849252a4b962bdd83b63d3634d",
+        "graph": null,
+        "prompt_ms": 289.033,
+        "decode_tps": 17.296477346625707,
+        "wall_ms": 694.7657849999587
+      },
+      "rect-decode": {
+        "dsp": "3527a8c06241283c7d4a84b98ee90dbfae52f57182642ca5c6f08354c3b91065",
+        "graph": null,
+        "prompt_ms": 290.852,
+        "decode_tps": 17.34996788669036,
+        "wall_ms": 695.2504250000402
+      }
+    }
+  },
+  {
+    "model": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "rpc": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a",
+    "loops": 3,
+    "prompt_tokens": 32,
+    "measured_trials": 2,
+    "builds": {
+      "rect-overlap": {
+        "dsp": "7753ebb25b32d72a20f3665a9fb32aa04a6840849252a4b962bdd83b63d3634d",
+        "graph": null,
+        "prompt_ms": 380.71799999999996,
+        "decode_tps": 13.506511446405124,
+        "wall_ms": 899.9908150000238
+      },
+      "rect-decode": {
+        "dsp": "3527a8c06241283c7d4a84b98ee90dbfae52f57182642ca5c6f08354c3b91065",
+        "graph": null,
+        "prompt_ms": 384.1065,
+        "decode_tps": 13.493130586377754,
+        "wall_ms": 903.9387185000578
+      }
+    }
+  },
+  {
+    "model": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "rpc": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a",
+    "loops": 4,
+    "prompt_tokens": 32,
+    "measured_trials": 2,
+    "builds": {
+      "rect-overlap": {
+        "dsp": "7753ebb25b32d72a20f3665a9fb32aa04a6840849252a4b962bdd83b63d3634d",
+        "graph": null,
+        "prompt_ms": 471.4805,
+        "decode_tps": 11.090977597611143,
+        "wall_ms": 1103.645945999915
+      },
+      "rect-decode": {
+        "dsp": "3527a8c06241283c7d4a84b98ee90dbfae52f57182642ca5c6f08354c3b91065",
+        "graph": null,
+        "prompt_ms": 476.719,
+        "decode_tps": 11.07299761653096,
+        "wall_ms": 1109.9218995000228
+      }
+    }
+  },
+  {
+    "model": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "rpc": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a",
+    "loops": 1,
+    "prompt_tokens": 32,
+    "measured_trials": 2,
+    "builds": {
+      "rect-prefill": {
+        "dsp": "23e2cb8ca394447b4803a6d91a3d87ad36f2e72692abf56e8891ed93917a64ba",
+        "graph": null,
+        "prompt_ms": 196.0875,
+        "decode_tps": 24.402040379398205,
+        "wall_ms": 483.7626139999429
+      },
+      "rect-last-dma": {
+        "dsp": "a303608a5fb7d8be64f87ee404417f7c60e95bd2a7477054ff1a96d5410e5cca",
+        "graph": "c00d5895cec69fa863fd1243a57aa83cddf0dd867aff584cd0b59fa693612149",
+        "prompt_ms": 194.982,
+        "decode_tps": 24.84820340524947,
+        "wall_ms": 477.5702274998821
+      }
+    }
+  },
+  {
+    "model": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "rpc": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a",
+    "loops": 1,
+    "prompt_tokens": 64,
+    "measured_trials": 3,
+    "builds": {
+      "rect-eight-dma": {
+        "dsp": "5676b02deb630d1ba3b6ab64ae30536e628f0ac75f6d895b1e12b26ca6fdebf9",
+        "graph": null,
+        "prompt_ms": 238.348,
+        "decode_tps": 24.043778912644143,
+        "wall_ms": 861.9293619999553
+      },
+      "rect-decode": {
+        "dsp": "3527a8c06241283c7d4a84b98ee90dbfae52f57182642ca5c6f08354c3b91065",
+        "graph": null,
+        "prompt_ms": 236.9,
+        "decode_tps": 24.448562669000687,
+        "wall_ms": 851.3896429999477
+      },
+      "rect-prefill": {
+        "dsp": "23e2cb8ca394447b4803a6d91a3d87ad36f2e72692abf56e8891ed93917a64ba",
+        "graph": null,
+        "prompt_ms": 234.2,
+        "decode_tps": 24.32490286255457,
+        "wall_ms": 851.6219069999806
+      }
+    }
+  },
+  {
+    "model": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "rpc": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a",
+    "loops": 1,
+    "prompt_tokens": 128,
+    "measured_trials": 3,
+    "builds": {
+      "rect-eight-dma": {
+        "dsp": "5676b02deb630d1ba3b6ab64ae30536e628f0ac75f6d895b1e12b26ca6fdebf9",
+        "graph": null,
+        "prompt_ms": 408.186,
+        "decode_tps": 24.019023066268485,
+        "wall_ms": 1031.369285999972
+      },
+      "rect-decode": {
+        "dsp": "3527a8c06241283c7d4a84b98ee90dbfae52f57182642ca5c6f08354c3b91065",
+        "graph": null,
+        "prompt_ms": 407.493,
+        "decode_tps": 24.389014537478598,
+        "wall_ms": 1023.0414689999634
+      },
+      "rect-prefill": {
+        "dsp": "23e2cb8ca394447b4803a6d91a3d87ad36f2e72692abf56e8891ed93917a64ba",
+        "graph": null,
+        "prompt_ms": 400.376,
+        "decode_tps": 24.406713473319392,
+        "wall_ms": 1016.1415889999716
+      }
+    }
+  },
+  {
+    "model": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "rpc": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a",
+    "loops": 1,
+    "prompt_tokens": 256,
+    "measured_trials": 3,
+    "builds": {
+      "rect-eight-dma": {
+        "dsp": "5676b02deb630d1ba3b6ab64ae30536e628f0ac75f6d895b1e12b26ca6fdebf9",
+        "graph": null,
+        "prompt_ms": 714.905,
+        "decode_tps": 23.979013567325875,
+        "wall_ms": 1342.3665779998828
+      },
+      "rect-decode": {
+        "dsp": "3527a8c06241283c7d4a84b98ee90dbfae52f57182642ca5c6f08354c3b91065",
+        "graph": null,
+        "prompt_ms": 715.968,
+        "decode_tps": 24.280409594322915,
+        "wall_ms": 1335.1086129998748
+      },
+      "rect-prefill": {
+        "dsp": "23e2cb8ca394447b4803a6d91a3d87ad36f2e72692abf56e8891ed93917a64ba",
+        "graph": null,
+        "prompt_ms": 700.146,
+        "decode_tps": 24.239995345920892,
+        "wall_ms": 1321.3880329999483
+      }
+    }
+  },
+  {
+    "model": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "rpc": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a",
+    "loops": 1,
+    "prompt_tokens": 512,
+    "measured_trials": 3,
+    "builds": {
+      "rect-eight-dma": {
+        "dsp": "5676b02deb630d1ba3b6ab64ae30536e628f0ac75f6d895b1e12b26ca6fdebf9",
+        "graph": null,
+        "prompt_ms": 1325.657,
+        "decode_tps": 24.098088860899402,
+        "wall_ms": 1949.4644610001615
+      },
+      "rect-decode": {
+        "dsp": "3527a8c06241283c7d4a84b98ee90dbfae52f57182642ca5c6f08354c3b91065",
+        "graph": null,
+        "prompt_ms": 1331.072,
+        "decode_tps": 24.225862561836514,
+        "wall_ms": 1951.4232090000405
+      },
+      "rect-prefill": {
+        "dsp": "23e2cb8ca394447b4803a6d91a3d87ad36f2e72692abf56e8891ed93917a64ba",
+        "graph": null,
+        "prompt_ms": 1303.27,
+        "decode_tps": 24.181223763372216,
+        "wall_ms": 1923.010263000151
+      }
+    }
+  }
+]

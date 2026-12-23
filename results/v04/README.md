@@ -78,3 +78,29 @@ The [automatic allocation proposal](plan.json) starts with Balanced and selects 
 The [four-prompt CPU screen](screen.json) gave the same scores for Balanced, Quality, Ultra, Q8, Q8 Head and Q8 Head with last-loop caching. All scored 0/4 at one loop and 2/4 at each higher depth. That leaves no evidence here for replacing the released weights. Q8 Head KV allocation grew from 96 to 240 MiB across depths with separate caches and stayed at 96 MiB with last-loop caching.
 
 In the [CPU drafting trial](pairs.json), the two- and four-loop verifiers each accepted 10/10 proposed tokens across two timed requests. Median latency increased from 1,090 to 1,813 ms and 1,745 to 2,386 ms respectively. Drafting remains experimental.
+
+## Short Hexagon comparisons
+
+With the experimental FastRPC library, the dedicated prefill build and its decode control each passed 13 prompt cases and 35 decode cases, with matching error measurements. The largest output and state errors were 5.10e-8 and 3.77e-7 respectively, rounded up. Trace capture at 8,192 events per thread lost dispatch records from 48 steps onward. At 65,536 events the checker verified the expected head and tile tags, including the 192-step case. The marked last-output build also passed 12 operator checks.
+
+The [paired timings](htp.json) use v0.2 Select, per-loop caching, four host threads and a 64-token microbatch. Each comparison checks identical prompt and output token IDs, including the warmup. Medians exclude the warmup. All tests started separate servers and ran sequentially. These are short measurements on one laptop.
+
+| Loops | Overlap control, tokens/s | Dedicated decode, tokens/s |
+|---:|---:|---:|
+| 1 | 24.24 | 24.52 |
+| 2 | 17.30 | 17.35 |
+| 3 | 13.51 | 13.49 |
+| 4 | 11.09 | 11.07 |
+
+Decode used two measured requests with 32 input and eight generated tokens. The one-loop gain fell to about 0.3% at two loops and disappeared at greater depth. A separate one-loop comparison of the prefill control with the marked graph and last-output kernel gave 24.40 and 24.85 tokens/s respectively. The candidate changes both the graph and DSP code. This result cannot isolate the contribution of either change.
+
+Prompt times below use one loop, three measured requests per build, and 16 generated tokens. Times exclude generation.
+
+| Input tokens | Eight-row, ms | Decode build, ms | Prefill build, ms |
+|---:|---:|---:|---:|
+| 64 | 238.35 | 236.90 | 234.20 |
+| 128 | 408.19 | 407.49 | 400.38 |
+| 256 | 714.91 | 715.97 | 700.15 |
+| 512 | 1,325.66 | 1,331.07 | 1,303.27 |
+
+The dedicated prefill build reduced median prompt latency by 1.7–2.1% versus eight-row across these lengths. The order was fixed at one loop. Repeat with reversed order and higher loop counts before changing the default.
