@@ -10,7 +10,28 @@ from statistics import median
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def depth(prompt):
+def depth(prompt, policy="balanced"):
+    """Choose before prefill. Formatting constraints do not imply easy reasoning."""
+    if policy not in ("fast", "balanced", "quality"):
+        raise ValueError("invalid routing policy")
+    base = complexity(prompt)
+    if policy == "fast":
+        return max(1, base - 1)
+    if policy == "quality":
+        return min(4, base + 1)
+    return base
+
+
+def complexity(prompt):
+    words = prompt.lower()
+    if re.search(r"\b(for|while)\b[^\n]*:|\b(recursive|induction|counterexample|traceback)\b", words):
+        return 4
+    if (len(re.findall(r"\b(before|after|earlier|later|greater|less)\b", words)) >= 2
+            or len(re.findall(r"\d+\s*[-+*/×÷]", words)) >= 2
+            or re.search(r"\b(how many|how much|remaining|total|probability)\b", words)):
+        return 3
+    if len(prompt.split()) > 250:
+        return 3
     if re.search(
         r"\b(prove|proof|derive|debug|repair|optimize)\b", prompt, re.IGNORECASE
     ):

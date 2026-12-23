@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 base=$PWD/.local
 variant=${1:-rect}
-[[ $variant == rect || $variant == rect-eight ]] || exit 2
+[[ $variant == rect || $variant == rect-eight || $variant == rect-last ]] || exit 2
 src_tree=$base/${variant#rect-}-src
 out=$base/$variant-dma
 [[ -f "$base/$variant/dsp/libggml-htp-rect-v81.so" ]] || {

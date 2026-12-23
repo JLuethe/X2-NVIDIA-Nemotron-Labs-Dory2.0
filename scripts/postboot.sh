@@ -21,12 +21,15 @@ for i in {1..180}; do
     sleep 2
 done
 exec > "$root/check.log" 2>&1
-mv "$root/previous" "$root/checked"
 trap 'rc=$?; printf "%s\n" "$rc" > "$root/exit-code"; echo "exit $rc"' EXIT
 date -Is
 python scripts/snapdragon.py > "$root/before.json"
-[[ -w /dev/fastrpc-cdsp && -r /dev/fastrpc-cdsp && -w /dev/dri/renderD128 ]]
+if [[ ! -w /dev/fastrpc-cdsp || ! -r /dev/fastrpc-cdsp || ! -w /dev/dri/renderD128 ]]; then
+    echo "Device access missing. Check permissions on /dev/fastrpc-cdsp and /dev/dri/renderD128 and rerun scripts/postboot.sh."
+    exit 1
+fi
 [[ -s $DORY_MODEL ]]
+mv "$root/previous" "$root/checked"
 run_check() {
     python scripts/cool-run.py timeout -k 2 45 taskset -c 0-3 python scripts/snapdragon.py "$@"
 }

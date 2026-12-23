@@ -1,4 +1,4 @@
-"""Equal loop-budget weighting of dense, per-input-channel imatrices."""
+"""Aggregate per-channel importance, normalizing repeated visits before weighting."""
 
 import os
 import hashlib
@@ -90,6 +90,11 @@ if sys.argv[1:] == ["--baseline"]:
         )
     )
     sys.exit()
+policy = os.getenv("DORY_IMATRIX_POLICY", "equal")
+if policy not in ("equal", "deep", "maximum", "select"):
+    raise ValueError("unknown policy")
+suffix = "" if policy == "equal" else "-" + policy
+stats = {}
 sources = [first] + [tensors(path)[0] for path in paths[1:]]
 if not first or any(s.keys() != first.keys() for s in sources):
     raise ValueError("Mismatched tensor sets")
@@ -118,14 +123,28 @@ for key in target:
     if not np.isfinite(means).all() or np.any(means < 0):
         raise ValueError(name)
     # Retain the single-pass effective sample count and chunk metadata.
-    target[field][:] = means.mean(axis=0) * rows[0]
+    mean = means.mean(axis=0)
+    high = means.max(axis=0)
+    weighted = np.average(means, axis=0, weights=[1, 1, 2, 2])
+    channel = int(np.argmax(np.ptp(means, axis=0)))
+    cv = means.std(axis=0) / np.maximum(mean, 1e-30)
+    strategy = policy
+    if policy == "select":
+        # Concentrate on the largest response if variation is widespread.
+        strategy = "maximum" if np.median(cv) > 0.20 else "deep" if recurrent else "equal"
+    selected = {"equal": mean, "deep": weighted, "maximum": high}[strategy]
+    stats[name] = dict(strategy=strategy, median_cv=float(np.median(cv)),
+                       largest_range_channel=channel,
+                       mean_squares=means.reshape(4, -1)[:, channel].tolist(),
+                       peak_to_mean=float(high.max()/max(mean.mean(), 1e-30)))
+    target[field][:] = selected * rows[0]
     if not np.allclose(
-        target[field] / rows[0], means.mean(axis=0), rtol=1e-6, atol=1e-12
+        target[field] / rows[0], selected, rtol=1e-6, atol=1e-12
     ):
         raise ValueError("normalization mismatch")
 if not shared or not fixed or len(counts) * 2 != len(target):
     raise ValueError("unhandled statistics")
-out = write(root / "combined.gguf", target)
+out = write(root / f"combined{suffix}.gguf", target)
 report = {
     "source_sha256": [sha(p) for p in paths],
     "combined_sha256": sha(out),
@@ -133,4 +152,6 @@ report = {
     "shared": len(shared),
     "fixed": len(fixed),
 }
-(root / "imatrix.json").write_text(json.dumps(report, indent=2) + "\n")
+if suffix:
+    report.update(policy=policy, stats=stats)
+(root / f"imatrix{suffix}.json").write_text(json.dumps(report, indent=2) + "\n")

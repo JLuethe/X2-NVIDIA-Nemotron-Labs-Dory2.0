@@ -14,13 +14,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpu", action="store_true")
     parser.add_argument("--limit", type=int, choices=range(1, 5), default=4)
+    parser.add_argument("--policy", choices=("fast", "balanced", "quality"), default="balanced")
     parser.add_argument("--tokens", type=int, default=256)
     args = parser.parse_args()
     if not 1 <= args.tokens <= 2048:
         parser.error("tokens must be between 1 and 2048")
     fixed = None
     history = []
-    print("Use /auto, /1 through /4, /new or /quit. Each used depth stays resident.")
+    print("Use /auto, /1 through /4, /fast, /balanced, /quality, /new or /quit. Each used depth stays resident.")
     with tempfile.TemporaryDirectory(dir=".local") as logs, Workers(logs, cpu=args.cpu, tokens=args.tokens) as workers:
         while True:
             try:
@@ -32,6 +33,10 @@ def main():
             if question == "/new":
                 history.clear()
                 continue
+            if question in ("/fast", "/balanced", "/quality"):
+                args.policy = question[1:]
+                fixed = None
+                continue
             if question == "/auto":
                 fixed = None
                 continue
@@ -40,7 +45,7 @@ def main():
                 continue
             if not question:
                 continue
-            k = min(args.limit, fixed or depth(question))
+            k = min(args.limit, fixed or depth(question, args.policy))
             print(f"Dory ({k} loops) > ", end="", flush=True)
             turns = history + [{"role": "user", "content": question}]
             choice = workers.request(k, turns)

@@ -1,0 +1,15 @@
+--- a/src/models/dory2.cpp
++++ b/src/models/dory2.cpp
+@@ -314,6 +314,12 @@
+     auto * state = ggml_reshape_4d(ctx0, build_rs(inp, state_all, hparams.n_embd_s(), ns), sk, sv, hv, ns);
+     auto result = build_delta_net(q, k, v, g, b, state);
+     auto * out = result.first;
++    // The only attention view below consumes step 3. Preserve the full
++    // state tail. Never infer this property from tensor dimensions alone.
++    if (m == 3 && nt == 1 && ns == 1 && out->view_src &&
++            out->view_src->op == GGML_OP_GATED_DELTA_NET) {
++        out->view_src->op_params[7] = 0x44525933;
++    }
+     state = result.second;
+     out = ggml_view_4d(ctx0, out, sv, hv, nt, ns, out->nb[1], m*out->nb[2], out->nb[3], (m - 1)*out->nb[2]);
+     const size_t offset = inp->mctx->get_head()*hparams.n_embd_s()*ggml_element_size(state_all);

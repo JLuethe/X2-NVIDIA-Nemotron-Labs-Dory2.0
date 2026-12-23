@@ -1,6 +1,5 @@
 """Rank precision candidates by sampled weight error and loop exposure."""
 import csv
-import json
 import re
 from pathlib import Path
 import gguf

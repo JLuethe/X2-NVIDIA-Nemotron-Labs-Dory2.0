@@ -1,5 +1,6 @@
 """Check normalization and rejection of missing visits on tiny synthetic matrices."""
 
+import os
 import json
 import subprocess
 import sys
@@ -38,6 +39,11 @@ with tempfile.TemporaryDirectory() as tmp:
     for t in gguf.GGUFReader(str(out / "combined.gguf")).tensors:
         if t.name.endswith(".in_sum2"):
             np.testing.assert_allclose(t.data.reshape(-1) / 32, [2.5, 7.5])
+    for policy, expected in (("deep", [17/6, 55/6]), ("maximum", [4, 16]), ("select", [4, 16])):
+        subprocess.run(cmd, cwd=tmp, check=True, env=dict(os.environ, DORY_IMATRIX_POLICY=policy))
+        for t in gguf.GGUFReader(str(out / f"combined-{policy}.gguf")).tensors:
+            if t.name.endswith(".in_sum2"):
+                np.testing.assert_allclose(t.data.reshape(-1) / 32, expected, rtol=1e-6)
     make(out / "im-4.gguf", 4, True)
     bad = subprocess.run(cmd, cwd=tmp, capture_output=True, check=False)
     assert bad.returncode and b"unexpected loop counts" in bad.stderr

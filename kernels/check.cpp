@@ -23,7 +23,7 @@ struct Carry {
 
 static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int width = 64,
                  bool staged = false, unsigned seed = 0, float amplitude = 1, Carry *carry = nullptr,
-                 const char *group = nullptr, int seqs = 1, bool copy = false, int slots = 1) {
+                 const char *group = nullptr, int seqs = 1, bool copy = false, int slots = 1, bool last_only = false) {
     auto ctx = ggml_init({2 << 20, nullptr, true});
     check(ctx, "ggml init");
     const auto type = GGML_TYPE_F32;
@@ -45,6 +45,10 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
                                                    nullptr, nullptr, nullptr, nullptr, false)
                         : ggml_gated_delta_net(ctx, input(q), input(k), input(v), g, b, s, slots);
 #pragma GCC diagnostic pop
+    if (last_only) {
+        check(copy && tokens == 3 && seqs == 1 && slots == 1, "invalid last output request");
+        y->op_params[7] = 0x44525933;
+    }
     ggml_tensor *copied = nullptr;
     if (copy) {
         auto tail = ggml_view_1d(ctx, y, ggml_nelements(s), ggml_nbytes(v));
@@ -123,7 +127,9 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
         status = fallback ? ggml_backend_sched_graph_compute(sched, graph) : ggml_backend_graph_compute(htp, graph);
     }
     check(status == GGML_STATUS_SUCCESS, "graph failed");
-    ggml_backend_tensor_get(y, got.data(), 0, copy ? ggml_nbytes(v) : ggml_nbytes(y));
+    const size_t offset = last_only ? 2 * ggml_nbytes(v) / 3 : 0;
+    ggml_backend_tensor_get(y, got.data() + offset / sizeof(float), offset,
+                            (copy ? ggml_nbytes(v) : ggml_nbytes(y)) - offset);
     if (copy)
         ggml_backend_tensor_get(copied, got.data() + ggml_nelements(v), 0, ggml_nbytes(s));
     std::vector<double> state(S.begin(), S.end());
@@ -151,7 +157,8 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
                     row[i] += K[r * width + i] * delta;
                     attn += row[i] * Q[r * width + i];
                 }
-                output_error = std::max(output_error, std::abs(got[r * 32 + j] - attn / std::sqrt(double(width))));
+                if (!last_only || t == 2)
+                    output_error = std::max(output_error, std::abs(got[r * 32 + j] - attn / std::sqrt(double(width))));
             }
         }
         const int slot = tokens * seqs - 1 - t;
@@ -212,6 +219,13 @@ int main(int argc, char **argv) {
     try {
         if (argc == 2 && !std::strcmp(argv[1], "--stress")) {
             stress(htp);
+        } else if (argc == 2 && !std::strcmp(argv[1], "--last")) {
+            puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
+            for (bool marked : {false, true}) {
+                Carry carry;
+                for (int i = 0; i < 6; ++i)
+                    test(htp, 96, 3, i == 0, 64, true, 908000 + i, 1, &carry, "rounding", 1, true, 1, marked);
+            }
         } else if (argc == 2 && !std::strcmp(argv[1], "--prefill")) {
             puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             Carry carry;
@@ -267,7 +281,7 @@ int main(int argc, char **argv) {
             for (int n : {1, 3, 15, 16, 17, 33, 48, 99})
                 test(htp, 96, n, false, 64, true, 500100 + n, 1, nullptr, "rounding");
         } else {
-            check(argc == 1, "usage: check [--prefill|--decode|--stress|--extended|--compact|--sync|--snapshots]");
+            check(argc == 1, "usage: check [--last|--prefill|--decode|--stress|--extended|--compact|--sync|--snapshots]");
             puts("heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             test(htp, 1, 1, false, 128);
             test(htp, 97, 1, false);

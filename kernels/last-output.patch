@@ -1,0 +1,77 @@
+--- a/ggml/src/ggml-hexagon/htp-kparams.cpp
++++ b/ggml/src/ggml-hexagon/htp-kparams.cpp
+@@ -669,6 +669,11 @@
+     kparams->state_seq_stride    = (uint32_t) ((ids ? state->nb[1] : state->nb[3]) / sizeof(float));
+     // Experimental only. Mode 1 preserves four-row reductions.
+     kparams->rect_rows = rect && opt_gdn_select == 2 ? 8 : 4;
++    // Only a producer explicitly promising a third-step-only consumer may opt in.
++    if (kparams->rect_rows == 8 && n_tokens == 3 && H == 96 && n_seqs == 1 &&
++        K == 1 && ggml_get_op_params_i32(op, 7) == 0x44525933) {
++        kparams->rect_rows |= 0x80;
++    }
+     kparams->state_size_per_snap = (uint32_t) (S_k * S_v * H * n_seqs);
+     kparams->scale               = 1.0f / sqrtf((float) S_k);
+ 
+--- a/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ b/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -1584,6 +1584,19 @@
+         const HVX_Vector value = Q6_V_vror_VR(vv[0], j * sizeof(float));
+         const HVX_Vector delta = hvx_vec_mul_f32_f32(
+             hvx_vec_sub_f32_f32(value, hvx_vec_mul_f32_f32(pred, decay)), gain);
++        if (!qv) {
++            // State update has identical operation order. Do not evaluate Q dot
++            // products for GDP substeps whose outputs the graph never reads.
++            for (unsigned row = 0; row < 8; ++row) {
++                const HVX_Vector d = hvx_vec_repl_f32(Q6_V_vror_VR(delta, row * 4));
++                for (unsigned i = 0; i < 2; ++i) {
++                    float * dst = r + row * 64 + i * 32;
++                    hvx_vmemu(dst) = hvx_vec_add_f32_f32(
++                        hvx_vec_mul_f32_f32(hvx_vmemu(dst), decay), hvx_vec_mul_f32_f32(kv[i], d));
++                }
++            }
++            continue;
++        }
+         const HVX_Vector attention = gdn_scale_add_dot4_f32(
+             r, r+64, r+128, r+192, decay, kv, delta, qv, 64);
+         const HVX_Vector upper = gdn_scale_add_dot4_f32(
+@@ -1674,17 +1687,27 @@
+         if (h + nth < end) {
+             gdn_decode_read(dma, heads + ((i + 1) & 1), op, h + nth, qb, kb, vb);
+         }
+-        // Reserve tags 256..351 for the dedicated decode worker.
+-        htp_trace_event_start(th->trace, HTP_TRACE_EVT_HVX_COMP, (uint16_t)(256 + h));
++        const bool last_only = ctx->kparams->rect_rows == 0x88 && cache;
++        const uint16_t tag = (uint16_t)((last_only ? 768 : 256) + h);
++        htp_trace_event_start(th->trace, HTP_TRACE_EVT_HVX_COMP, tag);
+         for (unsigned t = 0; t < 3; ++t) {
++            if (last_only && t < 2) {
++                ctx->load_k(scratch + 2, buf->k + t * kb, 64);
++                ctx->load_v(scratch + 4, buf->v + t * vb, 32);
++                gdn_rows_64x32(buf->state, NULL, scratch + 2, scratch + 4,
++                               buf->gate + t, buf->beta + t, ctx->kparams->scale);
++                continue;
++            }
+             gdn_step_64x32_eight(ctx, buf->state, buf->out + t * ob,
+                 buf->q + t * qb, buf->k + t * kb, buf->v + t * vb,
+                 buf->gate + t, buf->beta + t, scratch, ctx->kparams->scale, 32, NULL, false);
+         }
+-        htp_trace_event_stop(th->trace, HTP_TRACE_EVT_HVX_COMP, (uint16_t)(256 + h));
++        htp_trace_event_stop(th->trace, HTP_TRACE_EVT_HVX_COMP, tag);
+         dma_queue_push(dma, dma_make_data(state_out + (size_t) h * sizeof(buf->state), buf->state),
+                        256, 256, 256, 32);
+-        dma_queue_push(dma, dma_make_data(op->dst->data + h * ob, buf->out), stride, ob, ob, 3);
++        const unsigned first_out = last_only ? 2 : 0;
++        dma_queue_push(dma, dma_make_data(op->dst->data + h * ob + first_out * stride,
++                       buf->out + first_out * ob), stride, ob, ob, 3 - first_out);
+     }
+     dma_queue_flush(dma);
+ }
+@@ -3700,7 +3723,7 @@
+     }
+ 
+     if (S_k == 64 && S_v == 32 && n_tokens == 3 && kparams->H == 96 &&
+-        kparams->rect_rows == 8 && kparams->K == 1 && kparams->n_seqs == 1 &&
++        (kparams->rect_rows & 0x7f) == 8 && kparams->K == 1 && kparams->n_seqs == 1 &&
+         !ids && !replay && octx->src[0]->ne[1] == 96 && octx->src[1]->ne[1] == 96 &&
+         gctx.layout.bytes_per_hvx >= 2 * sizeof(struct gdn_decode_head) + 7 * sizeof(HVX_Vector)) {
+         work_queue_run(octx->ctx->hvx_queue, gdn_decode_64x32_thread, &gctx, n_hvx);

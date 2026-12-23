@@ -8,6 +8,9 @@ cat calibration/{v4,corpus,extension}.txt > "$root/corpus.txt"
 collect() {
     local model=$1 k=$2 dest=$3 file=$4 offset=$5 count=$6 ctx=$7
     shift 7
+    if [[ ${RESUME:-0} == 1 && -s $root/$dest.gguf && $(stat -c %s "$root/$dest.gguf") -gt 1000000 ]]; then
+        return
+    fi
     python scripts/cool-run.py timeout -k 2 36 taskset -c 0-5 .local/study/llama-imatrix \
         -m "$model" -f "$file" -t 6 -tb 6 -c "$ctx" -b "$ctx" -ub "$ctx" \
         --from-chunk "$offset" --chunks "$count" "$@" --no-ppl --process-output \

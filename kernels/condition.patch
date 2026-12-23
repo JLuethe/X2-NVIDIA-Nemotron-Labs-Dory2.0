@@ -1,0 +1,41 @@
+--- a/src/models/dory2.cpp
++++ b/src/models/dory2.cpp
+@@ -164,27 +164,25 @@
+     return ggml_add(ctx0, build_lora_mm(layer.weight, cur), layer.bias);
+ }
+ 
+-ggml_tensor * llama_model_dory2::graph::build_condition(float progress, float budget) {
+-    const int half = model.n_cond / 2;
+-    auto * freq = ggml_exp(ctx0, ggml_scale(ctx0, ggml_arange(ctx0, 0, half, 1), -logf(100.0f)/half));
+-    const auto embed = [&](float value) {
+-        auto * args = ggml_scale(ctx0, freq, 100.0f*value);
+-        return ggml_concat(ctx0, ggml_cos(ctx0, args), ggml_sin(ctx0, args), 0);
+-    };
+-    auto * cur = ggml_concat(ctx0, embed(progress), embed(budget), 0);
+-    cur = build_linear(model.cond_up, cur);
+-    return build_linear(model.cond_down, ggml_silu(ctx0, cur));
+-}
+-
+ llama_model_dory2::graph::graph(const llama_model_dory2 & model, const llm_graph_params & params) :
+     llm_build_delta_net_base(params), model(model) {
+     auto * cur = build_inp_embd(model.tok_embd);
+     auto * out_ids = build_inp_out_ids();
+     auto * inp = build_inp_mem_hybrid();
+     const float budget = float(std::min(model.n_loops, model.max_loops))/model.max_loops;
++    const int half = model.n_cond / 2;
++    auto * freq = ggml_exp(ctx0, ggml_scale(ctx0, ggml_arange(ctx0, 0, half, 1), -logf(100.0f)/half));
++    const auto embed = [&](float value) {
++        auto * args = ggml_scale(ctx0, freq, 100.0f*value);
++        return ggml_concat(ctx0, ggml_cos(ctx0, args), ggml_sin(ctx0, args), 0);
++    };
++    auto * budget_embedding = embed(budget);
+     std::vector<ggml_tensor *> conditions;
+     for (uint32_t k = 0; k < model.n_loops; ++k) {
+-        conditions.push_back(build_condition(float(k + 1)/model.n_loops, budget));
++        auto * progress = embed(float(k + 1)/model.n_loops);
++        auto * condition = ggml_concat(ctx0, progress, budget_embedding, 0);
++        condition = build_linear(model.cond_up, condition);
++        conditions.push_back(build_linear(model.cond_down, ggml_silu(ctx0, condition)));
+     }
+     auto * alpha = ggml_softplus(ctx0, model.state_alpha);
+     int il = 0;
