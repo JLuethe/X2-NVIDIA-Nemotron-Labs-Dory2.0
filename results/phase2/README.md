@@ -49,3 +49,9 @@ The [eight-row patch](../../kernels/eight.patch) is an unverified experiment on 
 Run `bash scripts/eight.sh` after the reference build. It restricts DSP compilation to one job, runs the numerical checks in each mode and alternates measurement order over six trials. The [reporter](../../scripts/report-eight.py) checks all expected rows before reporting timing medians. The separate instrumented traces bracket state-input dequeue, input-tile dequeue and final output drain. The drain includes submission of the state write. These intervals include queue management and instrumentation overhead.
 
 Read the input, state and drain columns as percentages of worker time. The uninstrumented comparison uses basic profiling only.
+
+## Snapshot and synchronization probes
+
+The experimental build also applies a [snapshot patch](../../kernels/snapshots.patch). For a single sequence, it permits up to four slots, bounded by the step count, with copy fusion disabled for multiple slots. Each slot is compared against the reference state at the corresponding step. The test then restores the oldest snapshot and takes three fresh steps. The four-slot test is separate from speculative decoding. A live decoder also needs consistent convolution history, KV positions and accepted tokens.
+
+The base build supports `scripts/check-rect.sh --sync`. It emits numerical checks on stdout and `SYNC` lines on stderr with seed, steps, idle sync, async submit and completion wait in microseconds. A completion wait can include outstanding computation. The idle sync is the baseline for the cost of calling the API.

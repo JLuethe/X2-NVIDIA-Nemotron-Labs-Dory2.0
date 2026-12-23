@@ -11,16 +11,17 @@ mkdir -p "$out"
 if [[ ! -e "$src" ]]; then
     git clone --no-hardlinks .local/llama.cpp "$src"
     git -C "$src" checkout --detach "$rev"
-    for patch in hexagon-64x32 compact eight; do
+    for patch in hexagon-64x32 compact eight snapshots; do
         git -C "$src" apply "$PWD/kernels/$patch.patch"
     done
 fi
 [[ $(git -C "$src" rev-parse HEAD) == "$rev" ]]
-git -C "$src" apply --reverse --check "$PWD/kernels/eight.patch"
+git -C "$src" apply --reverse --check "$PWD/kernels/snapshots.patch"
 GGML_SRC="$src/ggml" LTO=0 BUILD_JOBS=1 DSP_CPUS=0-1 bash scripts/hexagon-build.sh
 cp .local/rect-eight/dsp/libggml-htp-{,rect-}v81.so
 for mode in 1 2; do
     export GGML_HEXAGON_GDN_SELECT=$mode
+    scripts/check-rect.sh --snapshots >"$out/snapshots-$mode.csv" 2>"$out/snapshots-$mode.log"
     scripts/check-rect.sh --compact >"$out/seq-$mode.csv" 2>"$out/seq-$mode.log"
     scripts/check-rect.sh --stress >"$out/stress-$mode.csv" 2>"$out/stress-$mode.log"
     GGML_HEXAGON_PROFILE=3 scripts/check-rect.sh --extended >"$out/extra-$mode.csv" 2>"$out/trace-$mode.log"

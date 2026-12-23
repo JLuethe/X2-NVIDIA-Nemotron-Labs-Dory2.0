@@ -3,6 +3,7 @@
 #include "ggml-backend.h"
 #include "ggml.h"
 #include <algorithm>
+#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -22,7 +23,7 @@ struct Carry {
 
 static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int width = 64,
                  bool staged = false, unsigned seed = 0, float amplitude = 1, Carry *carry = nullptr,
-                 const char *group = nullptr, int seqs = 1, bool copy = false) {
+                 const char *group = nullptr, int seqs = 1, bool copy = false, int slots = 1) {
     auto ctx = ggml_init({2 << 20, nullptr, true});
     check(ctx, "ggml init");
     const auto type = GGML_TYPE_F32;
@@ -35,8 +36,15 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
     auto input = [&](ggml_tensor *t) {
         return staged ? ggml_repeat_4d(ctx, t, t->ne[0], heads, tokens, seqs) : t;
     };
-    auto y = ggml_gated_delta_net_ext(ctx, input(q), input(k), input(v), g, b, s, nullptr, nullptr, nullptr,
-                                      nullptr, false);
+    check(slots == 1 || (seqs == 1 && !copy && slots <= tokens), "snapshot shape");
+    // The pinned extended API always requests one slot. Only the older
+    // entry point accepts an explicit snapshot count.
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+    auto y = slots == 1 ? ggml_gated_delta_net_ext(ctx, input(q), input(k), input(v), g, b, s,
+                                                   nullptr, nullptr, nullptr, nullptr, false)
+                        : ggml_gated_delta_net(ctx, input(q), input(k), input(v), g, b, s, slots);
+#pragma GCC diagnostic pop
     ggml_tensor *copied = nullptr;
     if (copy) {
         auto tail = ggml_view_1d(ctx, y, ggml_nelements(s), ggml_nbytes(v));
@@ -98,7 +106,22 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
     auto Q = fill(q, .2f), K = fill(k, .2f), V = fill(v, amplitude), G = fill(g, .4f), B = fill(b, 1),
          S = fill(s, zero_state ? 0.f : .3f);
     std::vector<float> got(ggml_nelements(y));
-    auto status = fallback ? ggml_backend_sched_graph_compute(sched, graph) : ggml_backend_graph_compute(htp, graph);
+    ggml_status status;
+    if (group && !std::strcmp(group, "sync")) {
+        using Clock = std::chrono::steady_clock;
+        auto start = Clock::now();
+        ggml_backend_synchronize(htp);
+        auto idle = Clock::now();
+        status = ggml_backend_graph_compute_async(htp, graph);
+        auto submitted = Clock::now();
+        ggml_backend_synchronize(htp);
+        auto end = Clock::now();
+        using Us = std::chrono::duration<double, std::micro>;
+        fprintf(stderr, "SYNC,%u,%d,%.3f,%.3f,%.3f\n", seed, tokens, Us(idle-start).count(),
+                Us(submitted-idle).count(), Us(end-submitted).count());
+    } else {
+        status = fallback ? ggml_backend_sched_graph_compute(sched, graph) : ggml_backend_graph_compute(htp, graph);
+    }
     check(status == GGML_STATUS_SUCCESS, "graph failed");
     ggml_backend_tensor_get(y, got.data(), 0, copy ? ggml_nbytes(v) : ggml_nbytes(y));
     if (copy)
@@ -108,11 +131,11 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
     if (continued)
         state = carry->reference;
     const int count = heads * tokens * 32 * seqs;
-    check(got.size() == count + state.size(), "output layout");
+    check(got.size() == count + slots * state.size(), "output layout");
     double output_error = 0, state_error = 0;
     for (float value : got)
         check(std::isfinite(value), "nonfinite output");
-    for (int t = 0; t < tokens * seqs; ++t)
+    for (int t = 0; t < tokens * seqs; ++t) {
         for (int h = 0; h < heads; ++h) {
             const int r = t * heads + h;
             const double decay = std::exp(double(G[r]));
@@ -131,11 +154,16 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
                 output_error = std::max(output_error, std::abs(got[r * 32 + j] - attn / std::sqrt(double(width))));
             }
         }
-    for (size_t i = 0; i < state.size(); ++i)
-        state_error = std::max(state_error, std::abs(state[i] - got[count + i]));
-    if (carry) {
-        carry->reference = state;
-        carry->dsp.assign(got.begin() + count, got.end());
+        const int slot = tokens * seqs - 1 - t;
+        if (slot >= slots)
+            continue;
+        const auto saved = got.begin() + count + slot * state.size();
+        for (size_t i = 0; i < state.size(); ++i)
+            state_error = std::max(state_error, std::abs(state[i] - saved[i]));
+        if (carry && slot == slots - 1) {
+            carry->reference = state;
+            carry->dsp.assign(saved, saved + state.size());
+        }
     }
     if (group)
         printf("%s,%u,%.9g,", group, seed, amplitude);
@@ -184,6 +212,18 @@ int main(int argc, char **argv) {
     try {
         if (argc == 2 && !std::strcmp(argv[1], "--stress")) {
             stress(htp);
+        } else if (argc == 2 && !std::strcmp(argv[1], "--sync")) {
+            puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
+            for (int i = 0; i < 21; ++i)
+                for (int n : {3, 48})
+                    test(htp, 96, n, false, 64, false, 810000 + 100*i+n, 1, nullptr, "sync");
+        } else if (argc == 2 && !std::strcmp(argv[1], "--snapshots")) {
+            puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
+            for (int n : {4, 15, 16, 17, 33, 48, 99}) {
+                Carry restored;
+                test(htp, 96, n, false, 64, false, 800000+n, 1, &restored, "slots4", 1, false, 4);
+                test(htp, 96, 3, false, 64, false, 801000+n, 1, &restored, "restore");
+            }
         } else if (argc == 2 && !std::strcmp(argv[1], "--compact")) {
             puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             for (int n : {1, 3, 16, 17, 48, 99}) {
@@ -199,7 +239,7 @@ int main(int argc, char **argv) {
             for (int n : {1, 3, 15, 16, 17, 33, 48, 99})
                 test(htp, 96, n, false, 64, true, 500100 + n, 1, nullptr, "rounding");
         } else {
-            check(argc == 1, "usage: check [--stress|--extended|--compact]");
+            check(argc == 1, "usage: check [--stress|--extended|--compact|--sync|--snapshots]");
             puts("heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             test(htp, 1, 1, false, 128);
             test(htp, 97, 1, false);

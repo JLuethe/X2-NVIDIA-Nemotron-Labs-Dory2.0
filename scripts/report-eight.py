@@ -10,9 +10,12 @@ from statistics import median
 root = Path(".local/study/eight")
 samples = {}
 for mode in (1, 2):
-    for label, n in [("stress", 1915), ("seq", 24), ("extra", 10)] + [
-        (f"check-{mode}-{i}", 10) for i in range(1, 7)
-    ]:
+    for label, n in [
+        ("snapshots", 14),
+        ("stress", 1915),
+        ("seq", 24),
+        ("extra", 10),
+    ] + [(f"check-{mode}-{i}", 10) for i in range(1, 7)]:
         file = label if label.startswith("check") else f"{label}-{mode}"
         with (root / (file + ".csv")).open() as f:
             cases = list(csv.DictReader(f))

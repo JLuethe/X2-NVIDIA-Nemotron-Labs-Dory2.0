@@ -1,0 +1,42 @@
+diff --git i/ggml/src/ggml-hexagon/htp-fusion.cpp w/ggml/src/ggml-hexagon/htp-fusion.cpp
+index 151194b5087a0bf9222f4579566f9b9aed534a14..ea32dafd43b97824c8445921f604c91956813f96 100644
+--- i/ggml/src/ggml-hexagon/htp-fusion.cpp
++++ w/ggml/src/ggml-hexagon/htp-fusion.cpp
+@@ -629,7 +629,8 @@ static bool fuse_gdn_cpy(const ggml_hexagon_session * sess, htp_opnode & prev, c
+     GGML_UNUSED(sess);
+     if (prev.opcode != HTP_OP_GATED_DELTA_NET || prev.outputs.size() != 1) return false;
+ 
+-    if (prev.inputs[0]->ne[0] != prev.inputs[2]->ne[0] && prev.inputs[2]->ne[3] != 1) return false;
++    if (prev.inputs[0]->ne[0] != prev.inputs[2]->ne[0] &&
++        (prev.inputs[2]->ne[3] != 1 || ggml_get_op_params_i32(prev.node, 0) != 1)) return false;
+     const ggml_tensor * gdn_out  = prev.dst();
+     const ggml_tensor * cpy_node = cur.node;
+     const ggml_tensor * cpy_src  = cur.src0();
+diff --git i/ggml/src/ggml-hexagon/htp-kparams.cpp w/ggml/src/ggml-hexagon/htp-kparams.cpp
+index e75ced26a59f84019ad91dca779ce18d7399bfa9..4732287889874e1e3faa6c6aea03e5bf4c153c61 100644
+--- i/ggml/src/ggml-hexagon/htp-kparams.cpp
++++ w/ggml/src/ggml-hexagon/htp-kparams.cpp
+@@ -575,7 +575,8 @@ static bool htp_kparams_solve_gated_delta_net(
+     const int64_t S_k = q->ne[0];
+     const bool rect = S_k != S_v;
+     // Dory uses scalar gates, plain contiguous state and one final snapshot.
+-    if (rect && (S_k != 64 || S_v != 32 || K != 1 || ids || replay ||
++    if (rect && (S_k != 64 || S_v != 32 || K < 1 || K > 4 || K > n_tokens ||
++                 (K > 1 && (n_seqs != 1 || dst_cache)) || ids || replay ||
+                  op->src[6] || op->src[7] || op->src[8] || op->src[9] ||
+                  g->ne[0] != 1 || !ggml_are_same_shape(g, beta) ||
+                  g->ne[1] != H || g->ne[2] != n_tokens || g->ne[3] != n_seqs ||
+diff --git i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+index f084eb63cb20a2c7ac14b0d882e8357e3ba7184a..6256cf1aab7ef3e60e7c04e7eb6ce3140d1b01d9 100644
+--- i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -3543,7 +3543,8 @@ int op_gated_delta_net(struct htp_ops_context * octx) {
+ 
+     const uint32_t S_k = octx->src[0]->ne[0];
+     if (S_k != S_v) {
+-        if (S_k != 64 || S_v != 32 || kparams->K != 1 || kparams->kda ||
++        if (S_k != 64 || S_v != 32 || kparams->K < 1 || kparams->K > 4 || kparams->K > kparams->n_tokens ||
++            (kparams->K > 1 && (kparams->n_seqs != 1 || dst_cache)) || kparams->kda ||
+             ids || replay || octx->src[1]->ne[0] != 64) {
+             return HTP_STATUS_NO_SUPPORT;
+         }
