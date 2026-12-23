@@ -212,6 +212,27 @@ int main(int argc, char **argv) {
     try {
         if (argc == 2 && !std::strcmp(argv[1], "--stress")) {
             stress(htp);
+        } else if (argc == 2 && !std::strcmp(argv[1], "--decode")) {
+            puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
+            for (bool staged : {false, true}) {
+                for (bool copy : {false, true}) {
+                    Carry carry;
+                    for (int i = 0; i < 6; ++i) {
+                        test(htp, 96, 3, i == 0 && !copy, 64, staged,
+                             900000 + 100 * staged + 10 * copy + i, 1, &carry,
+                             staged ? "rounding" : "decode", 1, copy);
+                    }
+                }
+            }
+            for (int n : {1, 2, 4, 6})
+                test(htp, 96, n, false, 64, true, 901000 + n, 1, nullptr, "rounding");
+            test(htp, 95, 3, false, 64, false, 902000, 1, nullptr, "other_heads");
+            test(htp, 96, 3, false, 64, false, 903000, 1, nullptr, "batch", 2);
+            test(htp, 96, 3, false, 64, false, 904000, 1, nullptr, "snapshot", 1, false, 3);
+            Carry transition;
+            unsigned seed = 905000;
+            for (int n : {6, 3, 3, 6})
+                test(htp, 96, n, true, 64, true, seed++, 1, &transition, "rounding", 1, true);
         } else if (argc == 2 && !std::strcmp(argv[1], "--sync")) {
             puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             for (int i = 0; i < 21; ++i)
@@ -239,7 +260,7 @@ int main(int argc, char **argv) {
             for (int n : {1, 3, 15, 16, 17, 33, 48, 99})
                 test(htp, 96, n, false, 64, true, 500100 + n, 1, nullptr, "rounding");
         } else {
-            check(argc == 1, "usage: check [--stress|--extended|--compact|--sync|--snapshots]");
+            check(argc == 1, "usage: check [--decode|--stress|--extended|--compact|--sync|--snapshots]");
             puts("heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             test(htp, 1, 1, false, 128);
             test(htp, 97, 1, false);

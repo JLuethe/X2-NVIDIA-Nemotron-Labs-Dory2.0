@@ -12,6 +12,8 @@ Dory can run the same 24 layers one to four times per token. You can change the 
 
 ## Current status
 
+The experimental [single-token decode kernel](results/decode/) pipelines the three recurrent steps per Dory token across 96 heads. The v0.2 runtime remains the default.
+
 [Overnight CPU results](results/overnight/) cover 400 synthetic tasks at each loop count. Four loops solved 233/400. Two loops gave the lowest time per correct answer under a 160% CPU quota. The [Linux MSM memory workaround](HEXAGON.md#fastrpc-allocation-failures) restored full layer offload in [short tests](results/recovery/) at one and four loops.
 
 The [2.52 GB mixed-precision GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) is public. The [64 × 32 Hexagon kernel](kernels/) shown as “Next up” in the illustration now runs on the Zenbook. It is opt-in and uses the same weights.

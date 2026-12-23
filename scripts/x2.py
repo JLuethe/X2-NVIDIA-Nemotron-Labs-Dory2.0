@@ -105,8 +105,10 @@ if args.device == 'htp':
                   fastrpc=sha(rpc / 'libcdsprpc.so'))
 if rect:
     result.update(ggml_base=sha(base_lib), patch=sha(Path('kernels/hexagon-64x32.patch')))
-    if htp.name.endswith('-dma'):
+    if htp.name.endswith('-dma') or htp.name in ('rect-decode', 'rect-overlap'):
         result.update(htp_build=htp.name, allocator_patch=sha(Path('kernels/msm-prime.patch')))
+    if htp.name == 'rect-decode':
+        result.update(decode_patch=sha(Path('kernels/decode.patch')))
 with log.open('w') as f:
     proc = sp.Popen(cmd, env=env, stdout=f, stderr=sp.STDOUT)
     try:

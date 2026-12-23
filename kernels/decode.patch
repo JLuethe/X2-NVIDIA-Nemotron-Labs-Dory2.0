@@ -1,0 +1,83 @@
+--- a/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ b/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -1605,6 +1605,66 @@
+     ctx->store_out(out, scratch + 6, 32);
+ }
+ 
++// One Dory token expands to three consecutive GDP steps per head. Reuse
++// the prompt reservation, but buffer two independent heads instead of tiles.
++struct gdn_decode_head {
++    float state[32 * 64];
++    uint8_t q[3 * 256], k[3 * 256], v[3 * 128], out[3 * 128];
++    float gate[32], beta[32];
++} __attribute__((aligned(128)));
++
++static inline void gdn_decode_read(dma_queue * dma, struct gdn_decode_head * buf,
++        const struct htp_ops_context * op, uint32_t h, uint32_t qb, uint32_t kb, uint32_t vb) {
++    const dma_addr_t src = op->src[5]->data + (size_t) h * sizeof(buf->state);
++    dma_queue_push(dma, dma_make_data(buf->state, src), 256, 256, 256, 32);
++    gdn_dma_push_tile_inputs(dma, buf->q, buf->k, buf->v, buf->gate, buf->beta,
++        op->src[0], op->src[1], op->src[2], op->src[3], op->src[4],
++        0, h, 0, h, 0, h, 0, 3, qb, kb, vb, sizeof(float));
++}
++
++static void gdn_decode_64x32_thread(const htp_thread_t * th, unsigned int nth, unsigned int ith, void * data) {
++    const struct htp_gdn_context * ctx = data;
++    const struct htp_ops_context * op = ctx->octx;
++    const uint32_t end = ctx->row_start + ctx->nrows;
++    const uint32_t first = ctx->row_start + ith;
++    if (first >= end) return;
++
++    const uint32_t qb = op->src[0]->type == HTP_TYPE_F16 ? 128 : 256;
++    const uint32_t kb = op->src[1]->type == HTP_TYPE_F16 ? 128 : 256;
++    const uint32_t vb = op->src[2]->type == HTP_TYPE_F16 ? 64 : 128;
++    const uint32_t ob = op->dst->type == HTP_TYPE_F16 ? 64 : 128;
++    const uint32_t stride = ctx->kparams->H * ob;
++    const struct htp_tensor * cache = op->dsts[1];
++    const dma_addr_t state_out = cache ? cache->data :
++        op->dst->data + (size_t) 3 * ctx->kparams->H * 32 * sizeof(float);
++    struct gdn_decode_head * heads = (struct gdn_decode_head *)
++        (ctx->vtcm_base + ith * ctx->layout.bytes_per_hvx);
++    HVX_Vector * scratch = (HVX_Vector *)(heads + 2);
++    dma_queue * dma = th->dma_q;
++    gdn_decode_read(dma, heads, op, first, qb, kb, vb);
++    for (uint32_t h = first, i = 0; h < end; h += nth, ++i) {
++        struct gdn_decode_head * buf = heads + (i & 1);
++        // After the first pair, FIFO order places both previous writes
++        // for this buffer before its six reads. Never overwrite a live head.
++        for (int d = 0; d < (i < 2 ? 6 : 8); ++d) dma_queue_pop(dma);
++        if (h + nth < end) {
++            gdn_decode_read(dma, heads + ((i + 1) & 1), op, h + nth, qb, kb, vb);
++        }
++        // Reserve tags 256..351 for the dedicated decode worker.
++        htp_trace_event_start(th->trace, HTP_TRACE_EVT_HVX_COMP, (uint16_t)(256 + h));
++        for (unsigned t = 0; t < 3; ++t) {
++            gdn_step_64x32_eight(ctx, buf->state, buf->out + t * ob,
++                buf->q + t * qb, buf->k + t * kb, buf->v + t * vb,
++                buf->gate + t, buf->beta + t, scratch, ctx->kparams->scale, 32, NULL, false);
++        }
++        htp_trace_event_stop(th->trace, HTP_TRACE_EVT_HVX_COMP, (uint16_t)(256 + h));
++        dma_queue_push(dma, dma_make_data(state_out + (size_t) h * sizeof(buf->state), buf->state),
++                       256, 256, 256, 32);
++        dma_queue_push(dma, dma_make_data(op->dst->data + h * ob, buf->out), stride, ob, ob, 3);
++    }
++    dma_queue_flush(dma);
++}
++
+ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int nth, unsigned int ith, void * data) {
+     struct htp_gdn_context * gctx = (struct htp_gdn_context *) data;
+     struct htp_ops_context * octx = gctx->octx;
+@@ -3606,7 +3666,12 @@
+         }
+     }
+ 
+-    if (S_k == S_v && n_tokens == 1 && !has_replay_work) {
++    if (S_k == 64 && S_v == 32 && n_tokens == 3 && kparams->H == 96 &&
++        kparams->rect_rows == 8 && kparams->K == 1 && kparams->n_seqs == 1 &&
++        !ids && !replay && octx->src[0]->ne[1] == 96 && octx->src[1]->ne[1] == 96 &&
++        gctx.layout.bytes_per_hvx >= 2 * sizeof(struct gdn_decode_head) + 7 * sizeof(HVX_Vector)) {
++        work_queue_run(octx->ctx->hvx_queue, gdn_decode_64x32_thread, &gctx, n_hvx);
++    } else if (S_k == S_v && n_tokens == 1 && !has_replay_work) {
+         work_queue_run(octx->ctx->hvx_queue, gated_delta_net_f32_tg_thread, &gctx, n_hvx);
+     } else {
+         work_queue_run(octx->ctx->hvx_queue, gated_delta_net_f32_pp_thread, &gctx, n_hvx);

@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**66 of 80 tasks complete.** [Overnight results](results/overnight/) include 1,600 CPU responses, four calibration matrices and the combined V2 pilot. [Short X2 checks](results/recovery/) cover full offload with MSM PRIME, four-loop drift and the eight-row comparison. Broader cross-backend evaluation remains open.
+**67 of 80 tasks complete.** [Overnight results](results/overnight/) include 1,600 CPU responses, four calibration matrices and the combined V2 pilot. [Short X2 checks](results/recovery/) cover full offload with MSM PRIME, four-loop drift and the eight-row comparison. Broader cross-backend evaluation remains open.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -42,7 +42,7 @@ Trace actual DSP execution, CPU fallback and synchronization. Compare each new o
 
 - [x] 21. Investigate HMX matrix acceleration for rectangular states. [Evidence](results/phase2/)
 - [ ] 22. Develop a specialized prompt-processing kernel.
-- [ ] 23. Develop a specialized token-generation kernel.
+- [x] 23. Develop a specialized token-generation kernel. [Evidence](results/decode/)
 - [x] 24. Investigate fusing recurrent-state updates with output projections. [Evidence](results/phase2/)
 - [x] 25. Implement rectangular state-copy fusion. [Evidence](results/compact/)
 - [x] 26. Investigate direct recurrent-cache writes. [Evidence](results/compact/)
