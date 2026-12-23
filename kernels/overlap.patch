@@ -1,0 +1,57 @@
+--- a/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ b/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -1699,6 +1699,15 @@
+         dma_queue_push(dma_q, dma_make_data(s_work_curr, s_in),
+                        S_k * sizeof(float), S_k * sizeof(float),
+                        S_k * sizeof(float), S_v);
++        // Enqueue the independent first tile before waiting for the state.
++        // Replay reuses this scratch space and must finish first.
++        const bool early_inputs = S_k != S_v && !replay;
++        const uint32_t first_tokens = hex_smin(HTP_GDN_TOKEN_TILE, n_tokens);
++        if (early_inputs) {
++            gdn_dma_push_tile_inputs(dma_q, q_spad[0], k_spad[0], v_spad[0], g_spad[0], beta_spad[0],
++                                     q, k, v, g, beta, iq3, iq1, ik3, ik1, iv3, iv1,
++                                     0, first_tokens, q_row_bytes, k_row_bytes, v_row_bytes, g_row_bytes);
++        }
+         if (S_k != S_v) htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_GDN_STATE, (uint16_t) ir);
+         dma_queue_pop(dma_q);
+         if (S_k != S_v) htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_GDN_STATE, (uint16_t) ir);
+@@ -1723,10 +1732,11 @@
+             }
+         }
+ 
+-        const uint32_t first_tokens = hex_smin(HTP_GDN_TOKEN_TILE, n_tokens);
+-        gdn_dma_push_tile_inputs(dma_q, q_spad[0], k_spad[0], v_spad[0], g_spad[0], beta_spad[0],
+-                                 q, k, v, g, beta, iq3, iq1, ik3, ik1, iv3, iv1,
+-                                 0, first_tokens, q_row_bytes, k_row_bytes, v_row_bytes, g_row_bytes);
++        if (!early_inputs) {
++            gdn_dma_push_tile_inputs(dma_q, q_spad[0], k_spad[0], v_spad[0], g_spad[0], beta_spad[0],
++                                     q, k, v, g, beta, iq3, iq1, ik3, ik1, iv3, iv1,
++                                     0, first_tokens, q_row_bytes, k_row_bytes, v_row_bytes, g_row_bytes);
++        }
+ 
+         for (uint32_t tile_idx = 0; tile_idx < n_tiles; ++tile_idx) {
+             const uint32_t curr_buf    = tile_idx & 1;
+@@ -1800,12 +1810,19 @@
+         }
+ 
+         if (S_k != S_v) htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_GDN_OUT, (uint16_t) ir);
+-        dma_queue_pop(dma_q);
+-
+-        if (!keep) {
++        // Output and state have disjoint sources and destinations.
++        if (!keep && S_k != S_v) {
+             dma_queue_push(dma_q, dma_make_data(s_out, s_work_curr),
+                            S_k * sizeof(float), S_k * sizeof(float),
+                            S_k * sizeof(float), S_v);
++        }
++        dma_queue_pop(dma_q);
++        if (!keep) {
++            if (S_k == S_v) {
++                dma_queue_push(dma_q, dma_make_data(s_out, s_work_curr),
++                               S_k * sizeof(float), S_k * sizeof(float),
++                               S_k * sizeof(float), S_v);
++            }
+             dma_queue_pop(dma_q);
+         }
+         if (S_k != S_v) htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_GDN_OUT, (uint16_t) ir);

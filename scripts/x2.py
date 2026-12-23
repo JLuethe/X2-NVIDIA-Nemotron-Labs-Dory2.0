@@ -16,10 +16,15 @@ parser.add_argument('device', choices=['cpu', 'htp'])
 parser.add_argument('--loops', type=int, choices=range(1, 5), default=1)
 parser.add_argument('--count', type=int, choices=range(1, 13), default=12)
 parser.add_argument('--serve', type=int, metavar='PORT', help='Serve requests on loopback instead of testing')
+parser.add_argument('--draft', action='store_true', help='Use the one-loop draft with a four-loop target')
+parser.add_argument('--micro', action='store_true', help='One 4 + 2 token probe')
+parser.add_argument('--quick', action='store_true', help='Short 32 + 8 benchmark with two measured repetitions')
 parser.add_argument('--bench', action='store_true', help='Use fixed 128 prompt and 16 output tokens')
 parser.add_argument('--low-memory', action='store_true',
                     help='Use partial HTP offload when FastRPC cannot allocate the full model')
 args = parser.parse_args()
+if args.quick or args.micro:
+    args.bench = True
 if args.low_memory and args.device != 'htp':
     parser.error('--low-memory requires htp')
 model = Path(os.getenv('DORY_MODEL', '.local/dory-x2-loop-q8.gguf'))
@@ -49,6 +54,8 @@ if args.device == 'htp':
     if args.low_memory:
         # Keep the large vocabulary projection and host weights out of FastRPC.
         params.extend(['--no-host', '-ot', r'^output[.]weight$=CPU', '-ub', '16'])
+        if os.environ.get('DORY_NO_OP_OFFLOAD') == '1':
+            params.append('--no-op-offload')
 with socket.socket() as sock:
     sock.bind(('127.0.0.1', 0))
     port = str(sock.getsockname()[1])
@@ -62,6 +69,14 @@ cmd = [str(SERVER), '-m', str(model), '--alias', 'dory', '--host', '127.0.0.1',
        '-c', '4096', '--jinja', '--reasoning', 'off', '--no-cache-prompt',
        '--cache-ram', '0', '--no-context-shift', '--override-kv',
        f'dory2.num_loops=int:{args.loops},dory2.recurrent_kv_cache_mode=str:{cache}', *params]
+if args.draft:
+    if args.loops != 4 or cache != 'per_loop':
+        parser.error('Draft requires a native four-loop per_loop target')
+    i = cmd.index('--override-kv')
+    del cmd[i:i+2]
+    cmd.extend(['--spec-type', 'draft-simple', '--spec-draft-model', '.local/v02/draft.gguf',
+                '--spec-draft-n-max', '3', '--spec-draft-n-min', '1', '--spec-draft-ngl', '999' if args.device == 'htp' else '0',
+                '--spec-draft-threads', THREADS, '--spec-draft-threads-batch', THREADS])
 if not args.low_memory and os.getenv('DORY_UBATCH'):
     cmd.extend(['-ub', str(int(os.environ['DORY_UBATCH']))])
 if args.serve is not None:
@@ -73,10 +88,12 @@ if args.serve is not None:
     if os.environ.get('DORY_API_KEY'):
         env['LLAMA_API_KEY'] = os.environ['DORY_API_KEY']
     os.execve(SERVER, cmd, env)
-suffix = 'bench' if args.bench else str(args.count)
+suffix = 'micro' if args.micro else 'quick' if args.quick else 'bench' if args.bench else str(args.count)
 name = f'{args.device}-k{args.loops}-{suffix}'
 if rect:
     name = htp.name + '-' + name
+if args.draft:
+    name += '-draft'
 if args.low_memory:
     name += '-hybrid'
 log = Path(os.getenv('DORY_LOG', f'.local/{name}.log'))
@@ -117,18 +134,22 @@ with log.open('w') as f:
                 raise RuntimeError(f'No HTP0 model placement. Inspect {log}')
             result['placement'] = placements
         if args.bench:
+            n_in, n_out, trials = (32, 8, 3) if args.quick else (128, 16, 4)
+            if args.micro:
+                n_in, n_out, trials = 4, 2, 1
             text = ('The weather station records hourly temperature and wind speed. ' * 20)
-            tokens = request(url + '/tokenize', {'content': text, 'add_special': True})['tokens'][:128]
+            tokens = request(url + '/tokenize', {'content': text, 'add_special': True})['tokens'][:n_in]
             result['input'] = tokens
-            for i in range(4):
+            for i in range(trials):
+                start = time.perf_counter()
                 reply = request(url + '/completion', {
-                    'prompt': tokens, 'n_predict': 16, 'temperature': 0, 'seed': 42,
+                    'prompt': tokens, 'n_predict': n_out, 'temperature': 0, 'seed': 42,
                     'ignore_eos': True, 'return_tokens': True, 'cache_prompt': False,
                 })
                 t = reply['timings']
-                if t['prompt_n'] != 128 or t['predicted_n'] != 16 or t.get('cache_n', 0):
+                if t['prompt_n'] != n_in or t['predicted_n'] != n_out or t.get('cache_n', 0):
                     raise ValueError(t)
-                row = dict(warmup=i == 0, timings=t, tokens=reply['tokens'])
+                row = dict(wall_ms=(time.perf_counter()-start)*1000, warmup=i == 0 and not args.micro, timings=t, tokens=reply['tokens'])
                 result['cases'].append(row)
                 print(name, i, t['prompt_per_second'], t['predicted_per_second'], flush=True)
         for case in ([] if args.bench else CASES[:args.count]):

@@ -22,6 +22,6 @@ git -C "$src" diff --default-prefix --full-index HEAD | cmp - "$patch" || {
 }
 cmake -S "$src" -B "$out/base" -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON \
     -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_APP=OFF -DLLAMA_BUILD_TESTS=OFF
-cmake --build "$out/base" --target ggml-base -j6
+cmake --build "$out/base" --target ggml-base -j"${JOBS:-6}"
 GGML_SRC="$src/ggml" HTP_BUILD=rect LTO=0 bash scripts/hexagon-build.sh
 cp "$out/dsp/libggml-htp-v81.so" "$out/dsp/libggml-htp-rect-v81.so"

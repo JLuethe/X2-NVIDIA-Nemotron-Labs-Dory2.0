@@ -27,6 +27,7 @@ if [[ ${1:-} != --no-build ]]; then
     GGML_SRC="$src/ggml" LTO=0 BUILD_JOBS=1 DSP_CPUS=0-1 bash scripts/hexagon-build.sh
     cp .local/rect-eight/dsp/libggml-htp-{,rect-}v81.so
 fi
+if [[ ${BUILD_ONLY:-0} == 1 ]]; then exit 0; fi
 if [[ ${EIGHT_DMA:-0} == 1 ]]; then
     export HTP_BUILD=rect-eight-dma
 fi

@@ -33,7 +33,7 @@ CASES = [
 
 
 @contextmanager
-def server(device, k, *, log_dir=OUT, build=None, logprobs=False):
+def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24):
     if device not in {"cpu", "rect", "fast", "bf16"} or k not in range(1, 5):
         raise ValueError("invalid backend or loop count")
     log_dir.mkdir(exist_ok=True, parents=True)
@@ -96,7 +96,7 @@ def server(device, k, *, log_dir=OUT, build=None, logprobs=False):
                     "model": "dory",
                     "messages": messages,
                     "temperature": 0,
-                    "max_tokens": 24,
+                    "max_tokens": max_tokens,
                     "cache_prompt": False,
                     "seed": 42,
                     **({"logprobs": True, "top_logprobs": 5} if logprobs else {}),

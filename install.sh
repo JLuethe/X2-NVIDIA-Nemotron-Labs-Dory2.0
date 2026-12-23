@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# Linux ARM64, after FastRPC and CDSP access have been set up.
+set -euo pipefail
+cd "$(dirname "$0")"
+if [[ ${DORY_GUARDED:-} != 1 ]]; then exec python3 scripts/cool-run.py bash install.sh "$@"; fi
+[[ $(uname -m) == aarch64 && $(uname -s) == Linux ]] || { echo 'Requires ARM64 Linux' >&2; exit 1; }
+rpc=${FASTRPC_LIB:-../X2-Nemotron-3.5-Decision/.local/fastrpc-x2/src/.libs}
+[[ -r "$rpc/libcdsprpc.so" && -w /dev/fastrpc-cdsp && -w /dev/dri/renderD128 ]] || {
+    echo 'Complete FastRPC and device setup in HEXAGON.md first' >&2; exit 1;
+}
+export JOBS=${JOBS:-2} BUILD_JOBS=1 DSP_CPUS=0-1 THREADS=4
+export LD_LIBRARY_PATH="$PWD/.local/build/bin:${LD_LIBRARY_PATH:-/usr/lib}"
+file=.local/v02/select.gguf
+mkdir -p .local/v02
+digest=12ca535ae8f3407ed0cc0687c0710bfd5c07d9c3756bc9fee6984b9330a510c5
+if [[ ! -f $file ]]; then
+    curl -fLsS -C - --retry 3 -o "$file.part" https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/Dory2.0-4B-X2-Select-v0.2.gguf
+    echo "$digest  $file.part" | sha256sum -c -
+    mv "$file.part" "$file"
+else
+    echo "$digest  $file" | sha256sum -c -
+fi
+[[ -x .local/build/bin/llama-server ]] || bash scripts/build.sh
+[[ -f .local/rect/base/bin/libggml-base.so.1 ]] || bash scripts/build-rect.sh
+if [[ ! -f .local/rect-eight-dma/libggml-hexagon.so || ! -f .local/rect-eight-dma/dsp/libggml-htp-rect-v81.so ]]; then
+    BUILD_ONLY=1 bash scripts/eight.sh
+    bash scripts/build-dma.sh rect-eight
+fi
+DORY_MODEL=$file HTP_BUILD=rect-eight-dma python3 scripts/x2.py htp --loops 1 --count 1
+echo 'Ready. Start ./dory 2 or ./dory auto'
