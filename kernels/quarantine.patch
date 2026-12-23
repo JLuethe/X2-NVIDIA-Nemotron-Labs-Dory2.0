@@ -1,0 +1,54 @@
+--- a/ggml/src/ggml-hexagon/ggml-hexagon.cpp
++++ b/ggml/src/ggml-hexagon/ggml-hexagon.cpp
+@@ -305,6 +305,11 @@
+ };
+ 
+ struct ggml_hexagon_session {
++    // The FastRPC map registry keys on fd alone. Keep failed unmaps alive
++    // until the DSP session closes so those numbers cannot be recycled.
++    std::mutex quarantine_mutex;
++    std::vector<std::shared_ptr<struct ggml_hexagon_rpcmem_block>> quarantine;
++    std::atomic<bool> unmap_failed{false};
+     std::string      name;
+     remote_handle64  handle;
+     dspqueue_t       queue;
+@@ -517,7 +522,16 @@
+         }
+ 
+         if (mem) {
+-            fastrpc_munmap(sess->domain_id, fd(), (void *) base(), size());
++            int rc = fastrpc_munmap(sess->domain_id, fd(), (void *) base(), size());
++            if (rc != 0) {
++                sess->unmap_failed.store(true);
++                std::lock_guard<std::mutex> lock(sess->quarantine_mutex);
++                sess->quarantine.push_back(mem);
++                GGML_LOG_ERROR("ggml-hex: FastRPC stale map fd=%d bytes=%zu rc=%d, retaining until session shutdown\n",
++                               fd(), size(), rc);
++                this->mapped = false;
++                return;
++            }
+         }
+ 
+         HEX_VERBOSE("ggml-hex: %s unmapped buffer: base %p size %zu fd %d\n", sess->c_name(),
+@@ -2660,6 +2674,10 @@
+ static ggml_status ggml_backend_hexagon_graph_compute(ggml_backend_t backend, ggml_cgraph * graph) {
+     auto sess = static_cast<ggml_hexagon_session *>(backend->context);
+ 
++    if (sess->unmap_failed.load()) {
++        GGML_LOG_ERROR("ggml-hex: FastRPC stale map requires fresh worker\n");
++        return GGML_STATUS_FAILED;
++    }
+     if (sess->last_error > HTP_STATUS_OK) {
+         return GGML_STATUS_FAILED;
+     }
+@@ -2706,6 +2724,10 @@
+         sess->enqueue_op(node);
+     }
+ 
++    if (sess->unmap_failed.load()) {
++        GGML_LOG_ERROR("ggml-hex: FastRPC stale map requires fresh worker\n");
++        return GGML_STATUS_FAILED;
++    }
+     if (sess->last_error > HTP_STATUS_OK) {
+         return GGML_STATUS_FAILED;
+     }

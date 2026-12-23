@@ -1,7 +1,7 @@
 """Check X2 placement and global reference guard without opening the DSP."""
 import unittest
 
-from snapdragon import check_refs, placement
+from snapdragon import check_refs, placement, journal_counts
 
 
 class ReloadTests(unittest.TestCase):
@@ -17,6 +17,13 @@ class ReloadTests(unittest.TestCase):
                 placement(log.replace("57.64", "0.00"), hybrid)
             with self.assertRaises(RuntimeError):
                 placement(log.replace("offloaded", "requested"), hybrid)
+
+    def test_unmap(self):
+        stats = journal_counts("compute-cb@2: unmmap\tpt fd = 38, 0x000000000 error\n"
+                               "compute-cb@2: unmap pt fd = 35, error\n"
+                               "compute-cb@7: failed to map buffer")
+        self.assertEqual(stats["unmap_failures_by_bank"], {"2":2})
+        self.assertEqual(stats["mapping_failures_by_bank"], {"7":1})
 
     def test_refs(self):
         check_refs(27, 27)

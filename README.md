@@ -4,6 +4,8 @@
 
 **[Download the Linux ARM64 runtime](https://github.com/JLuethe/X2-NVIDIA-Nemotron-Labs-Dory2.0/releases/tag/v0.6-preview)** · [Installation and calibration](results/v06/)
 
+**[FastRPC recovery and graph memory checks](results/v08/)** · Source checkout only. The guarded host is opt-in with `./dory --x2-guard 4`.
+
 **[Latest X2 experiments](results/v07/)** · Reusing prompt and decode graphs reduced warm time to first text from 599 to 591 ms in a short four-loop test. The preview and weights remain unchanged.
 
 On a compatible Snapdragon X2 Linux machine with CDSP access, run `scripts/install-preview.sh` from this checkout, then `~/.local/opt/dory-x2-preview/dory --x2-preview 4`. The installer checks the archive and downloads the matching 2.65 GB model. The opt-in package contains the v0.5 runtime.

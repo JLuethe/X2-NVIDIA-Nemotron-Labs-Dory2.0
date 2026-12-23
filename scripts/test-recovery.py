@@ -31,6 +31,33 @@ class Recovery(unittest.TestCase):
     def test_session(self):
         self.assertEqual(self.exercise("failed to open session"), [("rect", False), ("cpu", False)])
 
+    def test_stale_fd(self):
+        for msg in ["FastRPC stale map", "buffer mapping failed fd 38 error 0x0000001a"]:
+            self.assertEqual(self.exercise(msg), [("rect",False),("rect",False),("cpu",False)])
+
+    def test_cpu_opt_out(self):
+        with Workers(".",cpu=True) as worker:
+            self.assertFalse(worker.retry_npu())
+            self.assertEqual(worker.device,"cpu")
+
+    def test_cooldown(self):
+        events = []
+        @contextmanager
+        def mock(device, k, **kwargs):
+            events.append(device)
+            if len(events)==1:
+                (kwargs["log_dir"]/"rect-1.log").write_text("ENOSPC")
+                raise RuntimeError("startup")
+            yield lambda turns: {"choices":[turns]}
+        with tempfile.TemporaryDirectory() as logs, patch("recover.server",mock), Workers(logs) as w:
+            with patch("recover.time.monotonic",return_value=0):
+                w.request(1,[])
+                w.request(1,[])
+                self.assertEqual(events,["rect","cpu"])
+            with patch("recover.time.monotonic",return_value=60):
+                self.assertEqual(w.request(1,["history"]),["history"])
+                self.assertEqual(events,["rect","cpu","rect"])
+
     def test_mapping(self):
         self.assertEqual(self.exercise("fastrpc_mmap failed"),
                          [("rect", False), ("rect", True), ("cpu", False)])
@@ -97,7 +124,7 @@ class Recovery(unittest.TestCase):
         with tempfile.TemporaryDirectory() as logs, patch("recover.server", mock), Workers(logs) as w:
             w.request(1, [])
             self.assertEqual(w.request(2, ["history"]), ["history"])
-        self.assertEqual(events, ["rect", "rect", "closed 2", "closed 1", "cpu", "closed 2"])
+        self.assertEqual(events, ["rect", "closed 1", "rect", "closed 2", "cpu", "closed 2"])
 
 
 if __name__ == "__main__":

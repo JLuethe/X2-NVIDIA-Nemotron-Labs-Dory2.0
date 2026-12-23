@@ -21,7 +21,7 @@ def main():
         parser.error("tokens must be between 1 and 2048")
     fixed = None
     history = []
-    print("Use /auto, /1 through /4, /fast, /balanced, /quality, /new or /quit. Each used depth stays resident.")
+    print("Use /auto, /1 through /4, /fast, /balanced, /quality, /new or /quit. One worker stays resident. Use /npu to retry acceleration.")
     with tempfile.TemporaryDirectory(dir=".local") as logs, Workers(logs, cpu=args.cpu, tokens=args.tokens) as workers:
         while True:
             try:
@@ -42,6 +42,9 @@ def main():
                 continue
             if question in ("/1", "/2", "/3", "/4"):
                 fixed = int(question[1:])
+                continue
+            if question == "/npu":
+                print("Retrying NPU on the next turn." if workers.retry_npu() else "CPU-only mode.")
                 continue
             if not question:
                 continue

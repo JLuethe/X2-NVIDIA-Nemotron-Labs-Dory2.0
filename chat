@@ -24,7 +24,7 @@ os.environ.setdefault("HTP_BUILD", "fast")
 
 def chat():
     messages = []
-    print('Type /new to clear history or /quit to stop.')
+    print('Type /new to clear history, /npu to retry acceleration or /quit to stop.')
     while True:
         try:
             question = input('You > ').strip()
@@ -35,6 +35,9 @@ def chat():
         if question == '/new':
             messages.clear()
             print('History cleared.')
+            continue
+        if question == "/npu":
+            print("Retrying NPU on the next turn." if workers.retry_npu() else "CPU-only mode.")
             continue
         if not question:
             continue

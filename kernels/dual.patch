@@ -1,6 +1,6 @@
 --- a/src/llama-context.cpp
 +++ b/src/llama-context.cpp
-@@ -22,6 +22,25 @@
+@@ -22,6 +22,48 @@
  #include <stdexcept>
  #include <string>
  #include <unordered_map>
@@ -18,24 +18,55 @@
 +};
 +std::mutex dory_slots_mutex;
 +std::unordered_map<llama_context *, dory_slot> dory_slots;
-+void dory_drop_slot(llama_context * ctx) {
++// Reservation estimates belong to the original scheduler. Restore its
++// graph and arena together before reset, replacement or final validation.
++void dory_restore_primary(llama_context * ctx, ggml_backend_sched_ptr & scheduler,
++                          std::array<llm_graph_result_ptr, 2> & graphs, llm_graph_result * & active) {
 +    std::lock_guard<std::mutex> lock(dory_slots_mutex);
-+    dory_slots.erase(ctx);
++    auto it = dory_slots.find(ctx);
++    if (it == dory_slots.end()) return;
++    if (it->second.decoding) {
++        ggml_backend_sched_synchronize(scheduler.get());
++        auto & slot = it->second;
++        std::swap(scheduler, slot.scheduler);
++        std::swap(graphs, slot.graphs);
++        std::swap(active, slot.active);
++    }
++    dory_slots.erase(it);
++}
++
++size_t dory_inactive_bytes(const llama_context * ctx, ggml_backend_t backend) {
++    std::lock_guard<std::mutex> lock(dory_slots_mutex);
++    auto it = dory_slots.find(const_cast<llama_context *>(ctx));
++    if (it == dory_slots.end()) return 0;
++    size_t bytes = 0;
++    const auto & slot = it->second; {
++        if (slot.scheduler) bytes += ggml_backend_sched_get_buffer_size(slot.scheduler.get(), backend);
++    }
++    return bytes;
 +}
 +}
  
  //
  // llama_context
-@@ -619,6 +638,8 @@
- llama_context::~llama_context() {
+@@ -620,6 +662,8 @@
      // wait for any pending asynchronous copies into the output buffers before they are freed
      synchronize();
-+
-+    dory_drop_slot(this);
  
++    dory_restore_primary(this, sched, gf_res_prev, gf_res_prev_active);
++
      // when training, ggml_opt allocates extra buffers through the scheduler, so the sizes no longer match the expectation
      if (!model.no_alloc() && !opt_ctx) {
-@@ -1801,6 +1822,32 @@
+         for (size_t i = 0; i < backend_ptrs.size(); ++i) {
+@@ -756,6 +800,7 @@
+         return;
+     }
+ 
++    dory_restore_primary(this, sched, gf_res_prev, gf_res_prev_active);
+     sched.reset(ggml_backend_sched_new(
+             backend_ptrs.data(), backend_buft.data(), backend_ptrs.size(), params.max_nodes, params.parallel, params.op_offload));
+ 
+@@ -1801,6 +1846,32 @@
          return nullptr;
      }
  
@@ -68,7 +99,7 @@
      auto * res = get_gf_res_prev();
      auto * gf  = res->get_gf();
  
-@@ -1808,7 +1855,9 @@
+@@ -1808,7 +1879,9 @@
      // in order to correctly reuse a graph, it's full topology has to be uniquely determined by these parameters
      const auto gparams = graph_params(res, ubatch, mctx, gtype);
  
@@ -79,11 +110,21 @@
          //LLAMA_LOG_DEBUG("%s: reusing previous graph\n", __func__);
  
          n_reused++;
-@@ -2973,6 +3022,7 @@
+@@ -2973,6 +3046,7 @@
          LLAMA_LOG_DEBUG("%s: making n_tokens a multiple of n_seqs - n_tokens = %u, n_seqs = %u, n_outputs = %u\n", __func__, n_tokens, n_seqs, n_outputs);
      }
  
-+    dory_drop_slot(this);
++    dory_restore_primary(this, sched, gf_res_prev, gf_res_prev_active);
      ggml_backend_sched_reset(sched.get());
  
      // when the scheduler is reset, we cannot reuse old graphs, so we reset the previous graph results
+@@ -4128,7 +4202,8 @@
+         for (const auto & backend_ptr : backends) {
+             ggml_backend_t             backend = backend_ptr.get();
+             ggml_backend_buffer_type_t buft    = ggml_backend_sched_get_buffer_type(sched.get(), backend);
+-            ret[buft].compute += ggml_backend_sched_get_buffer_size(sched.get(), backend);
++            ret[buft].compute += ggml_backend_sched_get_buffer_size(sched.get(), backend)
++                               + dory_inactive_bytes(this, backend);
+         }
+     }
+     return ret;

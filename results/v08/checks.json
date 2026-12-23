@@ -1,0 +1,62 @@
+{
+  "cycles": [
+    {
+      "placement": {
+        "offloaded": 53,
+        "total": 53,
+        "htp_mib": 2308.0
+      },
+      "answer": "42",
+      "driver_refs": 0,
+      "owners": 0
+    },
+    {
+      "placement": {
+        "offloaded": 53,
+        "total": 53,
+        "htp_mib": 2308.0
+      },
+      "answer": "42",
+      "driver_refs": 0,
+      "owners": 0
+    },
+    {
+      "placement": {
+        "offloaded": 53,
+        "total": 53,
+        "htp_mib": 2308.0
+      },
+      "answer": "42",
+      "driver_refs": 0,
+      "owners": 0
+    }
+  ],
+  "graphs": {
+    "dual": {
+      "checks": [
+        "HTP0 compute buffer size is  22.8438 MiB, matches expectation of  22.8438 MiB",
+        "HTP0-HOST compute buffer size is   2.0022 MiB, matches expectation of   2.0022 MiB"
+      ],
+      "matched_requests": 3
+    },
+    "phases": {
+      "checks": [
+        "HTP0 compute buffer size is  22.8438 MiB, matches expectation of  22.8438 MiB",
+        "HTP0-HOST compute buffer size is   2.0022 MiB, matches expectation of   2.0022 MiB"
+      ],
+      "matched_requests": 3
+    },
+    "fold": {
+      "checks": [
+        "HTP0 compute buffer size is  22.8438 MiB, matches expectation of  22.8438 MiB",
+        "HTP0-HOST compute buffer size is   2.0022 MiB, matches expectation of   2.0022 MiB"
+      ],
+      "matched_requests": 3
+    }
+  },
+  "synthetic_unmap_rejected": true,
+  "injected_session_outage": {
+    "cpu": "42",
+    "npu_follow_up": "43"
+  }
+}

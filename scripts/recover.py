@@ -1,6 +1,7 @@
 """Bounded recovery for interactive use only. Benchmarks remain strict."""
 import os
 import sys
+import time
 from contextlib import ExitStack
 from http.client import HTTPException
 from pathlib import Path
@@ -18,8 +19,33 @@ class Workers(ExitStack):
         self.stream = stream
         self.tokens = tokens
         self.workers = {}
+        self.cpu_only = cpu
+        self.initial_partial = low_memory
+        self.retry_at = None
+
+    def close(self):
+        try:
+            super().close()
+        finally:
+            self.workers.clear()
+
+    def retry_npu(self):
+        """Discard this worker and try the configured offload on the next turn."""
+        if self.cpu_only:
+            return False
+        self.close()
+        self.device = "rect"
+        self.partial = self.initial_partial
+        self.retry_at = None
+        return True
 
     def request(self, k, turns):
+        if self.retry_at is not None and time.monotonic() >= self.retry_at:
+            self.retry_npu()
+        # Each loop count owns a complete model and a separate DSP session.
+        # Keep one live at a time. Callers replay the full conversation.
+        if self.workers and k not in self.workers:
+            self.close()
         retried = False
         while True:
             try:
@@ -38,7 +64,6 @@ class Workers(ExitStack):
                 if self.device == "cpu":
                     raise
                 self.close()
-                self.workers.clear()
                 path = self.logs / f"rect-{k}.log"
                 log = b""
                 if path.exists():
@@ -48,14 +73,20 @@ class Workers(ExitStack):
                 mapping = any(x in log for x in (b"fastrpc_mmap", b"rpcmem_alloc failed",
                                                    b"failed to allocate", b"map buffer"))
                 session = any(x in log for x in (b"open session", b"enospc", b"no space left"))
-                if not session and not retried and mapping and not self.partial:
+                stale = b"fastrpc stale map" in log or (
+                    b"buffer mapping failed" in log and b"error 0x0000001a" in log)
+                if stale and not session and not retried:
+                    target = "a fresh Hexagon worker"
+                elif not session and not retried and mapping and not self.partial:
                     self.partial = True
+                    self.retry_at = time.monotonic() + 60
                     target = "partial offload"
                 elif not session and not retried and reused and not mapping:
                     target = "a fresh Hexagon worker"
                 else:
                     self.device = "cpu"
                     self.partial = False
+                    self.retry_at = time.monotonic() + 60
                     target = "CPU"
                 retried = True
                 print(f"\nHexagon failed. Discard any partial reply. Retrying with {target}.",

@@ -50,6 +50,15 @@ def snapshot():
                 driver_refs=int(ref) if ref else None, physical_memory=zones)
 
 
+def journal_counts(text):
+    maps = re.findall(r"compute-cb@(\d+): failed to map buffer", text)
+    # This kernel prints 'unmmap' with two m's and a tab before 'pt'.
+    unmaps = re.findall(r"compute-cb@(\d+): unm{1,2}ap\s+pt fd\s*=\s*\d+.*error", text)
+    return dict(mapping_failures_by_bank=dict(Counter(maps)),
+                unmap_failures_by_bank=dict(Counter(unmaps)),
+                fault_lines=sum("fault" in line.lower() for line in text.splitlines()))
+
+
 def diagnostics():
     devices = Path("/sys/class/remoteproc")
     groups = Path("/sys/kernel/iommu_groups")
@@ -57,10 +66,7 @@ def diagnostics():
         p = subprocess.run(["journalctl", "-k", "-b", "--no-pager", "-o", "cat",
                             "-g", "fastrpc|iova|smmu.*fault"], capture_output=True,
                            text=True, timeout=5)
-        matches = re.findall(r"compute-cb@(\d+): failed to map buffer", p.stdout)
-        journal = dict(mapping_failures_by_bank=dict(Counter(matches)),
-                       fault_lines=sum("fault" in l.lower() for l in p.stdout.splitlines()),
-                       exit_code=p.returncode)
+        journal = dict(**journal_counts(p.stdout), exit_code=p.returncode)
     except (OSError, subprocess.TimeoutExpired):
         journal = None
     return dict(boot_epoch=next((int(l.split()[1]) for l in (read("/proc/stat") or "").splitlines()

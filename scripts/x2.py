@@ -64,7 +64,7 @@ if args.device == 'htp':
         if os.environ.get('DORY_NO_OP_OFFLOAD') == '1':
             params.append('--no-op-offload')
 graph = None
-v07 = {"rect-pack4-dma", "rect-direct-dma", "rect-pipeline-dma", "rect-decay-dma"}
+v07 = {"rect-pack4-dma", "rect-direct-dma", "rect-pipeline-dma", "rect-decay-dma", "rect-guard-dma"}
 device_graphs = {"static", "dual", "phases", "fold"}
 table_graphs = {"learned", "views", "resident"} | device_graphs
 
@@ -165,7 +165,8 @@ if rect:
     if htp.name in v07:
         if htp.name == "rect-pipeline-dma":
             result["pack4_patch"] = sha(Path("kernels/pack4.patch"))
-        result["experiment_patch"] = sha(Path("kernels") / (htp.name.split("-")[1]+".patch"))
+        variant = htp.name.split("-")[1]
+        result["experiment_patch"] = sha(Path("kernels") / (("quarantine" if variant == "guard" else variant)+".patch"))
     if htp.name == "rect-square-dma":
         result.update(square_patch=sha(Path("kernels/square.patch")))
     if htp.name == 'rect-mv-dma':
