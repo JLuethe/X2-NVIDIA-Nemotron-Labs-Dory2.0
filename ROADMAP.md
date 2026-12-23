@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**11 of 80 tasks complete.** Phase 1 is complete. Next, measure HVX utilization and DMA overhead in Phase 2.
+**12 of 80 tasks complete.** Phase 1 is complete. Next, measure HVX utilization and DMA overhead in Phase 2.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -115,7 +115,7 @@ Measure memory, throughput and response quality together. Check that changing lo
 
 Prepare and freeze the held-out split before tuning. Score the final comparison only after choosing candidates on separate development data. Include failures and timeouts in the cost calculation.
 
-- [ ] 71. Build a 400-task held-out evaluation dataset with scoring rules and hashes.
+- [x] 71. Build a 400-task held-out evaluation dataset with scoring rules and hashes. [Fixtures](evaluation/)
 - [ ] 72. Evaluate mathematical reasoning.
 - [ ] 73. Evaluate Python code generation using isolated tests.
 - [ ] 74. Evaluate debugging and code repair.
