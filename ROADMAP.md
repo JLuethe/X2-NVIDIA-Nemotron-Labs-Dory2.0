@@ -1,0 +1,125 @@
+# Snapdragon X2 engineering plan
+
+[Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
+
+**Start with Phase 1.** Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
+
+## Phase 1 — Validate the custom kernel
+
+Before optimizing, compare outputs and saved states with an independent recurrence. Use new development prompts and keep the final evaluation separate.
+
+- [ ] 1. Compare all four loop counts with BF16 on additional prompts.
+- [ ] 2. Run 1,000 randomized kernel correctness tests with reproducible seeds.
+- [ ] 3. Test zero, random and previously accumulated recurrent states.
+- [ ] 4. Test very small and large activation values.
+- [ ] 5. Measure numerical error accumulation across consecutive updates.
+- [ ] 6. Test token lengths immediately before, at and after each supported 16-step DMA tile boundary.
+- [ ] 7. Validate FP16 intermediate accuracy, including input rounding. [Exactly representable inputs](results/rect/types.txt) are the first control.
+- [ ] 8. Test multi-turn conversation state preservation and reset.
+- [ ] 9. Verify unsupported tensor shapes fall back correctly, including the resulting CPU outputs.
+- [ ] 10. Run continuous inference for one hour and report failures, drift, temperatures and throughput.
+
+## Phase 2 — Optimize the 64 × 32 Hexagon kernel
+
+Use identical inputs and a single change per comparison. Retain a change only if it passes the numerical checks and improves a measured workload.
+
+- [ ] 11. Profile individual kernel execution times by shape and execution stage.
+- [ ] 12. Measure HVX vector utilization.
+- [ ] 13. Measure DMA transfer overhead separately from computation.
+- [ ] 14. Optimize recurrent-state memory alignment.
+- [ ] 15. Investigate overlap from double-buffered DMA transfers.
+- [ ] 16. Compare processing four and eight rows simultaneously.
+- [ ] 17. Optimize vector reduction operations.
+- [ ] 18. Reduce intermediate memory allocations.
+- [ ] 19. Tune on-chip VTCM allocation.
+- [ ] 20. Benchmark otherwise identical rectangular builds with link-time optimization enabled and disabled.
+
+## Phase 3 — Advanced NPU acceleration
+
+Trace actual DSP execution, CPU fallback and synchronization. Compare each new operation against the reference before enabling it in chat.
+
+- [ ] 21. Investigate HMX matrix acceleration for rectangular states.
+- [ ] 22. Develop a specialized prompt-processing kernel.
+- [ ] 23. Develop a specialized token-generation kernel.
+- [ ] 24. Investigate fusing recurrent-state updates with output projections.
+- [ ] 25. Implement rectangular state-copy fusion.
+- [ ] 26. Investigate direct recurrent-cache writes.
+- [ ] 27. Support multiple concurrent sequences and verify isolation.
+- [ ] 28. Investigate rectangular state snapshots and restore behavior.
+- [ ] 29. Profile every remaining CPU fallback on the test workloads.
+- [ ] 30. Measure CPU–NPU synchronization overhead.
+
+## Phase 4 — Hybrid Snapdragon inference
+
+Compare time to first token and total response time including state transfers. Report the prompt and reply lengths where each backend wins.
+
+- [ ] 31. Benchmark NPU prefill with CPU generation.
+- [ ] 32. Measure recurrent-state migration costs.
+- [ ] 33. Measure KV cache migration costs.
+- [ ] 34. Investigate shared-buffer inference.
+- [ ] 35. Test CPU thread counts from 1 through 18.
+- [ ] 36. Benchmark Oryon core affinity configurations.
+- [ ] 37. Investigate overlapping CPU and NPU operations.
+- [ ] 38. Benchmark Adreno GPU attention acceleration.
+- [ ] 39. Compare CPU, NPU, GPU and hybrid execution on matched inputs.
+- [ ] 40. Develop automatic backend selection based on workload.
+
+## Phase 5 — Next-generation mixed-precision quantization
+
+Start every build from the same verified BF16 checkpoint. Record tensor exceptions, file size, accuracy and latency. Keep the published preview as a control.
+
+- [ ] 41. Measure sensitivity of all 774 tensors.
+- [ ] 42. Build a pure Q4_0 control where supported.
+- [ ] 43. Build a standard Q4_K_M comparison.
+- [ ] 44. Build a Q8_0 quality reference.
+- [ ] 45. Compare Q5 and Q6 recurrent projections.
+- [ ] 46. Evaluate higher-precision attention weights.
+- [ ] 47. Evaluate higher-precision GDP weights.
+- [ ] 48. Test alternative output-head precision.
+- [ ] 49. Compare embedding quantization formats.
+- [ ] 50. Produce a size-versus-accuracy leaderboard.
+
+## Phase 6 — Loop-aware IMatrix calibration
+
+Does sharing the calibration budget across loop counts improve fidelity at the same file size? Hold the input token budget and tensor layout constant to isolate calibration effects.
+
+- [ ] 51. Build a diverse calibration dataset with no evaluation overlap.
+- [ ] 52. Generate a one-loop importance matrix.
+- [ ] 53. Generate a two-loop importance matrix.
+- [ ] 54. Generate a three-loop importance matrix.
+- [ ] 55. Generate a four-loop importance matrix.
+- [ ] 56. Verify shared tensors accumulate statistics correctly.
+- [ ] 57. Normalize importance scores across loop counts.
+- [ ] 58. Develop a combined loop-aware importance matrix.
+- [ ] 59. Compare combined calibration against conventional calibration.
+- [ ] 60. Produce Dory X2 IMatrix V2 with a reproducible recipe.
+
+## Phase 7 — Dory-specific inference improvements
+
+Measure memory, throughput and response quality together. Check that changing loop budgets never reuses incompatible state.
+
+- [ ] 61. Benchmark per-loop KV caching.
+- [ ] 62. Benchmark last-loop KV caching.
+- [ ] 63. Measure cache memory across all four loop counts for both policies. [Per-loop baseline](RESULTS.md#bf16-comparison).
+- [ ] 64. Investigate self-speculative decoding on Hexagon.
+- [ ] 65. Test one-loop drafting with two-loop verification.
+- [ ] 66. Test one-loop drafting with four-loop verification.
+- [ ] 67. Measure speculative token acceptance rates and total latency.
+- [ ] 68. Develop automatic reasoning-depth selection.
+- [ ] 69. Investigate changing loop budgets without restarting the server.
+- [ ] 70. Develop task-aware compute allocation.
+
+## Phase 8 — Real-world accuracy and performance
+
+Prepare and freeze the held-out split before tuning. Score the final comparison only after choosing candidates on separate development data. Include failures and timeouts in the cost calculation.
+
+- [ ] 71. Build a 400-task held-out evaluation dataset with scoring rules and hashes.
+- [ ] 72. Evaluate mathematical reasoning.
+- [ ] 73. Evaluate Python code generation using isolated tests.
+- [ ] 74. Evaluate debugging and code repair.
+- [ ] 75. Evaluate JSON and structured outputs.
+- [ ] 76. Evaluate document question answering.
+- [ ] 77. Evaluate instruction following.
+- [ ] 78. Evaluate multi-turn conversation quality.
+- [ ] 79. Measure KL divergence against BF16 on identical token prefixes.
+- [ ] 80. Calculate total inference time divided by correctly solved tasks by backend and loop count.

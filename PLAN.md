@@ -1,4 +1,8 @@
-# Dory 2.0 on Snapdragon X2
+# Dory 2.0 evaluation protocol
+
+[Current status](README.md#current-status) · [Eight-phase task tracker](ROADMAP.md)
+
+This document describes the evaluation method. The task tracker records implementation progress.
 
 **Release goal** — Ship one tested GGUF and a local launcher for the 48 GB Zenbook A16 running ARM64 Linux. Let users choose one to four loops without downloading different weights. Recommend a default based on time to a correct answer. Prioritize Hexagon v81 acceleration and keep Oryon CPU as the reference and fallback.
 
@@ -29,9 +33,9 @@ The [NPU-first preview](HEXAGON.md) exercises both backends with a single mixed 
 |---|---|---|
 | Calibration | 128 excerpts, up to 512 tokens each | Estimate activation importance |
 | Development | 80 tasks, 20 per category | Select tensor types, threads and loop defaults |
-| Held out | 400 tasks, 100 per category | Compare the finalists once |
+| Held out | 400 tasks, across seven categories | Compare the finalists once |
 
-Use arithmetic with exact answers, code with isolated unit tests, document questions with known evidence, and structured extraction with field checks. Use public, redistributable examples or original fixtures. Split by source document and problem family, remove near duplicates and commit dataset hashes, scoring rules and seeds before tuning. Never execute generated code on the host.
+Cover mathematics, Python generation, code repair, structured outputs, document questions, instruction following and multi-turn dialogue. Use exact answers, isolated unit tests, evidence checks and field validation where applicable. Use public, redistributable examples or original fixtures. Split by source document and problem family, remove near duplicates and commit dataset hashes, scoring rules and seeds before tuning. Never execute generated code on the host.
 
 Keep prompt IDs, template, reasoning setting, sampling and token limits identical across candidates. Reserve room for generation in the context window. Score missing, truncated and invalid answers as failures and report them separately. Pilot the limits on development data. Estimate the full runtime from the pilot before starting the held-out run.
 

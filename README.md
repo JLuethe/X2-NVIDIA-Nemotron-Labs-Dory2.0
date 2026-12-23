@@ -19,6 +19,10 @@ The [2.52 GB mixed-precision GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotr
 
 The timing test used 128 input tokens and 16 generated tokens. The answer checks used 12 prompts at four loop counts. Longer conversations, sustained speed and accuracy on unseen tasks are still open.
 
+## Engineering plan
+
+[Follow all 80 tasks across eight phases](ROADMAP.md). First validate the rectangular kernel on more states, prompts and a one-hour continuous run. Then profile the bottlenecks, compare kernel variants and test how the NPU and CPU share work. The later phases cover mixed precision, loop-aware calibration, inference policies and a 400-task evaluation.
+
 ## Try it locally
 
 For the Oryon CPU, start with the [Linux build requirements](RUN.md). You can skip the Qualcomm SDK. If you already have the repository, start from the build step in its root directory.
