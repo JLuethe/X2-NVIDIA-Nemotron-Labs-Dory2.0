@@ -9,4 +9,4 @@ export ADSP_LIBRARY_PATH=$dir/dsp
 export GGML_BACKEND_PATH="$dir/libggml-hexagon.so"
 export GGML_NO_BACKTRACE=1
 c++ -O2 -std=c++17 kernels/check.cpp -I.local/llama.cpp/ggml/include -L"$dir/base/bin" -L.local/build/bin -lggml -lggml-base -o "$dir/check"
-"$dir/check"
+"$dir/check" "$@"

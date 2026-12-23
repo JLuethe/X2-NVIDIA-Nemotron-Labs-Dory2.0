@@ -1,0 +1,186 @@
+"""Run private loopback servers and record the new development checks."""
+
+import argparse
+import json
+import os
+import secrets
+import socket
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+from pathlib import Path
+from urllib.error import URLError
+from urllib.request import Request, urlopen
+
+os.chdir(Path(__file__).resolve().parents[1])
+OUT = Path(".local/phase1")
+OUT.mkdir(exist_ok=True, parents=True)
+CASES = [
+    ("subtract", "Subtract 37 from 85. Return only the number.", "48"),
+    (
+        "python",
+        'What does Python print for print(len("otter"))? Output just the number.',
+        "5",
+    ),
+    (
+        "lookup",
+        "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "Kai",
+    ),
+    ("copy", "Return only the last three characters of AC-174.", "174"),
+]
+
+
+@contextmanager
+def server(device, k):
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        port = str(sock.getsockname()[1])
+    env = dict(
+        os.environ,
+        HTP_BUILD="fast" if device == "fast" else "rect",
+        THREADS="4",
+        DORY_API_KEY=secrets.token_hex(24),
+    )
+    if device != "bf16":
+        cmd = [
+            sys.executable,
+            "scripts/x2.py",
+            "htp",
+            "--loops",
+            str(k),
+            "--serve",
+            port,
+        ]
+    else:
+        env["LLAMA_API_KEY"] = env["DORY_API_KEY"]
+        cmd = [
+            ".local/build/bin/llama-server",
+            "-m",
+            ".local/dory-bf16.gguf",
+            "--alias",
+            "dory",
+            "--host",
+            "127.0.0.1",
+            "--port",
+            port,
+            "-t",
+            "12",
+            "-tb",
+            "12",
+            "-np",
+            "1",
+            "-c",
+            "4096",
+            "--reasoning",
+            "off",
+            "--jinja",
+            "--no-cache-prompt",
+            "--cache-ram",
+            "0",
+            "--no-context-shift",
+            "--override-kv",
+            f"dory2.num_loops=int:{k},dory2.recurrent_kv_cache_mode=str:per_loop",
+        ]
+
+    def call(path, messages=None):
+        payload = (
+            None
+            if messages is None
+            else json.dumps(
+                {
+                    "model": "dory",
+                    "messages": messages,
+                    "temperature": 0,
+                    "max_tokens": 24,
+                    "cache_prompt": False,
+                    "seed": 42,
+                    "chat_template_kwargs": {"enable_thinking": False},
+                }
+            ).encode()
+        )
+        req = Request(
+            "http://127.0.0.1:" + port + path,
+            payload,
+            {
+                "Authorization": "Bearer " + env["DORY_API_KEY"],
+                "Content-Type": "application/json",
+            },
+        )
+        with urlopen(req, timeout=120) as response:
+            return json.load(response)
+
+    with (OUT / f"{device}-{k}.log").open("w") as log:
+        p = subprocess.Popen(cmd, env=env, stdout=log, stderr=log)
+        try:
+            deadline = time.monotonic() + 90
+            while True:
+                if p.poll() is not None or time.monotonic() > deadline:
+                    raise RuntimeError(f"check {log.name}")
+                try:
+                    if call("/health")["status"] == "ok":
+                        break
+                except URLError:
+                    pass
+                time.sleep(0.25)
+            yield lambda turns: call("/v1/chat/completions", turns)
+        finally:
+            if p.poll() is None:
+                p.terminate()
+                try:
+                    p.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                    p.wait()
+
+
+def ask(infer, prompt, history=()):
+    turns = list(history) + [{"role": "user", "content": prompt}]
+    answer = infer(turns)["choices"][0]
+    if answer["finish_reason"] != "stop":
+        raise ValueError("incomplete response")
+    text = answer["message"]["content"].strip()
+    return text, turns + [{"role": "assistant", "content": text}]
+
+
+def compare(device):
+    for k in range(1, 5):
+        rows = []
+        with server(device, k) as infer:
+            for name, prompt, target in CASES:
+                text, _ = ask(infer, prompt)
+                rows.append(
+                    {"case": name, "prompt": prompt, "target": target, "answer": text}
+                )
+                print(device, k, name, text, flush=True)
+            if device == "rect":
+                for word in ("plum", "mint"):
+                    first, history = ask(
+                        infer, f"Remember the code word {word}. Reply only OK."
+                    )
+                    second, _ = ask(
+                        infer,
+                        "What was the code word? Reply with that word only.",
+                        history,
+                    )
+                    rows.append(
+                        {
+                            "case": "history",
+                            "target": word,
+                            "first": first,
+                            "answer": second,
+                        }
+                    )
+                reset, _ = ask(
+                    infer,
+                    "If I previously gave you a code word in this conversation return it. Otherwise reply only NONE.",
+                )
+                rows.append({"case": "reset", "target": "NONE", "answer": reset})
+        (OUT / f"{device}-{k}.json").write_text(json.dumps(rows, indent=2) + "\n")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("device", choices=["bf16", "rect", "fast"])
+    compare(parser.parse_args().device)

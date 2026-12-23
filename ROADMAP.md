@@ -8,22 +8,22 @@
 
 Before optimizing, compare outputs and saved states with an independent recurrence. Use new development prompts and keep the final evaluation separate.
 
-- [ ] 1. Compare all four loop counts with BF16 on additional prompts.
-- [ ] 2. Run 1,000 randomized kernel correctness tests with reproducible seeds.
-- [ ] 3. Test zero, random and previously accumulated recurrent states.
-- [ ] 4. Test very small and large activation values.
-- [ ] 5. Measure numerical error accumulation across consecutive updates.
-- [ ] 6. Test token lengths immediately before, at and after each supported 16-step DMA tile boundary.
-- [ ] 7. Validate FP16 intermediate accuracy, including input rounding. [Exactly representable inputs](results/rect/types.txt) are the first control.
-- [ ] 8. Test multi-turn conversation state preservation and reset.
-- [ ] 9. Verify unsupported tensor shapes fall back correctly, including the resulting CPU outputs.
+- [x] 1. Compare all four loop counts with BF16 on additional prompts. [Results](results/phase1/)
+- [x] 2. Run 1,000 randomized kernel correctness tests with reproducible seeds. [Results](results/phase1/)
+- [x] 3. Test zero, random and previously accumulated recurrent states. [Results](results/phase1/)
+- [x] 4. Test very small and large activation values. [Results](results/phase1/)
+- [x] 5. Measure numerical error accumulation across consecutive updates. [Results](results/phase1/)
+- [x] 6. Test token lengths immediately before, at and after each supported 16-step DMA tile boundary. [Results](results/phase1/)
+- [x] 7. Validate FP16 intermediate accuracy, including input rounding. [Exactly representable inputs](results/rect/types.txt) are the first control. [Results](results/phase1/)
+- [x] 8. Test multi-turn conversation state preservation and reset. [Results](results/phase1/)
+- [x] 9. Verify unsupported tensor shapes fall back correctly, including the resulting CPU outputs. [Results](results/phase1/)
 - [ ] 10. Run continuous inference for one hour and report failures, drift, temperatures and throughput.
 
 ## Phase 2 — Optimize the 64 × 32 Hexagon kernel
 
 Use identical inputs and a single change per comparison. Retain a change only if it passes the numerical checks and improves a measured workload.
 
-- [ ] 11. Profile individual kernel execution times by shape and execution stage.
+- [x] 11. Profile individual kernel execution times by shape and execution stage. [Results](results/phase2/)
 - [ ] 12. Measure HVX vector utilization.
 - [ ] 13. Measure DMA transfer overhead separately from computation.
 - [ ] 14. Optimize recurrent-state memory alignment.

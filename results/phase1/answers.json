@@ -1,0 +1,390 @@
+{
+  "1": {
+    "bf16": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74"
+      }
+    ],
+    "fast": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74"
+      }
+    ],
+    "rect": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74"
+      },
+      {
+        "case": "history",
+        "target": "plum",
+        "first": "OK",
+        "answer": "plum"
+      },
+      {
+        "case": "history",
+        "target": "mint",
+        "first": "OK",
+        "answer": "mint"
+      },
+      {
+        "case": "reset",
+        "target": "NONE",
+        "answer": "NONE"
+      }
+    ]
+  },
+  "2": {
+    "bf16": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "4"
+      }
+    ],
+    "fast": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74."
+      }
+    ],
+    "rect": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74."
+      },
+      {
+        "case": "history",
+        "target": "plum",
+        "first": "OK",
+        "answer": "plum"
+      },
+      {
+        "case": "history",
+        "target": "mint",
+        "first": "OK",
+        "answer": "mint"
+      },
+      {
+        "case": "reset",
+        "target": "NONE",
+        "answer": "NONE"
+      }
+    ]
+  },
+  "3": {
+    "bf16": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74."
+      }
+    ],
+    "fast": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "4"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74."
+      }
+    ],
+    "rect": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74."
+      },
+      {
+        "case": "history",
+        "target": "plum",
+        "first": "OK",
+        "answer": "plum"
+      },
+      {
+        "case": "history",
+        "target": "mint",
+        "first": "OK",
+        "answer": "mint"
+      },
+      {
+        "case": "reset",
+        "target": "NONE",
+        "answer": "NONE"
+      }
+    ]
+  },
+  "4": {
+    "bf16": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74."
+      }
+    ],
+    "fast": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "5"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74."
+      }
+    ],
+    "rect": [
+      {
+        "case": "subtract",
+        "prompt": "Subtract 37 from 85. Return only the number.",
+        "target": "48",
+        "answer": "48"
+      },
+      {
+        "case": "python",
+        "prompt": "What does Python print for print(len(\"otter\"))? Output just the number.",
+        "target": "5",
+        "answer": "4"
+      },
+      {
+        "case": "lookup",
+        "prompt": "Ava has a red kite. Kai has a green kite. Who has the green kite? Reply with the name only.",
+        "target": "Kai",
+        "answer": "Kai"
+      },
+      {
+        "case": "copy",
+        "prompt": "Return only the last three characters of AC-174.",
+        "target": "174",
+        "answer": "74."
+      },
+      {
+        "case": "history",
+        "target": "plum",
+        "first": "OK",
+        "answer": "plum"
+      },
+      {
+        "case": "history",
+        "target": "mint",
+        "first": "OK",
+        "answer": "mint"
+      },
+      {
+        "case": "reset",
+        "target": "NONE",
+        "answer": "NONE"
+      }
+    ]
+  }
+}

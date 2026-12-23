@@ -32,8 +32,8 @@ The [NPU-first preview](HEXAGON.md) exercises both backends with a single mixed 
 | Split | Proposed workload | Use |
 |---|---|---|
 | Calibration | 128 excerpts, up to 512 tokens each | Estimate activation importance |
-| Development | 80 tasks, 20 per category | Select tensor types, threads and loop defaults |
-| Held out | 400 tasks, across seven categories | Compare the finalists once |
+| Development | 80 tasks across seven categories | Select tensor types, threads and loop defaults |
+| Held out | 400 tasks across seven categories | Compare the finalists once |
 
 Cover mathematics, Python generation, code repair, structured outputs, document questions, instruction following and multi-turn dialogue. Use exact answers, isolated unit tests, evidence checks and field validation where applicable. Use public, redistributable examples or original fixtures. Split by source document and problem family, remove near duplicates and commit dataset hashes, scoring rules and seeds before tuning. Never execute generated code on the host.
 
