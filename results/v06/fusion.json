@@ -1,0 +1,168 @@
+{
+  "screen": {
+    "pinned": {
+      "addition": "42",
+      "product": "91",
+      "change": "20",
+      "code": "32",
+      "slice": "snap",
+      "sort": "[2, 5, 8]",
+      "lookup": "blue",
+      "extract": "19",
+      "missing": "no",
+      "format": "{\"count\": 3}",
+      "copy": "ZX-482",
+      "case": "RIVER"
+    },
+    "square": {
+      "addition": "42",
+      "product": "91",
+      "change": "20",
+      "code": "32",
+      "slice": "snap",
+      "sort": "[2, 5, 8]",
+      "lookup": "blue",
+      "extract": "19",
+      "missing": "no",
+      "format": "{\"count\": 3}",
+      "copy": "ZX-482",
+      "case": "RIVER"
+    }
+  },
+  "fused_decode_calls": 1113,
+  "profile": {
+    "samples": 21,
+    "median_batch_us": 54531,
+    "median_gap_us": 86.62,
+    "logical_matrix_bytes": 4952457216,
+    "logical_GB_s": 90.68,
+    "hmx_tagged_us": 0.0,
+    "max_vtcm_bytes": 8368128,
+    "operators": {
+      "ffn_up": {
+        "calls": 53,
+        "median_us": 10550.16
+      },
+      "attn_v+attn_k+attn_q+ssm_alpha": {
+        "calls": 55,
+        "median_us": 10540.87
+      },
+      "ffn_down": {
+        "calls": 53,
+        "median_us": 9463.21
+      },
+      "output": {
+        "calls": 1,
+        "median_us": 3800.76
+      },
+      "ssm_beta+attn_gate": {
+        "calls": 55,
+        "median_us": 3255.66
+      },
+      "ssm_out": {
+        "calls": 56,
+        "median_us": 3148.15
+      },
+      "GATED_DELTA_NET+CPY": {
+        "calls": 56,
+        "median_us": 2633.51
+      },
+      "loop_adapter_down": {
+        "calls": 110,
+        "median_us": 1470.62
+      },
+      "attn_q+attn_v+attn_k": {
+        "calls": 15,
+        "median_us": 1397.73
+      },
+      "loop_adapter_up": {
+        "calls": 110,
+        "median_us": 1246.66
+      },
+      "REPEAT": {
+        "calls": 112,
+        "median_us": 1214.58
+      },
+      "MUL": {
+        "calls": 456,
+        "median_us": 1082.26
+      },
+      "attn_output": {
+        "calls": 15,
+        "median_us": 824.48
+      },
+      "ADD": {
+        "calls": 294,
+        "median_us": 666.89
+      },
+      "SSM_CONV+CONCAT+CPY+SILU": {
+        "calls": 56,
+        "median_us": 515.73
+      },
+      "RMS_NORM+MUL": {
+        "calls": 128,
+        "median_us": 503.58
+      },
+      "state_update": {
+        "calls": 4,
+        "median_us": 385.08
+      },
+      "RMS_NORM+SCALE": {
+        "calls": 112,
+        "median_us": 252.54
+      },
+      "CONCAT": {
+        "calls": 112,
+        "median_us": 249.95
+      },
+      "FLASH_ATTN_EXT": {
+        "calls": 15,
+        "median_us": 183.69
+      },
+      "attn_v+attn_q+ssm_alpha+ssm_beta": {
+        "calls": 1,
+        "median_us": 178.82
+      },
+      "SWIGLU+RMS_NORM": {
+        "calls": 56,
+        "median_us": 152.3
+      },
+      "SIGMOID": {
+        "calls": 56,
+        "median_us": 144.21
+      },
+      "SOFTPLUS": {
+        "calls": 56,
+        "median_us": 122.0
+      },
+      "PAD": {
+        "calls": 56,
+        "median_us": 104.4
+      },
+      "SET_ROWS": {
+        "calls": 30,
+        "median_us": 97.85
+      },
+      "attn_gate": {
+        "calls": 1,
+        "median_us": 55.13
+      },
+      "attn_k": {
+        "calls": 1,
+        "median_us": 51.03
+      },
+      "GET_ROWS": {
+        "calls": 2,
+        "median_us": 34.81
+      },
+      "SUB": {
+        "calls": 8,
+        "median_us": 20.22
+      },
+      "SIGMOID+MUL": {
+        "calls": 4,
+        "median_us": 17.87
+      }
+    }
+  }
+}

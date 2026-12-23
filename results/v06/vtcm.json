@@ -1,0 +1,104 @@
+{
+  "3": {
+    "cases": 59,
+    "same_error_report": true,
+    "bytes": {
+      "hvx-64x32-scalar nhvx 1": [
+        34304,
+        34304
+      ],
+      "hmx-padded-scalar nhvx 1": [
+        376832,
+        368640
+      ],
+      "hvx-64x32-scalar nhvx 2": [
+        68608,
+        68608
+      ],
+      "hmx-padded-scalar nhvx 2": [
+        747520,
+        731136
+      ],
+      "hvx-64x32-scalar nhvx 4": [
+        137216,
+        137216
+      ],
+      "hmx-padded-scalar nhvx 4": [
+        1490944,
+        1458176
+      ],
+      "hvx-64x32-scalar nhvx 8": [
+        274432,
+        274432
+      ],
+      "hmx-padded-scalar nhvx 8": [
+        2975744,
+        2910208
+      ]
+    }
+  },
+  "4": {
+    "cases": 59,
+    "same_error_report": true,
+    "bytes": {
+      "hvx-64x32-scalar nhvx 1": [
+        34304,
+        34304
+      ],
+      "hmx-rect-scalar nhvx 1": [
+        376832,
+        368640
+      ],
+      "hvx-64x32-scalar nhvx 2": [
+        68608,
+        68608
+      ],
+      "hmx-rect-scalar nhvx 2": [
+        747520,
+        731136
+      ],
+      "hvx-64x32-scalar nhvx 4": [
+        137216,
+        137216
+      ],
+      "hmx-rect-scalar nhvx 4": [
+        1490944,
+        1458176
+      ],
+      "hvx-64x32-scalar nhvx 8": [
+        274432,
+        274432
+      ],
+      "hmx-rect-scalar nhvx 8": [
+        2975744,
+        2910208
+      ]
+    }
+  },
+  "5": {
+    "cases": 59,
+    "same_error_report": true,
+    "bytes": {
+      "hvx-64x32-scalar nhvx 1": [
+        34304,
+        34304
+      ],
+      "hvx-64x32-scalar nhvx 2": [
+        68608,
+        68608
+      ],
+      "hvx-64x32-scalar nhvx 4": [
+        137216,
+        137216
+      ],
+      "hvx-64x32-scalar nhvx 8": [
+        274432,
+        274432
+      ],
+      "hmx-padded-scalar nhvx 8": [
+        2975744,
+        2910208
+      ]
+    }
+  }
+}

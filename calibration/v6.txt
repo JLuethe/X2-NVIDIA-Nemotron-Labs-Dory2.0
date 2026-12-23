@@ -1,0 +1,13 @@
+A small bakery prepares 84 rolls. Six trays each hold nine rolls and the remaining rolls go into bags of five. How many bags are full? Six times nine is 54, leaving 30 rolls. Thirty divided by five gives six full bags.
+When reviewing a change to a Python parser, consider the difference between an absent key and a present value of zero. Use payload.get("count", 1) to preserve zero. The expression payload.get("count") or 1 would replace it. Add test cases for both a missing field and an explicit zero.
+User: Please remember that the blue parcel goes to Madrid and the red parcel goes to Lisbon.
+Assistant: I have both destinations.
+User: Swap the destinations and give me just JSON in alphabetical order by color.
+Assistant: {"blue":"Lisbon","red":"Madrid"}
+A train departs from a station at 09:42 and arrives at 11:17. The time between the two readings is 95 minutes. The operator records a delay of 12 minutes against the schedule. Subtracting the delay from the observed arrival gives a planned arrival of 11:05.
+In C++, avoid invalidating an iterator before advancing it. One way to remove matching items in a loop is to assign the iterator returned from erase.
+for (auto it = values.begin(); it != values.end();) {
+    if (*it == 0) it = values.erase(it);
+    else ++it;
+}
+An engineering report describes three test runs. The first run measured cold startup and included model loading. The second and third runs used the same warm worker. To summarize warm latency, keep the first observation separate. If the warm runs took 140 and 160 milliseconds, report the median as 150 milliseconds and retain the sample count of two.

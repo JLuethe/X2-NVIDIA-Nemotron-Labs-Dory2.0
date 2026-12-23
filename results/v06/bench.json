@@ -1,0 +1,366 @@
+{
+  "1": {
+    "control": {
+      "decode_tps": 29.289,
+      "trials": [
+        29.2285,
+        29.3489
+      ],
+      "prompt_ms": 176.365,
+      "wall_ms": 416.2025574996733,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "858fc161b18d31fdea38dc807e60df396d37602d40f01daaff00d5cbaa9cbe5c",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    },
+    "mv": {
+      "decode_tps": 29.453,
+      "trials": [
+        29.3534,
+        29.5534
+      ],
+      "prompt_ms": 174.311,
+      "wall_ms": 412.86084100011067,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "7a7c180c14e30773ae5b671d51ba5d0d4bd1bc4933555e536e77c134dbf63033",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    },
+    "pinned": {
+      "decode_tps": 29.352,
+      "trials": [
+        29.3416,
+        29.3633
+      ],
+      "prompt_ms": 176.2715,
+      "wall_ms": 415.5894030009222,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "858fc161b18d31fdea38dc807e60df396d37602d40f01daaff00d5cbaa9cbe5c",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "948552f5e51d3cbbcec7330a6056fa0b98d13c570a0cc5677cc61d2c6ebe95aa",
+      "table_uploads_including_startup": 10
+    },
+    "square": {
+      "decode_tps": 29.605,
+      "trials": [
+        29.6452,
+        29.5649
+      ],
+      "prompt_ms": 174.659,
+      "wall_ms": 411.9774239998151,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "c98498632809623322c364ee549428aca4e273076f41be25d7ff47fd6e6ee250",
+      "host": "076b32aa0c072cd35188b196166d0e4bfe2716c1e74fa41cea780bd5271e197d",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    }
+  },
+  "2": {
+    "control": {
+      "decode_tps": 22.643,
+      "trials": [
+        22.7117,
+        22.575
+      ],
+      "prompt_ms": 255.1275,
+      "wall_ms": 565.2139229996465,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "858fc161b18d31fdea38dc807e60df396d37602d40f01daaff00d5cbaa9cbe5c",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    },
+    "mv": {
+      "decode_tps": 22.546,
+      "trials": [
+        22.5638,
+        22.5288
+      ],
+      "prompt_ms": 255.73250000000002,
+      "wall_ms": 567.1907870000723,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "7a7c180c14e30773ae5b671d51ba5d0d4bd1bc4933555e536e77c134dbf63033",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    },
+    "pinned": {
+      "decode_tps": 22.737,
+      "trials": [
+        22.781,
+        22.6933
+      ],
+      "prompt_ms": 254.029,
+      "wall_ms": 562.889898499634,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "858fc161b18d31fdea38dc807e60df396d37602d40f01daaff00d5cbaa9cbe5c",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "948552f5e51d3cbbcec7330a6056fa0b98d13c570a0cc5677cc61d2c6ebe95aa",
+      "table_uploads_including_startup": 10
+    },
+    "square": {
+      "decode_tps": 22.625,
+      "trials": [
+        22.6857,
+        22.5643
+      ],
+      "prompt_ms": 256.236,
+      "wall_ms": 566.5267189997394,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "c98498632809623322c364ee549428aca4e273076f41be25d7ff47fd6e6ee250",
+      "host": "076b32aa0c072cd35188b196166d0e4bfe2716c1e74fa41cea780bd5271e197d",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    }
+  },
+  "3": {
+    "control": {
+      "decode_tps": 17.909,
+      "trials": [
+        17.9055,
+        17.9128
+      ],
+      "prompt_ms": 335.711,
+      "wall_ms": 727.5550485001077,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "858fc161b18d31fdea38dc807e60df396d37602d40f01daaff00d5cbaa9cbe5c",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    },
+    "mv": {
+      "decode_tps": 17.871,
+      "trials": [
+        17.8585,
+        17.8827
+      ],
+      "prompt_ms": 335.86699999999996,
+      "wall_ms": 728.6325514996861,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "7a7c180c14e30773ae5b671d51ba5d0d4bd1bc4933555e536e77c134dbf63033",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    },
+    "pinned": {
+      "decode_tps": 17.899,
+      "trials": [
+        17.8749,
+        17.9239
+      ],
+      "prompt_ms": 334.3215,
+      "wall_ms": 726.3764935005383,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "858fc161b18d31fdea38dc807e60df396d37602d40f01daaff00d5cbaa9cbe5c",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "948552f5e51d3cbbcec7330a6056fa0b98d13c570a0cc5677cc61d2c6ebe95aa",
+      "table_uploads_including_startup": 10
+    },
+    "square": {
+      "decode_tps": 17.906,
+      "trials": [
+        17.9373,
+        17.8741
+      ],
+      "prompt_ms": 335.08849999999995,
+      "wall_ms": 727.0869614994808,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "c98498632809623322c364ee549428aca4e273076f41be25d7ff47fd6e6ee250",
+      "host": "076b32aa0c072cd35188b196166d0e4bfe2716c1e74fa41cea780bd5271e197d",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    }
+  },
+  "4": {
+    "control": {
+      "decode_tps": 14.601,
+      "trials": [
+        14.6092,
+        14.5921
+      ],
+      "prompt_ms": 415.09950000000003,
+      "wall_ms": 895.5936575002852,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "858fc161b18d31fdea38dc807e60df396d37602d40f01daaff00d5cbaa9cbe5c",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    },
+    "mv": {
+      "decode_tps": 14.642,
+      "trials": [
+        14.6615,
+        14.6215
+      ],
+      "prompt_ms": 414.48199999999997,
+      "wall_ms": 893.6375519997455,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "7a7c180c14e30773ae5b671d51ba5d0d4bd1bc4933555e536e77c134dbf63033",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    },
+    "pinned": {
+      "decode_tps": 14.679,
+      "trials": [
+        14.6811,
+        14.6764
+      ],
+      "prompt_ms": 412.3515,
+      "wall_ms": 890.2391214996896,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "858fc161b18d31fdea38dc807e60df396d37602d40f01daaff00d5cbaa9cbe5c",
+      "host": "91e6e59da2770fad918a8f04089fce382acb491301e24c11dd417480af0e3f1e",
+      "graph": "948552f5e51d3cbbcec7330a6056fa0b98d13c570a0cc5677cc61d2c6ebe95aa",
+      "table_uploads_including_startup": 10
+    },
+    "square": {
+      "decode_tps": 14.7,
+      "trials": [
+        14.7308,
+        14.669
+      ],
+      "prompt_ms": 416.9665,
+      "wall_ms": 894.2136915002266,
+      "tokens": [
+        7566,
+        11958,
+        99384,
+        6138,
+        1321,
+        12330,
+        8115,
+        1046
+      ],
+      "dsp": "c98498632809623322c364ee549428aca4e273076f41be25d7ff47fd6e6ee250",
+      "host": "076b32aa0c072cd35188b196166d0e4bfe2716c1e74fa41cea780bd5271e197d",
+      "graph": "f26a6a2896de7e06f3d25f41d87f2e0cb83643a55e2d65ba21b8ef48c9a87c91"
+    }
+  }
+}

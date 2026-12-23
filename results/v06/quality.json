@@ -1,0 +1,689 @@
+{
+  "source_sha256": [
+    "f647b82d4dd4e73262da00fc300cebf824d5749eaaaa7d1203fa9bd1e1b17e51",
+    "6b49df729dae4aecc5d9693c9a65185b96df130b899f26a80091c0c2751d50f2",
+    "d3b28ee3a934f6d4b73bedbc368217b74e23610544d4ce70c981a28fd5220a91",
+    "22689d8b789d9a32278ec9f9322b9661ef3cd1e7a34207f58f528afd767b11bf"
+  ],
+  "combined_sha256": "45a59145fdca4ce833733efaae6ea369cdc6375723918db594b693880cf93423",
+  "shared": 157,
+  "fixed": 151,
+  "policy": "select",
+  "weighting": {
+    "equal": 137,
+    "deep": 128,
+    "maximum": 43
+  },
+  "observations": [
+    [
+      2432.0,
+      2432.0,
+      2432.0,
+      2432.0
+    ],
+    [
+      2432.0,
+      4864.0,
+      7296.0,
+      9728.0
+    ]
+  ],
+  "bf16_archived": {
+    "1": {
+      "addition": "42",
+      "product": "91",
+      "change": "20",
+      "code": "32",
+      "slice": "snapdragon"
+    },
+    "2": {
+      "addition": "42",
+      "product": "91",
+      "change": "20",
+      "code": "32",
+      "slice": "snap"
+    },
+    "3": {
+      "addition": "42",
+      "product": "91",
+      "change": "20",
+      "code": "32",
+      "slice": "snap"
+    },
+    "4": {
+      "addition": "42",
+      "product": "91",
+      "change": "20",
+      "code": "32",
+      "slice": "snap"
+    }
+  },
+  "mixed": {
+    "bytes": 2654008032,
+    "sha256": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+    "formats": {
+      "F32": 306,
+      "Q8_0": 237,
+      "Q4_0": 214,
+      "Q4_1": 15,
+      "Q6_K": 1,
+      "Q5_0": 1
+    },
+    "scores": [
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "cases": {
+      "1": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snapd",
+          "expected": "snap",
+          "correct": false
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ],
+      "2": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snap",
+          "expected": "snap",
+          "correct": true
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ],
+      "3": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snap",
+          "expected": "snap",
+          "correct": true
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ],
+      "4": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snap",
+          "expected": "snap",
+          "correct": true
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ]
+    }
+  },
+  "recurrent": {
+    "bytes": 2835084192,
+    "sha256": "e46470d49751a041ed8687436dcafeaa5614a18a2fd3fdcbe44a1719104629b3",
+    "formats": {
+      "F32": 306,
+      "Q8_0": 283,
+      "Q4_0": 103,
+      "Q4_1": 15,
+      "Q6_K": 67
+    },
+    "scores": [
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "cases": {
+      "1": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snapdragon",
+          "expected": "snap",
+          "correct": false
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ],
+      "2": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snap",
+          "expected": "snap",
+          "correct": true
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ],
+      "3": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snap",
+          "expected": "snap",
+          "correct": true
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ],
+      "4": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snap",
+          "expected": "snap",
+          "correct": true
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ]
+    },
+    "uncalibrated_types": {
+      "Q8_0": 159
+    }
+  },
+  "quality": {
+    "bytes": 3142247328,
+    "sha256": "697641acfdf78a19a569695d80ac3f329373a72917f082a048c4653dc71e3947",
+    "formats": {
+      "F32": 306,
+      "Q8_0": 283,
+      "Q5_0": 24,
+      "Q6_K": 138,
+      "Q4_0": 23
+    },
+    "scores": [
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "cases": {
+      "1": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snapdragon",
+          "expected": "snap",
+          "correct": false
+        },
+        {
+          "case": "math",
+          "answer": "11",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ],
+      "2": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snap",
+          "expected": "snap",
+          "correct": true
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ],
+      "3": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snap",
+          "expected": "snap",
+          "correct": true
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ],
+      "4": [
+        {
+          "case": "addition",
+          "answer": "42",
+          "expected": "42",
+          "correct": true
+        },
+        {
+          "case": "product",
+          "answer": "91",
+          "expected": "91",
+          "correct": true
+        },
+        {
+          "case": "change",
+          "answer": "20",
+          "expected": "20",
+          "correct": true
+        },
+        {
+          "case": "code",
+          "answer": "32",
+          "expected": "32",
+          "correct": true
+        },
+        {
+          "case": "slice",
+          "answer": "snap",
+          "expected": "snap",
+          "correct": true
+        },
+        {
+          "case": "math",
+          "answer": "10",
+          "expected": "9",
+          "correct": false
+        },
+        {
+          "case": "repair",
+          "answer": "xs[-2:]",
+          "expected": "xs[-2:]",
+          "correct": true
+        }
+      ]
+    },
+    "uncalibrated_types": {
+      "Q8_0": 159
+    }
+  }
+}

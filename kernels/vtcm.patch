@@ -1,0 +1,14 @@
+--- a/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h
++++ b/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h
+@@ -242,7 +242,10 @@
+     VTCM_LAYOUT_ALLOC(off, off_a_row_tiles,           bh * tile_64x64_sz);
+     VTCM_LAYOUT_ALLOC(off, off_v_prime_col_tiles,     bh * tile_64xSv_sz);
+     VTCM_LAYOUT_ALLOC(off, off_delta_tiles,           bh * tile_64xSv_sz);
+-    VTCM_LAYOUT_ALLOC(off, off_o_intra_tiles,         bh * tile_64xSv_sz);
++    // KS writes v_inter, which HVX finishes reading in phase 3. O_INTRA
++    // starts after phase 4 and phase 5 consumes it before the next KS.
++    // Both products use the same column mask and per-head tile stride.
++    L->off_o_intra_tiles = L->off_v_inter_tiles;
+     VTCM_LAYOUT_ALLOC(off, off_d_row_tiles,           bh * tile_64xSv_sz);
+ 
+     VTCM_LAYOUT_ALLOC(off, off_gamma,          bh * hex_round_up(chunk_size * sizeof(float), 128));
