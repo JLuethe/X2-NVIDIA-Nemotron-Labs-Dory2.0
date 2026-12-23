@@ -7,6 +7,7 @@ ulimit -c 0
 export OPENBLAS_NUM_THREADS=1 OMP_WAIT_POLICY=PASSIVE
 py=.local/bench-env/bin/python
 bash scripts/transfer.sh >.local/study/transfer.csv 2>.local/study/transfer.log || echo "Transfer probe needs investigation" >&2
+if ! bash scripts/eight.sh >.local/study/eight.log 2>&1; then echo "Row comparison needs investigation" >&2; fi
 if [[ -s .local/study/im-4.gguf ]]; then
     if "$py" scripts/combine-imatrix.py; then
         bash scripts/build-calibrated.sh || echo "Calibrated build needs investigation" >&2

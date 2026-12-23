@@ -1,0 +1,124 @@
+diff --git i/ggml/src/ggml-hexagon/htp-kparams.cpp w/ggml/src/ggml-hexagon/htp-kparams.cpp
+index be26720bde1348a8e1c198fe9012e4dca6fa093f..e75ced26a59f84019ad91dca779ce18d7399bfa9 100644
+--- i/ggml/src/ggml-hexagon/htp-kparams.cpp
++++ w/ggml/src/ggml-hexagon/htp-kparams.cpp
+@@ -666,6 +666,8 @@ static bool htp_kparams_solve_gated_delta_net(
+     kparams->total_rows          = total_rows;
+     kparams->kda                 = (g->ne[0] == S_v) ? 1 : 0;
+     kparams->state_seq_stride    = (uint32_t) ((ids ? state->nb[1] : state->nb[3]) / sizeof(float));
++    // Experimental only. Mode 1 preserves four-row reductions.
++    kparams->rect_rows = rect && opt_gdn_select == 2 ? 8 : 4;
+     kparams->state_size_per_snap = (uint32_t) (S_k * S_v * H * n_seqs);
+     kparams->scale               = 1.0f / sqrtf((float) S_k);
+ 
+diff --git i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+index 2fd1a5ec75b344efb91b0b007e1ec1b697bcdddd..f084eb63cb20a2c7ac14b0d882e8357e3ba7184a 100644
+--- i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -1569,6 +1569,42 @@ static void gdn_step_64x32(
+     ctx->store_out(out, scratch + 6, 32);
+ }
+ 
++static void gdn_step_64x32_eight(
++    const struct htp_gdn_context * ctx, float * restrict state, void * restrict out,
++    const void * restrict q, const void * restrict k, const void * restrict v,
++    const float * restrict g, const float * restrict beta, HVX_Vector * restrict scratch,
++    float scale, uint32_t width, const void * next, bool has_memory
++) {
++    (void) width;
++    (void) next;
++    (void) has_memory;
++    HVX_Vector * qv = scratch;
++    HVX_Vector * kv = scratch + 2;
++    HVX_Vector * vv = scratch + 4;
++    float * y = (float *)(scratch + 6);
++    ctx->load_q(qv, q, 64);
++    ctx->load_k(kv, k, 64);
++    ctx->load_v(vv, v, 32);
++    const HVX_Vector decay = gdn_vec_exp_f32(hvx_vec_splat_f32(*g));
++    const HVX_Vector gain = hvx_vec_splat_f32(*beta);
++    const HVX_Vector norm = hvx_vec_splat_f32(scale);
++    for (unsigned j = 0; j < 32; j += 8) {
++        float * r = state + 64 * j;
++        const HVX_Vector pred = gdn_dot8_f32(r, r+64, r+128, r+192, r+256, r+320, r+384, r+448, kv, 64);
++        const HVX_Vector value = Q6_V_vror_VR(vv[0], j * sizeof(float));
++        const HVX_Vector delta = hvx_vec_mul_f32_f32(
++            hvx_vec_sub_f32_f32(value, hvx_vec_mul_f32_f32(pred, decay)), gain);
++        const HVX_Vector attention = gdn_scale_add_dot4_f32(
++            r, r+64, r+128, r+192, decay, kv, delta, qv, 64);
++        const HVX_Vector upper = gdn_scale_add_dot4_f32(
++            r+256, r+320, r+384, r+448, decay, kv,
++            Q6_V_vror_VR(delta, 4 * sizeof(float)), qv, 64);
++        hvx_vec_store_u(y+j+4, 4 * sizeof(float), hvx_vec_mul_f32_f32(upper, norm));
++        hvx_vec_store_u(y+j, 4 * sizeof(float), hvx_vec_mul_f32_f32(attention, norm));
++    }
++    ctx->store_out(out, scratch + 6, 32);
++}
++
+ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int nth, unsigned int ith, void * data) {
+     struct htp_gdn_context * gctx = (struct htp_gdn_context *) data;
+     struct htp_ops_context * octx = gctx->octx;
+@@ -1663,7 +1699,9 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+         dma_queue_push(dma_q, dma_make_data(s_work_curr, s_in),
+                        S_k * sizeof(float), S_k * sizeof(float),
+                        S_k * sizeof(float), S_v);
++        if (S_k != S_v) htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_GDN_STATE, (uint16_t) ir);
+         dma_queue_pop(dma_q);
++        if (S_k != S_v) htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_GDN_STATE, (uint16_t) ir);
+ 
+         if (replay) {
+             const int32_t raw_n_rep = gctx->n_rep_data[iv3];
+@@ -1696,6 +1734,7 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+             const uint32_t t_base      = tile_idx * HTP_GDN_TOKEN_TILE;
+             const uint32_t tile_tokens = hex_smin(HTP_GDN_TOKEN_TILE, n_tokens - t_base);
+ 
++            if (S_k != S_v) htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_GDN_PREP, (uint16_t) ir);
+             for (int d = 0; d < 5; ++d) {
+                 dma_queue_pop(dma_q);
+             }
+@@ -1703,6 +1742,7 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+                 dma_queue_pop(dma_q);
+             }
+ 
++            if (S_k != S_v) htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_GDN_PREP, (uint16_t) ir);
+             if (K <= 1 && tile_idx + 1 < n_tiles) {
+                 const uint32_t next_t_base = (tile_idx + 1) * HTP_GDN_TOKEN_TILE;
+                 const uint32_t next_tokens = hex_smin(HTP_GDN_TOKEN_TILE, n_tokens - next_t_base);
+@@ -1759,6 +1799,7 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+                            dst_row_stride, out_row_bytes, out_row_bytes, tile_tokens);
+         }
+ 
++        if (S_k != S_v) htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_GDN_OUT, (uint16_t) ir);
+         dma_queue_pop(dma_q);
+ 
+         if (!keep) {
+@@ -1767,6 +1808,7 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+                            S_k * sizeof(float), S_v);
+             dma_queue_pop(dma_q);
+         }
++        if (S_k != S_v) htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_GDN_OUT, (uint16_t) ir);
+     }
+     dma_queue_flush(dma_q);
+ }
+@@ -3505,7 +3547,7 @@ int op_gated_delta_net(struct htp_ops_context * octx) {
+             ids || replay || octx->src[1]->ne[0] != 64) {
+             return HTP_STATUS_NO_SUPPORT;
+         }
+-        gctx.step_fn = gdn_step_64x32;
++        gctx.step_fn = kparams->rect_rows == 8 ? gdn_step_64x32_eight : gdn_step_64x32;
+     }
+     if (S_k != S_v) htp_gdn_rect_layout(&gctx.layout, n_hvx);
+     else htp_gdn_vtcm_layout_build(&gctx.layout, S_k, n_hvx);
+diff --git i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h
+index 669dfd6fecd313e72728793e69be0ba0f11d4e51..4822cfc416ad66aed5634a544f0669e876503458 100644
+--- i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h
++++ w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h
+@@ -25,7 +25,7 @@ enum htp_gdn_kernel_type {
+ 
+ struct htp_gdn_kernel_params {
+     uint8_t  kernel_type;
+-    uint8_t  reserved0;
++    uint8_t  rect_rows;
+     uint16_t chunk_size;
+     uint16_t n_chunks;
+     uint16_t n_heads_batch;
