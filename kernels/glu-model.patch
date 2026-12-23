@@ -1,0 +1,27 @@
+--- a/src/models/dory2.cpp
++++ b/src/models/dory2.cpp
+@@ -278,9 +278,11 @@
+         }
+     }
+     switch (model.pattern[model.physical[il]]) {
+-        case '-':
+-            cur = build_lora_mm(l.ffn_down, ggml_sqr(ctx0, ggml_relu(ctx0, build_lora_mm(l.ffn_up, cur))));
++        case '-': {
++            auto * up = build_lora_mm(l.ffn_up, cur);
++            cur = build_lora_mm(l.ffn_down, ggml_reglu_split(ctx0, up, up));
+             break;
++        }
+         case '*': {
+             auto [q, k, v] = build_qkv(l, cur, hparams.n_embd_head_k(), hparams.n_head(il), hparams.n_head_kv(il), il);
+             cur = build_attn(inp->get_attn(), l.wo, nullptr, q, k, v, nullptr, nullptr, nullptr, 1.0f/sqrtf(hparams.n_embd_head_k()), model.cache_layer[il]);
+@@ -360,8 +362,8 @@
+     auto * dst = ggml_view_2d(ctx0, state_all, hparams.n_embd_s(), ns, state_all->nb[1], offset);
+     ggml_build_forward_expand(gf, ggml_cpy(ctx0, state, dst));
+     out = ggml_cont_2d(ctx0, out, vd, n_tokens);
+-    out = ggml_mul(ctx0, out, ggml_silu(ctx0, z));
+-    out = ggml_reshape_3d(ctx0, out, vd/hk, hk, n_tokens);
++    out = ggml_swiglu_split(ctx0, ggml_reshape_3d(ctx0, z, vd/hk, hk, n_tokens),
++                                  ggml_reshape_3d(ctx0, out, vd/hk, hk, n_tokens));
+     out = ggml_rms_norm(ctx0, out, hparams.f_norm_rms_eps);
+     out = ggml_mul(ctx0, ggml_reshape_2d(ctx0, out, vd, n_tokens), l.ssm_norm);
+     return build_lora_mm(l.ssm_out, out);

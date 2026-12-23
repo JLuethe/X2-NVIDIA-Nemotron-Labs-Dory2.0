@@ -64,10 +64,13 @@ if args.device == 'htp':
         if os.environ.get('DORY_NO_OP_OFFLOAD') == '1':
             params.append('--no-op-offload')
 graph = None
-if os.environ.get("DORY_GRAPH") == "1":
-    if not rect or htp.name != "rect-last-dma":
-        parser.error("DORY_GRAPH=1 requires the rect-last-dma HTP build")
-    graph = ROOT / ".local/v04/graph/libllama.so.1"
+graph_mode = os.environ.get("DORY_GRAPH", "0")
+if graph_mode not in ("0", "1", "features", "decode-features", "glu"):
+    parser.error("Unknown DORY_GRAPH")
+if graph_mode != "0":
+    if not rect or htp.name != ("rect-glu-dma" if graph_mode == "glu" else "rect-last-dma"):
+        parser.error("DORY_GRAPH requires the matching HTP build")
+    graph = ROOT / ".local/v04" / ("graph" if graph_mode == "1" else graph_mode) / "libllama.so.1"
     if not graph.is_file():
         parser.error("Build the isolated Dory graph first")
     env["LD_LIBRARY_PATH"] = f"{graph.parent}:{env['LD_LIBRARY_PATH']}"
@@ -118,7 +121,7 @@ name = f'{args.device}-k{args.loops}-{suffix}'
 if rect:
     name = htp.name + '-' + name
 if graph:
-    name += '-graph'
+    name += "-graph" if graph_mode == "1" else "-" + graph_mode
 if args.draft:
     name += '-draft'
 if args.low_memory:
@@ -136,11 +139,13 @@ if rect:
     result.update(ggml_base=sha(base_lib), patch=sha(Path('kernels/hexagon-64x32.patch')))
     if htp.name.endswith('-dma') or htp.name in ('rect-decode', 'rect-overlap', 'rect-prefill'):
         result.update(htp_build=htp.name, allocator_patch=sha(Path('kernels/msm-prime.patch')))
-    if htp.name == 'rect-last-dma':
+    if htp.name == 'rect-glu-dma':
+        result.update(glu_patch=sha(Path('kernels/glu.patch')))
+    if htp.name in ('rect-last-dma', 'rect-glu-dma'):
         result.update(last_patch=sha(Path('kernels/last-output.patch')))
-    if htp.name in ('rect-prefill', 'rect-last-dma'):
+    if htp.name in ('rect-prefill', 'rect-last-dma', 'rect-glu-dma'):
         result.update(prefill_patch=sha(Path('kernels/prefill.patch')))
-    if htp.name in ('rect-decode', 'rect-prefill', 'rect-last-dma'):
+    if htp.name in ('rect-decode', 'rect-prefill', 'rect-last-dma', 'rect-glu-dma'):
         result.update(decode_patch=sha(Path('kernels/decode.patch')))
 with log.open('w') as f:
     proc = sp.Popen(cmd, env=env, stdout=f, stderr=sp.STDOUT)

@@ -1,5 +1,6 @@
 # v0.4 work in progress
 
+[Four-depth Hexagon results, CPU fallback analysis and HMX checks](hexagon.md)
 ## Reliability checkpoint
 
 Before reboot, the CDSP reported running. The boot journal contained 18 buffer mapping failures on compute bank 2. A fresh raw prefill checker allocated two buffers, then FastRPC INIT_CREATE returned ENOSPC before a model could load. No stale CDSP owner was visible. We cannot distinguish IOVA exhaustion from a DSP or driver resource failure using these observations.

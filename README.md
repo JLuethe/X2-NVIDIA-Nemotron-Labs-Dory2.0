@@ -2,6 +2,8 @@
 
 [![Dory loops through 24 shared layers up to four times. The Snapdragon X2 build shrinks from 8.24 GB to 2.52 GB. The original roadmap shows the 64 × 32 recurrent state.](social/dory-snapdragon-x2.png)](social/dory-snapdragon-x2.png)
 
+[Experimental X2 decode results](results/v04/hexagon.md) · Four-loop generation reached 13.21 tokens/s on a short v0.2 Select test. The default runtime is unchanged.
+
 **[v0.3 CPU preview](results/v03/)** · [2.65 GB Q8 Head and 2.45 GB Compact](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) · [CPU checks](results/v03/quality.json)
 
 On Linux ARM64, run `./install.sh --cpu --head` followed by `./dory --head 2 --cpu`. For Compact, replace `--head` with `--compact` in both commands. The new files use loop-aware calibration. [Post-reboot X2 checks](results/v04/) passed ten full NPU reloads with v0.2 Select and an experimental FastRPC allocator. Both v0.3 files passed a one-loop Hexagon smoke test with this allocator. The CPU preview package is unchanged.

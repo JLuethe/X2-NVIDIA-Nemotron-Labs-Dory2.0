@@ -1,0 +1,87 @@
+--- a/ggml/src/ggml-hexagon/htp-fusion.cpp
++++ b/ggml/src/ggml-hexagon/htp-fusion.cpp
+@@ -976,7 +976,7 @@
+         ggml_hexagon_tensor_clear_flags(node, HTP_TENSOR_FUSEABLE);
+ 
+         const ggml_op op = node->op;
+-        if ((op == GGML_OP_RMS_NORM || op == GGML_OP_SCALE || op == GGML_OP_REPEAT ||
++        if ((op == GGML_OP_GLU || op == GGML_OP_RMS_NORM || op == GGML_OP_SCALE || op == GGML_OP_REPEAT ||
+              op == GGML_OP_UNARY    || op == GGML_OP_ADD   || op == GGML_OP_SUB    ||
+              op == GGML_OP_MUL      || op == GGML_OP_DIV   || op == GGML_OP_MUL_MAT_ID ||
+              op == GGML_OP_SSM_CONV ||
+@@ -993,6 +993,22 @@
+     if (!cur.fused.empty()) return false;
+ 
+     switch (cur.opcode) {
++        case HTP_OP_RMS_NORM: {
++            if (prev.opcode != HTP_OP_GLU_SWIGLU || prev.inputs.size() != 2 ||
++                !htp_match_consumer(prev, cur, false) || prev.params[1] != 0 ||
++                prev.dst()->ne[0] != 384 || !ggml_is_contiguous(cur.dst()) ||
++                !ggml_are_same_shape(prev.src0(), cur.dst()) ||
++                !ggml_are_same_shape(prev.src1(), cur.dst()) ||
++                htp_inputs_overlap_unsafe(prev, cur.dst())) return false;
++            htp_opnode cand = prev;
++            cand.outputs = { cur.dst() };
++            cand.params[6] = cur.params[0]; // RMS epsilon
++            cand.params[7] = 0x44524d53;
++            if (!htp_kparams_solve(sess, cand)) return false;
++            prev = std::move(cand);
++            prev.fused.push_back(cur.node);
++            return true;
++        }
+         case HTP_OP_ADD:
+             return (htp_fusion_enabled(HTP_FUSE_ALLREDUCE_ADD) && fuse_allreduce_add(sess, prev, cur)) ||
+                    (htp_fusion_enabled(HTP_FUSE_MUL_MAT_ADD)   && fuse_mul_mat_add(sess, prev, cur))   ||
+--- a/ggml/src/ggml-hexagon/htp/glu-ops.c
++++ b/ggml/src/ggml-hexagon/htp/glu-ops.c
+@@ -6,6 +6,7 @@
+ #include "dma-queue.h"
+ #include "dma-pipeline.h"
+ #include "hvx-utils.h"
++#include "hvx-norm.h"
+ 
+ #define GGML_COMMON_DECL_C
+ #include "ggml-common.h"
+@@ -119,6 +120,21 @@
+                                                  const uint32_t num_rows,
+                                                  const struct htp_glu_context * gctx) {
+     htp_glu_op_preamble;
++    if (gctx->octx->op_params[7] == 0x44524d53 && nc == 384) {
++        float eps;
++        memcpy(&eps, &gctx->octx->op_params[6], sizeof(eps));
++        uint8_t scratch[384 * sizeof(*dst)] __attribute__((aligned(128)));
++        for (uint32_t i = 0; i < num_rows; ++i) {
++            const uint8_t * gate = (const uint8_t *) src0 + i * src0_row_size_aligned;
++            const uint8_t * value = (const uint8_t *) src1 + i * src1_row_size_aligned;
++            uint8_t * row = (uint8_t *) dst + i * dst_row_size_aligned;
++            hvx_sigmoid_f32_aa(scratch, gate, nc);
++            hvx_mul_mul_f32_aa(scratch, gate, scratch, value, nc);
++            hvx_fast_rms_norm_f32(scratch, row, nc, eps, 1.0f);
++        }
++        return;
++    }
++
+ 
+     for (uint32_t ib = 0; ib < num_rows; ib++) {
+         const uint8_t * restrict src0_ptr = (const uint8_t *) src0 + (ib * src0_row_size_aligned);
+@@ -593,6 +609,20 @@
+                        const uint32_t num_rows,
+                        const struct htp_glu_context * gctx) {
+     htp_glu_op_preamble;
++    if (gctx->octx->op_params[7] == 0x44524d53 && nc == 384) {
++        float eps;
++        memcpy(&eps, &gctx->octx->op_params[6], sizeof(eps));
++        uint8_t scratch[384 * sizeof(*dst)] __attribute__((aligned(128)));
++        for (uint32_t i = 0; i < num_rows; ++i) {
++            const uint8_t * gate = (const uint8_t *) src0 + i * src0_row_size_aligned;
++            const uint8_t * value = (const uint8_t *) src1 + i * src1_row_size_aligned;
++            uint8_t * row = (uint8_t *) dst + i * dst_row_size_aligned;
++            hvx_swiglu_f16_aa(scratch, gate, value, nc);
++            hvx_fast_rms_norm_f16(scratch, row, nc, eps);
++        }
++        return;
++    }
++
+ 
+     if ((size_t) nc * sizeof(_Float16) == src0_row_size_aligned) {
+         hvx_swiglu_f16_aa((uint8_t *) dst, (const uint8_t *) src0, (const uint8_t *) src1, num_rows * (uint32_t) nc);

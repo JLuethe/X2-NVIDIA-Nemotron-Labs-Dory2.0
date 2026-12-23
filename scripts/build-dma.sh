@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 base=$PWD/.local
 variant=${1:-rect}
-[[ $variant == rect || $variant == rect-eight || $variant == rect-last ]] || exit 2
+[[ $variant == rect || $variant == rect-eight || $variant == rect-last || $variant == rect-glu ]] || exit 2
 src_tree=$base/${variant#rect-}-src
 out=$base/$variant-dma
 [[ -f "$base/$variant/dsp/libggml-htp-rect-v81.so" ]] || {
@@ -16,7 +16,8 @@ tmp=$(mktemp -d "$out/build.XXXXXXXX")
 trap 'rm -r "$tmp"' EXIT
 cp -a "$src_tree/ggml" "$tmp/"
 (cd "$tmp" && git apply --no-index "$OLDPWD/kernels/msm-prime.patch")
-cp -a "$base/$variant"/{incs,dsp} "$out/"
+[[ -d $out/incs ]] || cp -a "$base/$variant"/incs "$out/"
+cp -a "$base/$variant"/dsp "$out/"
 src=$tmp/ggml
 htp=$src/src/ggml-hexagon
 cd "$out"

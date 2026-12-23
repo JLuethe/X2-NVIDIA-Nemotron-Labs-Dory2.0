@@ -1,4 +1,5 @@
 """Build an isolated Dory graph experiment with the existing CMake unity cache."""
+import argparse
 import shlex
 import subprocess
 from pathlib import Path
@@ -7,11 +8,31 @@ root = Path(__file__).resolve().parents[1]
 build = root / ".local/build/src"
 cache = build / "CMakeFiles/llama.dir"
 src = root / ".local/llama.cpp/src/models/dory2.cpp"
-out = root / ".local/v04/graph"
+parser = argparse.ArgumentParser()
+parser.add_argument("--features", action="store_true")
+parser.add_argument("--decode-features", action="store_true")
+parser.add_argument("--glu", action="store_true")
+args = parser.parse_args()
+if args.glu:
+    args.decode_features = True
+if args.decode_features:
+    args.features = True
+out = root / ".local/v04" / ("features" if args.features else "graph")
+if args.decode_features:
+    out = root / ".local/v04/decode-features"
+if args.glu:
+    out = root / ".local/v04/glu"
 dest = out / "src/models/dory2.cpp"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_bytes(src.read_bytes())
-for patch in ["condition", "last-output-model"]:
+patches = ["condition", "last-output-model"]
+if args.features:
+    patches.append("features")
+if args.decode_features:
+    patches.append("decode-features")
+if args.glu:
+    patches.append("glu-model")
+for patch in patches:
     subprocess.run(["git", "apply", "--no-index", str(root / "kernels" / (patch + ".patch"))],
                    cwd=out, check=True)
 unit, = (p for p in (cache / "Unity").glob("*.cxx") if str(src) in p.read_text())

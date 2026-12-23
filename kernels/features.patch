@@ -1,0 +1,50 @@
+--- a/src/models/dory2.cpp
++++ b/src/models/dory2.cpp
+@@ -171,19 +171,40 @@
+     auto * inp = build_inp_mem_hybrid();
+     const float budget = float(std::min(model.n_loops, model.max_loops))/model.max_loops;
+     const int half = model.n_cond / 2;
+-    auto * freq = ggml_exp(ctx0, ggml_scale(ctx0, ggml_arange(ctx0, 0, half, 1), -logf(100.0f)/half));
+-    const auto embed = [&](float value) {
+-        auto * args = ggml_scale(ctx0, freq, 100.0f*value);
+-        return ggml_concat(ctx0, ggml_cos(ctx0, args), ggml_sin(ctx0, args), 0);
++    // Each worker owns a fixed loop budget. Cache only the weight-independent
++    // features. Refresh the backend input on every execution (buffers may move).
++    struct dory_features final : llm_graph_input_i {
++        ggml_tensor * dst;
++        std::vector<float> values;
++
++        void set_input(const llama_ubatch *) override {
++            ggml_backend_tensor_set(dst, values.data(), 0, values.size()*sizeof(float));
++        }
++        bool can_reuse(const llm_graph_params &) override { return true; }
+     };
+-    auto * budget_embedding = embed(budget);
++    auto features = std::make_unique<dory_features>();
++    auto * table = ggml_new_tensor_2d(ctx0, GGML_TYPE_F32, 4*half, model.n_loops);
++    ggml_set_input(table);
++    ggml_set_name(table, "dory_features");
++    features->dst = table;
++    features->values.resize(ggml_nelements(table));
+     std::vector<ggml_tensor *> conditions;
+     for (uint32_t k = 0; k < model.n_loops; ++k) {
+-        auto * progress = embed(float(k + 1)/model.n_loops);
+-        auto * condition = ggml_concat(ctx0, progress, budget_embedding, 0);
++        float * row = features->values.data() + k*4*half;
++        for (int i = 0; i < half; ++i) {
++            const float freq = expf(i*(-logf(100.0f)/half));
++            const float progress = freq*(100.0f*(float(k + 1)/model.n_loops));
++            const float depth = freq*(100.0f*budget);
++            row[i]          = cosf(progress);
++            row[i + half]   = sinf(progress);
++            row[i + 2*half] = cosf(depth);
++            row[i + 3*half] = sinf(depth);
++        }
++        auto * condition = ggml_view_1d(ctx0, table, 4*half, k*table->nb[1]);
+         condition = build_linear(model.cond_up, condition);
+         conditions.push_back(build_linear(model.cond_down, ggml_silu(ctx0, condition)));
+     }
++    res->add_input(std::move(features));
+     auto * alpha = ggml_softplus(ctx0, model.state_alpha);
+     int il = 0;
+     for (uint32_t i = 0; i < model.n_input; ++i) {
