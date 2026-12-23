@@ -1,0 +1,72 @@
+# Snapdragon X2 engineering preview
+
+## First results
+
+On the 48 GB Zenbook A16 the custom GGUF produced the same answer text on Oryon and Hexagon for all 48 requests. The two devices made the same mistake at one loop, returning `snapdragon` for `print('snapdragon'[:4])`. Both returned `snap` at higher loop counts. The test used four host threads, thinking off, per-loop caches and the v81 build with link-time optimization disabled. All eight servers exited cleanly.
+
+| Loops | Oryon correct | Hexagon assisted correct | Answer text matches |
+|---|---:|---:|---:|
+| 1 | 11/12 | 11/12 | 12/12 |
+| 2 | 12/12 | 12/12 | 12/12 |
+| 3 | 12/12 | 12/12 | 12/12 |
+| 4 | 12/12 | 12/12 | 12/12 |
+
+[Raw responses](results/x2/) include developer timings recorded with other workloads active. Do not use these timings for speed comparisons. This is a functionality check on twelve repeated questions. The broader evaluation and precision comparisons remain open.
+
+## Try the published preview
+
+Run `bash scripts/build.sh` and `bash scripts/download-x2.sh` from this repository. For the CPU path, try `THREADS=4 python3 scripts/x2.py cpu --loops 2 --count 2`. For Hexagon, follow the FastRPC setup below and build the v81 libraries.
+
+```bash
+export HTP_BUILD=fast THREADS=4
+LTO=0 bash scripts/hexagon-build.sh
+python3 scripts/x2.py htp --loops 2 --count 2
+python3 scripts/x2.py htp --loops 2 --serve 8080
+```
+
+The last command starts an OpenAI-compatible server at `http://127.0.0.1:8080/v1` with model name `dory`. Use Ctrl+C to stop it. Set `DORY_API_KEY` before starting to require an API key. The loop count is set at launch in this runtime.
+
+## Design
+
+The experiment asks whether Hexagon v81 can reduce prompt time enough to outweigh CPU fallbacks and transfers on Dory. Compare Oryon and Hexagon with the same quantized file. The reference is the [BF16 CPU run](RUN.md).
+
+The custom candidate starts from NVIDIA's BF16 file. Q4_0 covers 232 matrices, including the main shared projections. Q8_0 covers 235 conditioning, adapter and state-update matrices. The output head uses Q6_K. All 306 F32 tensors stay F32. Check the actual weights with [the layout report](results/x2/layout.json). The name `loop-q8` refers only to those control matrices.
+
+The first target is a hybrid run. Dory's [delta update](https://github.com/shan18/llama.cpp/blob/c7a2009584dce855eb7dece379010e89f1ceb521/src/models/dory2.cpp#L294-L315) has 64 key dimensions and 32 value dimensions per head. The pinned [Hexagon check](https://github.com/shan18/llama.cpp/blob/c7a2009584dce855eb7dece379010e89f1ceb521/ggml/src/ggml-hexagon/htp-kparams.cpp#L566-L578) requires equal widths for this operation. A future rectangular kernel needs its own state layout and numerical tests. Removing that check alone would leave the square kernel with incompatible inputs.
+
+## Build locally
+
+Complete the build and download steps in [RUN.md](RUN.md). Use the native Linux X2 environment with Podman, x86-64 container emulation, the Snapdragon toolchain image and working CDSP access. The Hexagon build uses the same source tree as the CPU runtime. Only the v81 DSP library is built in the container. The host plugin is compiled natively.
+
+```bash
+bash scripts/quantize-x2.sh
+PYTHONPATH=../gguf-precision-lab python3 scripts/check_layout.py
+bash scripts/hexagon-build.sh
+```
+
+The optional layout check uses [GGUF Precision Lab](https://github.com/JLuethe/gguf-precision-lab/tree/c45b9bdc9dd6ca286a5856c9a370457996c59cd1) in a sibling directory. For rapid kernel iteration, build with `LTO=0 HTP_BUILD=fast bash scripts/hexagon-build.sh` and set `HTP_BUILD=fast` for the test. Keep the two builds in separate directories.
+
+Use the [Decision project's FastRPC procedure](https://github.com/JLuethe/snapdragon-x2-nemotron-decision/tree/main/third_party/fastrpc) and set `FASTRPC_LIB` to the directory containing the resulting libcdsprpc.so. The launcher also recognizes the existing sibling Decision checkout. Run as the ordinary desktop user. Confirm read/write access to the nonsecure CDSP device before testing.
+
+## Test
+
+```bash
+export THREADS=4
+python3 scripts/x2.py htp --loops 1 --count 2
+for device in cpu htp; do
+    for k in 1 2 3 4; do
+        python3 scripts/x2.py "$device" --loops "$k"
+    done
+    python3 scripts/x2.py "$device" --loops 1 --bench
+done
+```
+
+The launcher requires a model buffer on HTP0 for the Hexagon run. Review the raw logs in `.local/` to check placement and fallbacks. A device listing alone does not demonstrate acceleration. The fixed-length probe uses one warm-up and three measured trials with 128 prompt tokens and 16 generated tokens. Use it to choose follow-up experiments. The release benchmark uses longer inputs and more trials.
+
+## Prior work
+
+- [Decision](https://github.com/JLuethe/snapdragon-x2-nemotron-decision) supplied the FastRPC build and v81 workflow. Its RoPE and SwiGLU changes target different operations from Dory's attention and squared ReLU.
+- [HexEngine Lab](https://github.com/JLuethe/snapdragon-x2-hexengine-lab) motivates separate checks for prompt speed, output agreement and clean session shutdown.
+- The [Qwen experiments](https://github.com/JLuethe/S16-Qwen4-35B-A3B) motivate measuring prompt and generation time separately before choosing device placement.
+
+Only our scripts and original documentation use MIT. NVIDIA's model terms and third-party runtime, SDK and FastRPC licenses apply separately. No vendor libraries are committed.

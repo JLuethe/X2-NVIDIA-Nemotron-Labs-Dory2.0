@@ -1,0 +1,17 @@
+{
+  "source_bytes": 8243634912,
+  "source_sha256": "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17",
+  "candidate_bytes": 2515129056,
+  "candidate_sha256": "6a363bbfed3204c91c2ee9258d063034f2e94bf639e7e430ee957ff59a6518a1",
+  "tensor_count": 774,
+  "original_types": {
+    "BF16": 468,
+    "F32": 306
+  },
+  "final_types": {
+    "F32": 306,
+    "Q8_0": 235,
+    "Q6_K": 1,
+    "Q4_0": 232
+  }
+}
