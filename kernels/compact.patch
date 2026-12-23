@@ -1,0 +1,111 @@
+diff --git i/ggml/src/ggml-hexagon/htp-fusion.cpp w/ggml/src/ggml-hexagon/htp-fusion.cpp
+index 7f573818052fd419abcc90a153fa290c038e25b1..151194b5087a0bf9222f4579566f9b9aed534a14 100644
+--- i/ggml/src/ggml-hexagon/htp-fusion.cpp
++++ w/ggml/src/ggml-hexagon/htp-fusion.cpp
+@@ -629,7 +629,7 @@ static bool fuse_gdn_cpy(const ggml_hexagon_session * sess, htp_opnode & prev, c
+     GGML_UNUSED(sess);
+     if (prev.opcode != HTP_OP_GATED_DELTA_NET || prev.outputs.size() != 1) return false;
+ 
+-    if (prev.inputs[0]->ne[0] != prev.inputs[2]->ne[0]) return false;
++    if (prev.inputs[0]->ne[0] != prev.inputs[2]->ne[0] && prev.inputs[2]->ne[3] != 1) return false;
+     const ggml_tensor * gdn_out  = prev.dst();
+     const ggml_tensor * cpy_node = cur.node;
+     const ggml_tensor * cpy_src  = cur.src0();
+@@ -647,7 +647,7 @@ static bool fuse_gdn_cpy(const ggml_hexagon_session * sess, htp_opnode & prev, c
+     const int64_t n_seqs    = v->ne[3];
+     const int64_t K         = ggml_get_op_params_i32(prev.node, 0);
+     const size_t  tail_off  = (size_t) S_v * H * n_tokens * n_seqs * sizeof(float);
+-    const int64_t D         = S_v * S_v * H;
++    const int64_t D         = prev.inputs[0]->ne[0] * S_v * H;
+     const int64_t n_written = std::min<int64_t>(n_tokens, K);
+ 
+     if (cpy_src->op != GGML_OP_VIEW || !htp_same_tensor_data(cpy_src->view_src, gdn_out) ||
+diff --git i/ggml/src/ggml-hexagon/htp-kparams.cpp w/ggml/src/ggml-hexagon/htp-kparams.cpp
+index 73c4f91d29d2e7492f0780364b99dfcc64824ee2..be26720bde1348a8e1c198fe9012e4dca6fa093f 100644
+--- i/ggml/src/ggml-hexagon/htp-kparams.cpp
++++ w/ggml/src/ggml-hexagon/htp-kparams.cpp
+@@ -575,12 +575,12 @@ static bool htp_kparams_solve_gated_delta_net(
+     const int64_t S_k = q->ne[0];
+     const bool rect = S_k != S_v;
+     // Dory uses scalar gates, plain contiguous state and one final snapshot.
+-    if (rect && (S_k != 64 || S_v != 32 || K != 1 || dst_cache || ids || replay ||
++    if (rect && (S_k != 64 || S_v != 32 || K != 1 || ids || replay ||
+                  op->src[6] || op->src[7] || op->src[8] || op->src[9] ||
+                  g->ne[0] != 1 || !ggml_are_same_shape(g, beta) ||
+                  g->ne[1] != H || g->ne[2] != n_tokens || g->ne[3] != n_seqs ||
+                  q->ne[1] != H || k->ne[1] != H || q->ne[3] != n_seqs || k->ne[3] != n_seqs ||
+-                 H > 96 || n_seqs != 1 || n_tokens > 4096)) {
++                 H > 96 || n_seqs > 4 || n_tokens * n_seqs > 4096)) {
+         return false;
+     }
+     if (k->ne[0] != S_k || q->ne[1] <= 0 || k->ne[1] <= 0 ||
+@@ -647,7 +647,8 @@ static bool htp_kparams_solve_gated_delta_net(
+         kparams->n_heads_batch = (uint16_t) n_heads_batch;
+         kparams->vtcm_size     = (uint32_t) hmx_layout.total_bytes;
+     } else {
+-        htp_gdn_vtcm_layout_build(&hvx_layout, (uint32_t) S_k, n_hvx);
++        if (rect) htp_gdn_rect_layout(&hvx_layout, n_hvx);
++        else htp_gdn_vtcm_layout_build(&hvx_layout, (uint32_t) S_k, n_hvx);
+         if (hvx_layout.total_bytes > vtcm_size) {
+             return false;
+         }
+diff --git i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+index 972fc020e7f6f28c3961dd80e466d569a5957bc9..2fd1a5ec75b344efb91b0b007e1ec1b697bcdddd 100644
+--- i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -1624,6 +1624,11 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+         g_spad[b]    = spad + 3 * layout->tile_vec_bytes;
+         o_spad[b]    = spad + 4 * layout->tile_vec_bytes;
+         beta_spad[b] = (float *) (spad + 5 * layout->tile_vec_bytes);
++        if (S_k != S_v) {
++            o_spad[b] = v_spad[b] + layout->tile_vec_bytes / 2;
++            g_spad[b] = spad + 3 * layout->tile_vec_bytes;
++            beta_spad[b] = (float *)(g_spad[b] + layout->tile_scalar_bytes);
++        }
+     }
+ 
+     const struct fastdiv_values * fd_H   = &kparams->div_H;
+@@ -3497,13 +3502,13 @@ int op_gated_delta_net(struct htp_ops_context * octx) {
+     const uint32_t S_k = octx->src[0]->ne[0];
+     if (S_k != S_v) {
+         if (S_k != 64 || S_v != 32 || kparams->K != 1 || kparams->kda ||
+-            ids || replay || dst_cache || octx->src[1]->ne[0] != 64) {
++            ids || replay || octx->src[1]->ne[0] != 64) {
+             return HTP_STATUS_NO_SUPPORT;
+         }
+         gctx.step_fn = gdn_step_64x32;
+     }
+-    // Reserve tiles for the wider operand, including two state buffers.
+-    htp_gdn_vtcm_layout_build(&gctx.layout, S_k, n_hvx);
++    if (S_k != S_v) htp_gdn_rect_layout(&gctx.layout, n_hvx);
++    else htp_gdn_vtcm_layout_build(&gctx.layout, S_k, n_hvx);
+     gctx.vtcm_base = VTCM_LAYOUT_PTR(uint8_t, octx->ctx->vtcm_base, gctx.layout.off_state);
+ 
+     if (gctx.layout.total_bytes > octx->ctx->vtcm_size) {
+diff --git i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h
+index 930881c178e5c8397b3eec3b6f6fa0923ec7a3fe..669dfd6fecd313e72728793e69be0ba0f11d4e51 100644
+--- i/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h
++++ w/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.h
+@@ -91,6 +91,22 @@ static inline void htp_gdn_vtcm_layout_build(
+     L->total_bytes = off;
+ }
+ 
++// Rectangular PP processes one head at a time. Q and K span two
++// vectors. V and O span one. Both scalar arrays are padded to 128 B.
++static inline void htp_gdn_rect_layout(struct htp_gdn_vtcm_layout * L, uint32_t workers) {
++    L->state_aligned = 64 * 32 * sizeof(float);
++    L->scratch_bytes = 7 * 128;
++    L->tile_vec_bytes = HTP_GDN_TOKEN_TILE * 64 * sizeof(float);
++    L->tile_scalar_bytes = hex_round_up(HTP_GDN_TOKEN_TILE * sizeof(float), 128);
++    L->spad_stride = 3 * L->tile_vec_bytes + 2 * L->tile_scalar_bytes;
++    L->off_scratch = L->state_aligned;
++    L->off_spad = L->off_scratch + L->scratch_bytes;
++    L->bytes_per_hvx = hex_round_up(L->off_spad + 2 * L->spad_stride, 256);
++    size_t off = 0;
++    VTCM_LAYOUT_ALLOC(off, off_state, L->bytes_per_hvx * workers);
++    L->total_bytes = off;
++}
++
+ struct htp_gdn_hmx_vtcm_layout {
+     size_t off_s_state;
+     size_t off_s_col_tiles;

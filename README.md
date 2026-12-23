@@ -16,6 +16,7 @@ The [2.52 GB mixed-precision GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotr
 | [Phase 1 validation](results/phase1/) | 1,915 stress tests, eight FP16 rounding checks and two CPU fallback checks passed. |
 | [One-hour stability](results/phase1/#one-hour-stability-test) | 9,573 requests at two loops. No failures or changes in repeated answers across four short prompts. |
 | [New prompts](results/phase1/answers.json) | Both X2 builds scored 11/16, with different misses. BF16 scored 12/16. |
+| [Compact prototype](results/compact/) | VTCM reservation fell 55.6%. All 24 new batching and state-copy cases passed at operator level. |
 | [Hexagon execution](results/rect/trace-example.txt) | 408 rectangular update records in the two-loop probe including warm-up. |
 | [Answer comparison](results/rect/summary.json) | All 48 answers matched the previous build. Both missed the same one-loop question. |
 | [Speed comparison](kernels/README.md) | Median inference time fell from 872 to 752 ms at one loop and from 1,301 to 1,121 ms at two loops. |

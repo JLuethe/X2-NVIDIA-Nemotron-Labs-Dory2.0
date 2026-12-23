@@ -22,22 +22,29 @@ struct Carry {
 
 static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int width = 64,
                  bool staged = false, unsigned seed = 0, float amplitude = 1, Carry *carry = nullptr,
-                 const char *group = nullptr) {
+                 const char *group = nullptr, int seqs = 1, bool copy = false) {
     auto ctx = ggml_init({2 << 20, nullptr, true});
     check(ctx, "ggml init");
     const auto type = GGML_TYPE_F32;
-    auto tensor = [&](int n, ggml_type t) { return ggml_new_tensor_4d(ctx, t, n, heads, tokens, 1); };
+    auto tensor = [&](int n, ggml_type t) { return ggml_new_tensor_4d(ctx, t, n, heads, tokens, seqs); };
     auto q = tensor(width, type), k = tensor(width, type), v = tensor(32, type);
     auto g = tensor(1, GGML_TYPE_F32), b = tensor(1, GGML_TYPE_F32);
-    auto s = ggml_new_tensor_4d(ctx, GGML_TYPE_F32, width, 32, heads, 1);
+    auto s = ggml_new_tensor_4d(ctx, GGML_TYPE_F32, width, 32, heads, seqs);
     // The public GGML API requires F32. Insert identity ops for the HTP
     // lowering pass to produce F16 intermediates as in Dory's real graph.
     auto input = [&](ggml_tensor *t) {
-        return staged ? ggml_repeat_4d(ctx, t, t->ne[0], heads, tokens, 1) : t;
+        return staged ? ggml_repeat_4d(ctx, t, t->ne[0], heads, tokens, seqs) : t;
     };
     auto y = ggml_gated_delta_net_ext(ctx, input(q), input(k), input(v), g, b, s, nullptr, nullptr, nullptr,
                                       nullptr, false);
-    ggml_set_output(y);
+    ggml_tensor *copied = nullptr;
+    if (copy) {
+        auto tail = ggml_view_1d(ctx, y, ggml_nelements(s), ggml_nbytes(v));
+        auto cache = ggml_new_tensor_2d(ctx, type, width * 32 * heads, seqs);
+        copied = ggml_cpy(ctx, tail, cache);
+    } else {
+        ggml_set_output(y);
+    }
     const bool supported = ggml_backend_supports_op(htp, y);
     const bool fallback = width != 64 || heads > 96;
     const bool rounding = staged && group && !std::strcmp(group, "rounding");
@@ -48,7 +55,7 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
     }
     check(supported != fallback, "unexpected backend support");
     auto graph = ggml_new_graph_custom(ctx, 64, false);
-    ggml_build_forward_expand(graph, y);
+    ggml_build_forward_expand(graph, copied ? copied : y);
     ggml_backend_t cpu = nullptr;
     ggml_backend_sched_t sched = nullptr;
     ggml_backend_buffer_t buf = nullptr;
@@ -70,7 +77,7 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
         for (auto &f : x)
             f = scale * (float(rng()) / rng.max() * 2 - 1);
         if (t == g || t == b) {
-            for (int i = 0; i < tokens * heads; ++i)
+            for (int i = 0; i < tokens * heads * seqs; ++i)
                 x[i] = t == g ? ((i / heads) % 3 ? 0.f : -std::abs(x[i])) : std::abs(x[i]);
         }
         if (staged && !rounding && (t == q || t == k || t == v)) {
@@ -93,22 +100,24 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
     std::vector<float> got(ggml_nelements(y));
     auto status = fallback ? ggml_backend_sched_graph_compute(sched, graph) : ggml_backend_graph_compute(htp, graph);
     check(status == GGML_STATUS_SUCCESS, "graph failed");
-    ggml_backend_tensor_get(y, got.data(), 0, ggml_nbytes(y));
+    ggml_backend_tensor_get(y, got.data(), 0, copy ? ggml_nbytes(v) : ggml_nbytes(y));
+    if (copy)
+        ggml_backend_tensor_get(copied, got.data() + ggml_nelements(v), 0, ggml_nbytes(s));
     std::vector<double> state(S.begin(), S.end());
     const bool continued = carry && !carry->reference.empty();
     if (continued)
         state = carry->reference;
-    const int count = heads * tokens * 32;
+    const int count = heads * tokens * 32 * seqs;
     check(got.size() == count + state.size(), "output layout");
     double output_error = 0, state_error = 0;
     for (float value : got)
         check(std::isfinite(value), "nonfinite output");
-    for (int t = 0; t < tokens; ++t)
+    for (int t = 0; t < tokens * seqs; ++t)
         for (int h = 0; h < heads; ++h) {
             const int r = t * heads + h;
             const double decay = std::exp(double(G[r]));
             for (int j = 0; j < 32; ++j) {
-                double *row = state.data() + (32 * h + j) * width;
+                double *row = state.data() + (32 * (h + (t / tokens) * heads) + j) * width;
                 double pred = 0, attn = 0;
                 for (int i = 0; i < width; ++i) {
                     row[i] *= decay;
@@ -175,6 +184,14 @@ int main(int argc, char **argv) {
     try {
         if (argc == 2 && !std::strcmp(argv[1], "--stress")) {
             stress(htp);
+        } else if (argc == 2 && !std::strcmp(argv[1], "--compact")) {
+            puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
+            for (int n : {1, 3, 16, 17, 48, 99}) {
+                for (int seqs : {2, 3, 4})
+                    test(htp, 96, n, false, 64, false, 600000 + seqs * 100 + n, 1, nullptr,
+                         seqs == 2 ? "seq2" : seqs == 3 ? "seq3" : "seq4", seqs);
+                test(htp, 96, n, false, 64, false, 700000 + n, 1, nullptr, "copy", 1, true);
+            }
         } else if (argc == 2 && !std::strcmp(argv[1], "--extended")) {
             puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             test(htp, 1, 1, false, 128, false, 500001, 1, nullptr, "cpu128");
@@ -182,7 +199,7 @@ int main(int argc, char **argv) {
             for (int n : {1, 3, 15, 16, 17, 33, 48, 99})
                 test(htp, 96, n, false, 64, true, 500100 + n, 1, nullptr, "rounding");
         } else {
-            check(argc == 1, "usage: check [--stress|--extended]");
+            check(argc == 1, "usage: check [--stress|--extended|--compact]");
             puts("heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             test(htp, 1, 1, false, 128);
             test(htp, 97, 1, false);

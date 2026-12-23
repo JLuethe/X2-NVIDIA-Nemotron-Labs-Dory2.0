@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**19 of 80 tasks complete.** Phase 1 is complete. Worker timing and quantization controls are available. Isolating DMA wait time remains open.
+**24 of 80 tasks complete.** Phase 1 is complete. Worker timing and quantization controls are available. Isolating DMA wait time remains open.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -32,8 +32,8 @@ Use identical inputs and a single change per comparison. Retain a change only if
 - [x] 15. Investigate overlap from double-buffered DMA transfers. [Evidence](results/phase2/)
 - [ ] 16. Compare processing four and eight rows simultaneously.
 - [ ] 17. Optimize vector reduction operations.
-- [ ] 18. Reduce intermediate memory allocations.
-- [ ] 19. Tune on-chip VTCM allocation.
+- [x] 18. Reduce intermediate memory allocations. [Evidence](results/compact/)
+- [x] 19. Tune on-chip VTCM allocation. [Evidence](results/compact/)
 - [ ] 20. Benchmark otherwise identical rectangular builds with link-time optimization enabled and disabled.
 
 ## Phase 3 — Advanced NPU acceleration
@@ -44,9 +44,9 @@ Trace actual DSP execution, CPU fallback and synchronization. Compare each new o
 - [ ] 22. Develop a specialized prompt-processing kernel.
 - [ ] 23. Develop a specialized token-generation kernel.
 - [x] 24. Investigate fusing recurrent-state updates with output projections. [Evidence](results/phase2/)
-- [ ] 25. Implement rectangular state-copy fusion.
-- [ ] 26. Investigate direct recurrent-cache writes.
-- [ ] 27. Support multiple concurrent sequences and verify isolation.
+- [x] 25. Implement rectangular state-copy fusion. [Evidence](results/compact/)
+- [x] 26. Investigate direct recurrent-cache writes. [Evidence](results/compact/)
+- [x] 27. Support multiple concurrent sequences and verify isolation. [Evidence](results/compact/)
 - [ ] 28. Investigate rectangular state snapshots and restore behavior.
 - [ ] 29. Profile every remaining CPU fallback on the test workloads.
 - [ ] 30. Measure CPU–NPU synchronization overhead.
