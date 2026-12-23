@@ -1,0 +1,23 @@
+Rain gathered along the lower edge of the tent. By dawn the valley was clear, and the team walked east until the bridge came into view. A heron rose above the reeds.
+Troubleshooting note. A printer accepts a job but produces no paper. Confirm the selected queue, inspect the tray, and retry a single page before replacing supplies.
+def unique_paths(paths):
+    seen = set()
+    for path in paths:
+        if path not in seen:
+            seen.add(path)
+            yield path
+A half-life describes the interval in which half of a large sample is expected to decay. After two intervals the expected fraction is one quarter. This is a statistical description of the sample.
+{"sensor":"east","wind_m_s":3.8,"timestamp":"10:35Z","quality":"provisional","samples":[3.1,4.2,4.1]}
+La biblioteca abre temprano los miércoles. Hay una mesa para devolver revistas y una sala tranquila junto a las ventanas. Les vélos restent dehors, près du jardin.
+A customer wants to change the shipping destination of a package already in transit. Ask for the tracking reference and explain that rerouting depends on the carrier.
+SELECT city, AVG(rain_mm) AS mean_rain FROM observations WHERE month = 9 GROUP BY city ORDER BY mean_rain DESC;
+A ceramic cup cracked after a sudden change in temperature. Uneven expansion produced stress near a tiny flaw. Slow heating helps the material reach a more uniform temperature.
+Question. Why are the two recordings out of sync? Answer. Their sample rates were interpreted differently. Convert both to a common time base and inspect the duration again.
+Design review notes
+- Debounce the switch in firmware.
+- Record battery voltage at idle and under load.
+- Keep the reference board unchanged until the new revision passes.
+薄い雲が流れ、港の灯りが水面に映った。駅までの道は静かだった。
+When a chart uses logarithmic axes, equal distances represent equal ratios. A straight line can therefore describe exponential growth. Always label the scale and units.
+In a small kitchen, toast the spices briefly, stir in chopped tomatoes and simmer gently. Add a splash of water if the sauce starts to catch on the pan.
+We propose testing two layouts with a randomized crossover. Participants will try both layouts in alternating order. Report median completion time with the number of failed trials.

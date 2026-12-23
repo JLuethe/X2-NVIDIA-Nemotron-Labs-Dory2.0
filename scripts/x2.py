@@ -18,11 +18,14 @@ parser.add_argument('--count', type=int, choices=range(1, 13), default=12)
 parser.add_argument('--serve', type=int, metavar='PORT', help='Serve requests on loopback instead of testing')
 parser.add_argument('--bench', action='store_true', help='Use fixed 128 prompt and 16 output tokens')
 args = parser.parse_args()
-model = Path('.local/dory-x2-loop-q8.gguf')
+model = Path(os.getenv('DORY_MODEL', '.local/dory-x2-loop-q8.gguf'))
+cache = os.getenv('DORY_CACHE', 'per_loop')
+if cache not in ('per_loop', 'last_loop'):
+    parser.error('Unknown DORY_CACHE')
 env = os.environ.copy()
 params = ['--device', 'none', '-ngl', '0']
 htp = ROOT / '.local' / os.getenv('HTP_BUILD', 'hexagon')
-rect = args.device == 'htp' and htp.name == 'rect'
+rect = args.device == 'htp' and htp.name.startswith('rect')
 dsp = htp / 'dsp' / ('libggml-htp-rect-v81.so' if rect else 'libggml-htp-v81.so')
 if args.device == 'htp':
     if not os.access('/dev/fastrpc-cdsp', os.R_OK | os.W_OK):
@@ -34,7 +37,7 @@ if args.device == 'htp':
                LD_LIBRARY_PATH=f"{htp}/dsp:{rpc}:{ROOT}/.local/build/bin",
                ADSP_LIBRARY_PATH=str(htp / 'dsp'), GGML_NO_BACKTRACE='1')
     if rect:
-        base_lib = htp / 'base/bin/libggml-base.so.1'
+        base_lib = ROOT / '.local/rect/base/bin/libggml-base.so.1'
         if not all(p.is_file() for p in (dsp, base_lib, htp / 'libggml-hexagon.so')):
             raise SystemExit('Run scripts/build-rect.sh first')
         env['LD_LIBRARY_PATH'] = f"{base_lib.parent}:{env['LD_LIBRARY_PATH']}"
@@ -51,7 +54,9 @@ cmd = [str(SERVER), '-m', str(model), '--alias', 'dory', '--host', '127.0.0.1',
        '--port', port, '-lv', '5', '-t', THREADS, '-tb', THREADS, '-np', '1',
        '-c', '4096', '--jinja', '--reasoning', 'off', '--no-cache-prompt',
        '--cache-ram', '0', '--no-context-shift', '--override-kv',
-       f'dory2.num_loops=int:{args.loops},dory2.recurrent_kv_cache_mode=str:per_loop', *params]
+       f'dory2.num_loops=int:{args.loops},dory2.recurrent_kv_cache_mode=str:{cache}', *params]
+if os.getenv('DORY_UBATCH'):
+    cmd.extend(['-ub', str(int(os.environ['DORY_UBATCH']))])
 if args.serve is not None:
     if args.device == 'htp':
         devices = sp.check_output([str(SERVER), '--list-devices'], env=env, stderr=sp.STDOUT, text=True)
@@ -65,7 +70,7 @@ suffix = 'bench' if args.bench else str(args.count)
 name = f'{args.device}-k{args.loops}-{suffix}'
 if rect:
     name = 'rect-' + name
-log = Path(f'.local/{name}.log')
+log = Path(os.getenv('DORY_LOG', f'.local/{name}.log'))
 result = dict(model_sha256=sha(model), device=args.device, loops=args.loops, command=cmd, cases=[])
 if args.device == 'htp':
     result.update(host=sha(htp / 'libggml-hexagon.so'), dsp=sha(dsp),

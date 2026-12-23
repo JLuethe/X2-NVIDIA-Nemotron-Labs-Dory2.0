@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**29 of 80 tasks complete.** Phase 1 is complete. Worker timing and quantization controls are available. Isolating DMA wait time remains open.
+**32 of 80 tasks complete.** Phase 1 is complete. Worker timing, the compact kernel and nine local quantization builds are available. The [calibration pilot](calibration/) is in progress. New full-model HTP comparisons are blocked by FastRPC allocation failures. Operator tests remain available.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -58,10 +58,10 @@ Compare time to first token and total response time including state transfers. R
 - [ ] 31. Benchmark NPU prefill with CPU generation.
 - [ ] 32. Measure recurrent-state migration costs.
 - [ ] 33. Measure KV cache migration costs.
-- [ ] 34. Investigate shared-buffer inference.
+- [x] 34. Investigate shared-buffer inference. [Evidence](results/hybrid/)
 - [ ] 35. Test CPU thread counts from 1 through 18.
 - [ ] 36. Benchmark Oryon core affinity configurations.
-- [ ] 37. Investigate overlapping CPU and NPU operations.
+- [x] 37. Investigate overlapping CPU and NPU operations. [Evidence](results/hybrid/)
 - [ ] 38. Benchmark Adreno GPU attention acceleration.
 - [ ] 39. Compare CPU, NPU, GPU and hybrid execution on matched inputs.
 - [x] 40. Develop automatic backend selection based on workload. [Evidence](results/policy/)
@@ -85,7 +85,7 @@ Start every build from the same verified BF16 checkpoint. Record tensor exceptio
 
 Does sharing the calibration budget across loop counts improve fidelity at the same file size? Hold the input token budget and tensor layout constant to isolate calibration effects.
 
-- [ ] 51. Build a diverse calibration dataset with no evaluation overlap.
+- [x] 51. Build a diverse calibration dataset with no evaluation overlap. [Evidence](calibration/)
 - [ ] 52. Generate a one-loop importance matrix.
 - [ ] 53. Generate a two-loop importance matrix.
 - [ ] 54. Generate a three-loop importance matrix.

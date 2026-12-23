@@ -3,6 +3,7 @@
 import json
 from collections import Counter
 from pathlib import Path
+
 import gguf
 
 p = Path(".local/study")

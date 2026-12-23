@@ -11,16 +11,22 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def depth(prompt):
-    if re.search(r"\b(prove|proof|derive|debug|repair|optimize)\b", prompt, re.I):
+    if re.search(
+        r"\b(prove|proof|derive|debug|repair|optimize)\b", prompt, re.IGNORECASE
+    ):
         return 4
-    if re.search(r"\b(compare|explain|why|analyze)\b", prompt, re.I):
+    if re.search(r"\b(compare|explain|why|analyze)\b", prompt, re.IGNORECASE):
         return 3
     if re.search(
-        r"\b(code|python|function|sql|print|algorithm)\b|\w+\[.+\]", prompt, re.I
+        r"\b(code|python|function|sql|print|algorithm)\b|\w+\[.+\]",
+        prompt,
+        re.IGNORECASE,
     ):
         return 2
     if re.search(
-        r"\b(copy|uppercase|lowercase|return only|sort|reply only)\b", prompt, re.I
+        r"\b(copy|uppercase|lowercase|return only|sort|reply only)\b",
+        prompt,
+        re.IGNORECASE,
     ):
         return 1
     return 2
