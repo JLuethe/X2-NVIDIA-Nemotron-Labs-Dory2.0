@@ -130,3 +130,5 @@ DORY_MODEL=.local/v02/mixed/select.gguf DORY_CACHE=per_loop THREADS=4 \
   GGML_HEXAGON_MBUF=128M,256M python scripts/cool-run.py timeout -k 2 25 \
   taskset -c 0-3 python scripts/snapdragon.py --reload rect
 ```
+
+For persistent use in this checkout only, after exporting the tested library path run `ln -s "$FASTRPC_LIB" .local/v04/rpc-lib`. The X2 runner and rectangular operator tools look for that opt-in symlink before using the sibling project. An explicit FASTRPC_LIB still takes priority. To undo this choice, unlink that symlink and unset FASTRPC_LIB. Append `--check-refs` to a hardware reload command to fail if the global driver count rises after unload. Other programs using the driver can affect this check.

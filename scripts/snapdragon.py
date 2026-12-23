@@ -74,12 +74,33 @@ def diagnostics():
                 journal=journal, current=snapshot())
 
 
+def placement(log, hybrid):
+    sizes = re.findall(r"HTP0 model buffer size =\s*([0-9.]+) MiB", log)
+    layers = re.findall(r"offloaded (\d+)/(\d+) layers", log)
+    if not layers or not any(float(size) > 0 for size in sizes):
+        raise RuntimeError("no confirmed HTP placement")
+    count, total = map(int, layers[-1])
+    if not 0 < count <= total or hybrid != (count < total):
+        raise RuntimeError(f"unexpected offload {count}/{total}")
+    return dict(offloaded=count, total=total, htp_mib=max(map(float, sizes)))
+
+
+def check_refs(before, after):
+    if before is None or after is None:
+        raise RuntimeError("FastRPC reference count unavailable")
+    if after > before:
+        raise RuntimeError(f"FastRPC references increased from {before} to {after}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reload", choices=["cpu", "rect", "hybrid"])
     parser.add_argument("--cycles", type=int, default=1, choices=range(1, 11))
     parser.add_argument("--after-boot", type=int, help="require a later boot than this boot_epoch")
+    parser.add_argument("--check-refs", action="store_true", help="fail if global driver references increase after unloading")
     args = parser.parse_args()
+    if args.check_refs and args.reload not in ("rect", "hybrid"):
+        parser.error("--check-refs requires a hardware reload")
     info = diagnostics()
     print(json.dumps(info), flush=True)
     if args.after_boot is not None and (info["boot_epoch"] or 0) <= args.after_boot:
@@ -102,15 +123,18 @@ def main():
                 answer, _ = ask(infer, "What is 17 + 25? Reply with the number only.")
                 if answer != "42":
                     raise ValueError(answer)
+                hardware = None
                 if device == "rect":
                     log = (folder / "rect-1.log").read_text(errors="replace")
-                    if not any(float(m) > 0 for m in re.findall(r"HTP0 model buffer size =\s*([0-9.]+) MiB", log)):
-                        raise RuntimeError("no confirmed HTP placement")
-                print(json.dumps(dict(cycle=i+1, answer=answer, active=snapshot())), flush=True)
+                    hardware = placement(log, args.reload == "hybrid")
+                print(json.dumps(dict(cycle=i+1, answer=answer, active=snapshot(),
+                                      placement=hardware)), flush=True)
         finally:
             time.sleep(.25)
             after = snapshot()
             print(json.dumps(dict(after=after)), flush=True)
+        if args.check_refs:
+            check_refs(before["driver_refs"], after["driver_refs"])
         if set(after["cdsp_owners"]) - set(before["cdsp_owners"]):
             raise RuntimeError("new CDSP owner remains")
 

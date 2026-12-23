@@ -1,0 +1,47 @@
+{
+  "compact": {
+    "placement": {
+      "offloaded": 53,
+      "total": 53,
+      "htp_mib": 2116.0
+    },
+    "answer": "42",
+    "refs_after": 27
+  },
+  "head": {
+    "placement": {
+      "offloaded": 53,
+      "total": 53,
+      "htp_mib": 2308.0
+    },
+    "answer": "42",
+    "refs_after": 27
+  },
+  "balanced": {
+    "placement": {
+      "offloaded": 53,
+      "total": 53,
+      "htp_mib": 2481.06
+    },
+    "answer": "42",
+    "refs_after": 27
+  },
+  "quality": {
+    "placement": {
+      "offloaded": 53,
+      "total": 53,
+      "htp_mib": 2796.91
+    },
+    "answer": "42",
+    "refs_after": 27
+  },
+  "ultra": {
+    "placement": {
+      "offloaded": 53,
+      "total": 53,
+      "htp_mib": 3353.5
+    },
+    "answer": "42",
+    "refs_after": 27
+  }
+}

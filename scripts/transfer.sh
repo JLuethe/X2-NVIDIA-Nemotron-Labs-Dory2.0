@@ -3,7 +3,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 ulimit -c 0
 dir=$PWD/.local/rect
-rpc=${FASTRPC_LIB:-$PWD/../X2-Nemotron-3.5-Decision/.local/fastrpc-x2/src/.libs}
+default_rpc=$PWD/../X2-Nemotron-3.5-Decision/.local/fastrpc-x2/src/.libs
+if [[ -L .local/v04/rpc-lib ]]; then default_rpc=$PWD/.local/v04/rpc-lib; fi
+rpc=${FASTRPC_LIB:-$default_rpc}
 export LD_LIBRARY_PATH="$dir/base/bin:$PWD/.local/build/bin:$dir/dsp:$rpc"
 export ADSP_LIBRARY_PATH=$dir/dsp
 export GGML_BACKEND_PATH="$dir/libggml-hexagon.so"

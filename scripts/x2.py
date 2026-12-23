@@ -44,7 +44,9 @@ dsp = htp / 'dsp' / ('libggml-htp-rect-v81.so' if rect else 'libggml-htp-v81.so'
 if args.device == 'htp':
     if not os.access('/dev/fastrpc-cdsp', os.R_OK | os.W_OK):
         raise SystemExit('Current user needs read/write access to /dev/fastrpc-cdsp')
-    rpc = Path(env.get('FASTRPC_LIB', '../X2-Nemotron-3.5-Decision/.local/fastrpc-x2/src/.libs')).resolve()
+    local_rpc = ROOT / '.local/v04/rpc-lib'
+    default_rpc = local_rpc if local_rpc.is_symlink() else '../X2-Nemotron-3.5-Decision/.local/fastrpc-x2/src/.libs'
+    rpc = Path(env.get('FASTRPC_LIB', default_rpc)).resolve()
     if not (rpc / 'libcdsprpc.so').exists():
         raise SystemExit('Set FASTRPC_LIB to the X2 FastRPC library directory')
     env.update(GGML_BACKEND_PATH=str(htp / 'libggml-hexagon.so'),
@@ -61,6 +63,16 @@ if args.device == 'htp':
         params.extend(['--no-host', '-ot', r'^output[.]weight$=CPU', '-ub', '16'])
         if os.environ.get('DORY_NO_OP_OFFLOAD') == '1':
             params.append('--no-op-offload')
+graph = None
+if os.environ.get("DORY_GRAPH") == "1":
+    if not rect or htp.name != "rect-last-dma":
+        parser.error("DORY_GRAPH=1 requires the rect-last-dma HTP build")
+    graph = ROOT / ".local/v04/graph/libllama.so.1"
+    if not graph.is_file():
+        parser.error("Build the isolated Dory graph first")
+    env["LD_LIBRARY_PATH"] = f"{graph.parent}:{env['LD_LIBRARY_PATH']}"
+    if str(graph) not in sp.check_output(["ldd", str(SERVER)], env=env, text=True):
+        raise RuntimeError("Unexpected libllama path")
 with socket.socket() as sock:
     sock.bind(('127.0.0.1', 0))
     port = str(sock.getsockname()[1])
@@ -105,6 +117,8 @@ if args.prompt_tokens:
 name = f'{args.device}-k{args.loops}-{suffix}'
 if rect:
     name = htp.name + '-' + name
+if graph:
+    name += '-graph'
 if args.draft:
     name += '-draft'
 if args.low_memory:
@@ -116,6 +130,8 @@ if args.device == 'htp':
         result['offload'] = 'hybrid'
     result.update(host=sha(htp / 'libggml-hexagon.so'), dsp=sha(dsp),
                   fastrpc=sha(rpc / 'libcdsprpc.so'))
+if graph:
+    result['graph_lib'] = sha(graph)
 if rect:
     result.update(ggml_base=sha(base_lib), patch=sha(Path('kernels/hexagon-64x32.patch')))
     if htp.name.endswith('-dma') or htp.name in ('rect-decode', 'rect-overlap', 'rect-prefill'):

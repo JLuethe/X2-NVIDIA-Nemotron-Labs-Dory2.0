@@ -2,7 +2,7 @@
 
 ## Reliability checkpoint
 
-The CDSP reported running. The boot journal contained 18 buffer mapping failures on compute bank 2. A fresh raw prefill checker allocated two buffers, then FastRPC INIT_CREATE returned ENOSPC before a model could load. No stale CDSP owner was visible. We cannot distinguish IOVA exhaustion from a DSP or driver resource failure using these observations.
+Before reboot, the CDSP reported running. The boot journal contained 18 buffer mapping failures on compute bank 2. A fresh raw prefill checker allocated two buffers, then FastRPC INIT_CREATE returned ENOSPC before a model could load. No stale CDSP owner was visible. We cannot distinguish IOVA exhaustion from a DSP or driver resource failure using these observations.
 
 [Ten CPU reloads](reloads.json) with v0.3 Q8 Head returned 42 for 17 + 25. Visible DMA inodes and module references stayed at 31 and 858 after each unload. The physical memory columns describe the Normal zone in /proc/buddyinfo, including bytes available in free blocks at least 2 MiB in size. These counters do not measure contiguous IOVA space.
 
@@ -24,7 +24,7 @@ The new [calibration text](../../calibration/v4.txt) and [collection script](../
 
 ## Resume
 
-1. Review the post-boot logs. If strict reload and operator validation passed, run `bash scripts/bench-decode.sh 1 2 3 4`.
+1. Select the [experimental RPC library](../../HEXAGON.md#x2-fastrpc-allocation-experiment) and run `bash scripts/bench-decode.sh 1 2 3 4`, `bash scripts/bench-last.sh`, then `bash scripts/bench-prefill.sh 1`. Summarize the matching runs with `python scripts/report-htp-v04.py`.
 2. Reproduce the proxy matrix with `scripts/calibrate-v04.sh` and the paired short probes with `scripts/calibrate-v04.sh bf16`. Use `RESUME=1` only when all existing parts came from identical inputs and settings.
 3. Run `scripts/screen-v04.sh` for the CPU comparison and `python scripts/leaderboard-v04.py` to tabulate completed pairs. Each job uses the thermal guard.
 
@@ -33,6 +33,10 @@ The new [calibration text](../../calibration/v4.txt) and [collection script](../
 The FastRPC module reference count dropped from 858 to zero. The CDSP reported running, but the temporary device ACL had been cleared. The first post-boot service timed out before a strict reload. Restore access for the current user with `sudo setfacl -m u:"$USER":rw /dev/fastrpc-cdsp` if the node is root-only. This grant expires on reboot. The updated check retains its pending marker if access is unavailable.
 
 After access was restored, v0.2 Select returned 42 on nine full offloads before the aggregate timeout. Driver references rose by three per load, reaching 27. The [experimental FastRPC patch](../../kernels/rpc-prime.patch) uses MSM PRIME for internal allocations when the DMA heap is inaccessible. It leaves the normal DMA heap path unchanged. Ten consecutive independent launches with this patch returned 42 with 53/53 layers offloaded. After each unload we observed 27 references, 23–24 visible DMA inodes and no CDSP owners. The ninth control unload missed the timeout, so its final count comes from the next passive reading. See [recorded samples](fastrpc.json). Both 64M,128M and 256M,512M buffer settings also passed. A two-layer hybrid run exceeded 20 seconds. A retry with DORY_NO_OP_OFFLOAD=1 and a 40-second limit passed, so we cannot isolate which change mattered. This is a short workaround test. It doesn't establish that the reference growth caused ENOSPC or rule out IOVA exhaustion.
+
+[Five one-loop loads](loads.json) passed on the same eight-row build, including both published v0.3 files and the three local candidates. Each returned 42, offloaded 53/53 layers, and left the module count at 27. Full layer placement can still include host operations.
+
+The [recovery check](../../scripts/check-recovery.py) injected a failed allocation at startup. The interactive worker retried once and loaded two layers on the physical device (57.64 MiB), returned 42 and released the device. We used DORY_NO_OP_OFFLOAD=1. This tests the recovery branch without exhausting the real allocator. From the same environment as the strict reload, run `DORY_NO_OP_OFFLOAD=1 python scripts/cool-run.py timeout -k 2 40 taskset -c 0-3 python scripts/check-recovery.py`.
 
 ## Kernel and graph experiments
 

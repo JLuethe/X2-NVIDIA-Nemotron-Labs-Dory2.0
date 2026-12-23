@@ -27,6 +27,8 @@ Median request time in seconds, including prompt processing and generation, on c
 
 ## Recovery
 
+After reboot, [both v0.3 variants passed a one-loop Hexagon smoke test](../v04/#after-the-clean-boot) using an experimental RPC library. The following describes the original run.
+
 On Linux 7.3.6-47-omarchy the CDSP remote processor reported running. No process was holding the FastRPC device before the checks. An ioctl trace of the raw checker recorded two successful buffer allocations followed by `FASTRPC_IOCTL_INIT_CREATE` (0xc0185205) returning errno 28, ENOSPC. The checker uses no GGUF. This failure occurs earlier than the [previous mapping failures](../decode/). Reducing the GGUF size alone cannot address this startup failure.
 
 The standard eight-row runtime also failed the first strict load. Before and after that attempt, we saw 31 distinct DMA buffer inodes in readable same-user file descriptors, zero CDSP owners and 858 FastRPC module references. The module count measures driver references. IOMMU groups for CDSP expose reserved regions and the DMA-FQ domain type. They do not expose current free IOVA ranges here. The global DMA buffer table and kernel allocation traces were unavailable. A kernel-side leak, fragmentation and address-space exhaustion remain unconfirmed. We did not reset CDSP or restart the machine.
