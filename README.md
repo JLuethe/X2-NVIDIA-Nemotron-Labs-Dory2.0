@@ -1,31 +1,50 @@
-# Nemotron Labs Dory 2.0 4B on Snapdragon X2
+# NVIDIA Nemotron Dory 2.0 4B on Snapdragon X2
 
 [![Dory loops through 24 shared layers up to four times. The Snapdragon X2 build shrinks from 8.24 GB to 2.52 GB. Next up is a Hexagon kernel for the 64 × 32 recurrent state.](social/dory-snapdragon-x2.png)](social/dory-snapdragon-x2.png)
 
-Can a smaller GGUF preserve Dory's reasoning gains as the same block of layers runs one to four times? This independent project will test that question on an ASUS Zenbook A16 with Snapdragon X2 Elite Extreme and 48 GB of shared memory running ARM64 Linux.
+**v0.1 experimental preview** · [Download the 2.52 GB GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/Dory2.0-4B-X2-Loop-Q8-v0.1.gguf) · [Hexagon setup](HEXAGON.md) · [Test results](RESULTS.md)
 
-[GGUF release page](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) · [NVIDIA base model](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16)
+Dory can run the same 24 layers one to four times per token. You can change the loop count without changing model files. We tested this independent mixed-precision build on an ASUS Zenbook A16 with Snapdragon X2 Elite Extreme, 48 GB of shared memory and ARM64 Linux.
 
-## Snapdragon X2 preview
-[Measured speed and BF16 comparison](RESULTS.md) · [Public download](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF)
+## Try it locally
 
-[Run the 2.52 GB experimental build on Hexagon or Oryon](HEXAGON.md) · [Reproduce the BF16 reference](RUN.md)
+For the Oryon CPU, start with the [Linux build requirements](RUN.md). You can skip the Qualcomm SDK. If you already have the repository, start from the build step in its root directory.
 
-The CPU and Hexagon-assisted runs gave identical answers on 48 short checks, 12 prompts at each loop count. Both scored 47/48. These checks validate basic operation. Broader accuracy and speed tests remain in progress.
-[Follow the build and evaluation plan](PLAN.md) for the pinned BF16 checkpoint, test matrix and release criteria.
+```bash
+git clone https://github.com/JLuethe/X2-NVIDIA-Nemotron-Labs-Dory2.0.git
+cd X2-NVIDIA-Nemotron-Labs-Dory2.0
+bash scripts/build.sh
+bash scripts/download-x2.sh
+./chat --cpu
+```
 
-## Chat on the Zenbook
+For the Hexagon NPU, complete the [v81 and FastRPC setup](HEXAGON.md) with the fast build. Run `./chat` for two loops or `./chat 4` for four. Restart chat to change the loop count. Type `/new` to clear history and `/quit` to exit. Chat runs locally with a 4,096-token context, a 512-token reply limit and thinking disabled.
 
-After [setup](HEXAGON.md), open a terminal in this folder and run `./chat`. The default is Hexagon with two loops and the fast v81 build. Use `./chat 4` for four loops or `./chat --cpu` for Oryon. Type `/new` to reset the conversation or `/quit` to shut down the local server. The launcher uses a temporary loopback port and a random API key. No cloud account is needed for inference.
+## What changed in the file?
 
-Try asking “What is 7 plus 5?” followed by “Double that number.” For a harder comparison, repeat the same coding question in `./chat 1` and `./chat 4`. The preview uses a 4,096-token context and caps each reply at 512 tokens with thinking disabled.
+We quantized [NVIDIA’s 8.24 GB BF16 GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/a08b6fd522cfca5b2a5d63cb075073da944125c9) directly, without fine-tuning. The Q8 in the filename refers to 235 loop-control, adapter and state-update matrices. Another 232 matrices use Q4_0, the output head uses Q6_K and 306 tensors remain F32. The [tensor report](results/x2/layout.json) includes both file hashes. We still need to compare this layout with standard presets at similar file sizes.
 
-## First experiment
+## What we measured
 
-1. Record BF16 answers and timings on the Oryon CPU at each loop count.
-2. Compare a uniform 4-bit build with one that keeps selected recurrent tensors at higher precision. Match file sizes as closely as possible.
-3. Score both builds on the same held-out prompts. Report task accuracy, agreement with BF16, time to first token, total response time and peak memory by loop count.
+Hexagon processed prompts about twice as fast, while Oryon generated more tokens per second. These are medians of three warm runs with 128 input tokens and 16 generated tokens. The Hexagon configuration also uses the CPU.
+
+| Loops | Backend | Prompt tokens/s | Generated tokens/s | Prompt + generation ms |
+|---|---|---:|---:|---:|
+| 1 | Oryon | 170.93 | 39.41 | 1,129 |
+| 1 | Hexagon + host | 353.01 | 28.90 | 882 |
+| 2 | Oryon | 115.03 | 28.00 | 1,644 |
+| 2 | Hexagon + host | 241.72 | 19.99 | 1,280 |
+
+The BF16 reference and both quantized runs produced identical answer text on all 48 checks. Each passed 47. All three returned `snapdragon` instead of `snap` for `print('snapdragon'[:4])` at one loop. These were 12 short prompts repeated at four loop counts with thinking disabled. [See the measurements and limitations](RESULTS.md) before drawing conclusions about longer tasks.
+
+## Why a 64 × 32 kernel?
+
+Dory’s recurrent memory has 64 key dimensions and 32 value dimensions per head. The current Hexagon gated delta kernel expects equal widths, so the CPU handles that update. We plan to build and test a rectangular kernel, then measure whether it reduces transfers and response time. The [project plan](PLAN.md) also covers broader accuracy tests.
+
+## Credits
+
+Thanks to NVIDIA’s Nemotron team and [Shantanu Acharya](https://github.com/ggml-org/llama.cpp/pull/32766) for Dory and its llama.cpp support, [Yanzhao Wang](https://github.com/ggml-org/llama.cpp/pull/22837) and [Max Krasnyansky](https://github.com/ggml-org/llama.cpp/pull/29199) for Hexagon kernels, and [Nicola Nicodemo](https://github.com/n1c0la84/book4-edge-linux) for the FastRPC work. [Abdelkareem Kobo’s HexEngine](https://github.com/abdelkareemkobo/hexengine) informed our experiments. Thanks also to the Qualcomm and llama.cpp communities.
 
 ## License
 
-Our original code and documentation use the [MIT License](LICENSE). NVIDIA's model weights and quantizations of those weights remain subject to the [upstream model terms](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16#license).
+Our original code and documentation use the [MIT License](LICENSE). NVIDIA’s weights and this quantization use [OpenMDW 1.1](https://openmdw.ai/license/1-1/). See the [Hugging Face model card](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) and [NVIDIA’s base model](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16).
