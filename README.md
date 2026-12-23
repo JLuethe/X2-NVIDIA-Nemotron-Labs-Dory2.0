@@ -1,0 +1,19 @@
+# Nemotron Labs Dory 2.0 4B on Snapdragon X2
+
+Can a smaller GGUF preserve Dory's reasoning gains as the same block of layers runs one to four times? This independent project will test that question on an ASUS Zenbook A16 with Snapdragon X2 Elite Extreme and 48 GB of shared memory running ARM64 Linux.
+
+[GGUF release page](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) · [NVIDIA base model](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16)
+
+## Status
+
+Setup only. No weights or Dory benchmark results are available yet.
+
+## First experiment
+
+1. Record BF16 answers and timings on the Oryon CPU at each loop count.
+2. Compare a uniform 4-bit build with one that keeps selected recurrent tensors at higher precision. Match file sizes as closely as possible.
+3. Score both builds on the same held-out prompts. Report task accuracy, agreement with BF16, time to first token, total response time and peak memory by loop count.
+
+## License
+
+Our original code and documentation use the [MIT License](LICENSE). NVIDIA's model weights and quantizations of those weights remain subject to the [upstream model terms](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16#license).
