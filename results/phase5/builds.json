@@ -1,0 +1,175 @@
+{
+  "attention": {
+    "command": [
+      ".local/build/bin/llama-quantize",
+      "--tensor-type",
+      "(loop_|state_update).*[.]weight$=q8_0",
+      "--tensor-type",
+      "blk[.](5|12|19|26|33|42)[.]attn_.*[.]weight$=q8_0",
+      ".local/dory-bf16.gguf",
+      ".local/study/attention.gguf",
+      "Q4_0",
+      "8"
+    ],
+    "bytes": 2590626528,
+    "sha256": "554b3e476f0b69f0fb60fed60e1dbc3e7de0f31d7154b1528e513cc719ba7a65",
+    "types": {
+      "F32": 306,
+      "Q8_0": 259,
+      "Q6_K": 1,
+      "Q4_0": 208
+    }
+  },
+  "embedding": {
+    "command": [
+      ".local/build/bin/llama-quantize",
+      "--tensor-type",
+      "(loop_|state_update).*[.]weight$=q8_0",
+      "--token-embedding-type",
+      "q8_0",
+      ".local/dory-bf16.gguf",
+      ".local/study/embedding.gguf",
+      "Q4_0",
+      "8"
+    ],
+    "bytes": 2716455648,
+    "sha256": "1f0ba716524f4f8541a7ccff7e6e2c21c0c2c6018584161e9c1b504733b20fe3",
+    "types": {
+      "F32": 306,
+      "Q8_0": 236,
+      "Q6_K": 1,
+      "Q4_0": 231
+    }
+  },
+  "gdp": {
+    "command": [
+      ".local/build/bin/llama-quantize",
+      "--tensor-type",
+      "(loop_|state_update).*[.]weight$=q8_0",
+      "--tensor-type",
+      ".*[.]ssm_.*[.]weight$=q8_0",
+      ".local/dory-bf16.gguf",
+      ".local/study/gdp.gguf",
+      "Q4_0",
+      "8"
+    ],
+    "bytes": 2637222624,
+    "sha256": "070b4fad7cd4697090e897f829d25390cba375a3282fa551e9933f32265b6392",
+    "types": {
+      "F32": 306,
+      "Q8_0": 304,
+      "Q6_K": 1,
+      "Q4_0": 163
+    }
+  },
+  "head": {
+    "command": [
+      ".local/build/bin/llama-quantize",
+      "--tensor-type",
+      "(loop_|state_update).*[.]weight$=q8_0",
+      "--output-tensor-type",
+      "q8_0",
+      ".local/dory-bf16.gguf",
+      ".local/study/head.gguf",
+      "Q4_0",
+      "8"
+    ],
+    "bytes": 2612646624,
+    "sha256": "faccaede462ae9a21fab09d7ebc2402da78eb67acba5e1a913df287bdfd47f6a",
+    "types": {
+      "F32": 306,
+      "Q8_0": 236,
+      "Q4_0": 232
+    }
+  },
+  "km": {
+    "command": [
+      ".local/build/bin/llama-quantize",
+      ".local/dory-bf16.gguf",
+      ".local/study/km.gguf",
+      "Q4_K_M",
+      "8"
+    ],
+    "bytes": 2693927648,
+    "sha256": "68ac738a6a2ae773ff0049b4bdbb39ca9c95f04ad923853fc8b5130f1bea2a54",
+    "types": {
+      "F32": 306,
+      "Q4_K": 436,
+      "Q6_K": 32
+    }
+  },
+  "pure": {
+    "command": [
+      ".local/build/bin/llama-quantize",
+      "--pure",
+      ".local/dory-bf16.gguf",
+      ".local/study/pure.gguf",
+      "Q4_0",
+      "8"
+    ],
+    "bytes": 2328974048,
+    "sha256": "c6e1d092086d5b44105e2f256a6a02e04a105152bf758f4db340a7a4fe95fa6d",
+    "types": {
+      "F32": 306,
+      "Q4_0": 468
+    }
+  },
+  "q5rec": {
+    "command": [
+      ".local/build/bin/llama-quantize",
+      "--tensor-type",
+      "blk[.](1[4-9]|2[0-9]|3[0-7])[.](attn_.*|ssm_out|ffn_.*)[.]weight$=q5_0",
+      "--tensor-type",
+      "(loop_|state_update).*[.]weight$=q8_0",
+      ".local/dory-bf16.gguf",
+      ".local/study/q5rec.gguf",
+      "Q4_0",
+      "8"
+    ],
+    "bytes": 2692469472,
+    "sha256": "039509aefa94eafc128104b281dfeb9ed1bed9d36661c774099a8389304ee62b",
+    "types": {
+      "F32": 306,
+      "Q8_0": 235,
+      "Q6_K": 1,
+      "Q4_0": 145,
+      "Q5_0": 87
+    }
+  },
+  "q6rec": {
+    "command": [
+      ".local/build/bin/llama-quantize",
+      "--tensor-type",
+      "blk[.](1[4-9]|2[0-9]|3[0-7])[.](attn_.*|ssm_out|ffn_.*)[.]weight$=q6_k",
+      "--tensor-type",
+      "(loop_|state_update).*[.]weight$=q8_0",
+      ".local/dory-bf16.gguf",
+      ".local/study/q6rec.gguf",
+      "Q4_0",
+      "8"
+    ],
+    "bytes": 2880893664,
+    "sha256": "cd0bcf5de540cf41f2acf06072cf6097ea975cbf910c7d7c800ecb81ffc9359b",
+    "types": {
+      "F32": 306,
+      "Q8_0": 235,
+      "Q6_K": 88,
+      "Q4_0": 145
+    }
+  },
+  "q8": {
+    "command": [
+      ".local/build/bin/llama-quantize",
+      ".local/dory-bf16.gguf",
+      ".local/study/q8.gguf",
+      "Q8_0",
+      "8"
+    ],
+    "bytes": 4386247392,
+    "sha256": "e13dc66aefcff96d84db97627e05ad4d70b8b55cb62b2322466a37c19f63bf18",
+    "types": {
+      "F32": 306,
+      "Q8_0": 468
+    }
+  }
+}

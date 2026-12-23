@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**12 of 80 tasks complete.** Phase 1 is complete. Next, measure HVX utilization and DMA overhead in Phase 2.
+**19 of 80 tasks complete.** Phase 1 is complete. Worker timing and quantization controls are available. Isolating DMA wait time remains open.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -26,10 +26,10 @@ Before optimizing, compare outputs and saved states with an independent recurren
 Use identical inputs and a single change per comparison. Retain a change only if it passes the numerical checks and improves a measured workload.
 
 - [x] 11. Profile individual kernel execution times by shape and execution stage. [Results](results/phase2/)
-- [ ] 12. Measure HVX vector utilization.
+- [x] 12. Measure HVX vector utilization. [Evidence](results/phase2/)
 - [ ] 13. Measure DMA transfer overhead separately from computation.
 - [ ] 14. Optimize recurrent-state memory alignment.
-- [ ] 15. Investigate overlap from double-buffered DMA transfers.
+- [x] 15. Investigate overlap from double-buffered DMA transfers. [Evidence](results/phase2/)
 - [ ] 16. Compare processing four and eight rows simultaneously.
 - [ ] 17. Optimize vector reduction operations.
 - [ ] 18. Reduce intermediate memory allocations.
@@ -40,10 +40,10 @@ Use identical inputs and a single change per comparison. Retain a change only if
 
 Trace actual DSP execution, CPU fallback and synchronization. Compare each new operation against the reference before enabling it in chat.
 
-- [ ] 21. Investigate HMX matrix acceleration for rectangular states.
+- [x] 21. Investigate HMX matrix acceleration for rectangular states. [Evidence](results/phase2/)
 - [ ] 22. Develop a specialized prompt-processing kernel.
 - [ ] 23. Develop a specialized token-generation kernel.
-- [ ] 24. Investigate fusing recurrent-state updates with output projections.
+- [x] 24. Investigate fusing recurrent-state updates with output projections. [Evidence](results/phase2/)
 - [ ] 25. Implement rectangular state-copy fusion.
 - [ ] 26. Investigate direct recurrent-cache writes.
 - [ ] 27. Support multiple concurrent sequences and verify isolation.
@@ -71,9 +71,9 @@ Compare time to first token and total response time including state transfers. R
 Start every build from the same verified BF16 checkpoint. Record tensor exceptions, file size, accuracy and latency. Keep the published preview as a control.
 
 - [ ] 41. Measure sensitivity of all 774 tensors.
-- [ ] 42. Build a pure Q4_0 control where supported.
-- [ ] 43. Build a standard Q4_K_M comparison.
-- [ ] 44. Build a Q8_0 quality reference.
+- [x] 42. Build a pure Q4_0 control where supported. [Evidence](results/phase5/)
+- [x] 43. Build a standard Q4_K_M comparison. [Evidence](results/phase5/)
+- [x] 44. Build a Q8_0 quality reference. [Evidence](results/phase5/)
 - [ ] 45. Compare Q5 and Q6 recurrent projections.
 - [ ] 46. Evaluate higher-precision attention weights.
 - [ ] 47. Evaluate higher-precision GDP weights.

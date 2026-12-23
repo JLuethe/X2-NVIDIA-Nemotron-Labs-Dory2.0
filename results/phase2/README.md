@@ -20,3 +20,24 @@ Run from the project root after building the rectangular backend. The summary on
 HTP_BUILD=rect GGML_HEXAGON_PROFILE=1 THREADS=4 python scripts/x2.py htp --loops 2 --count 2
 python scripts/profile-rect.py < .local/rect-htp-k2-2.log > .local/timings.csv
 ```
+
+## Worker utilization and DMA
+
+The [worker trace summary](workers.csv) uses the eight staged 96-head operator cases. At three internal steps (one Dory decode token), workers spent 62.2% of available cycles inside HVX compute regions and 24.4% with DMA pending outside compute. At 99 steps these shares were 94.3% and 4.2%. Focus on the short path first. These instrumented single samples measure worker duty, not hardware instruction issue or lane occupancy.
+
+The existing prompt path already alternates two scratch buffers. At 16 steps one tile suffices and there is no overlap. At 17 steps, the next tile enters the queue before work on the first tile finishes. A DMA request was outstanding during 79.8% of worker cycles. Queue residency measures submission through dequeue, which can include already completed transfers. The outside-compute column bounds exposed queue time and cannot isolate physical bus latency.
+
+The parser pairs events by worker and tag, unions overlapping transfers and checks each worker processed 12 heads per tile. Percentages use eight times the operation duration as denominator.
+
+```bash
+GGML_HEXAGON_PROFILE=3 scripts/check-rect.sh --extended >.local/extended.csv 2>.local/worker.log
+python scripts/trace-rect.py <.local/worker.log
+```
+
+## HMX feasibility
+
+The pinned solver requires a value width divisible by 64 for the chunked matrix path. Dory has 32 values per head. The HMX layout also assumes square state, so changing the dispatch predicate alone would risk incorrect indexing. Padding to 64 would double each head's state from 8 to 16 KiB. A viable experiment needs separate key and value strides, a 32-wide output store and an FP32 state comparison after every chunk. Keep HVX for the current model. No HMX speedup has been measured.
+
+## Output projection fusion
+
+In the pinned `src/models/dory2.cpp` at lines 315–329, the model selects only the last of three GDP steps, saves state, packs the selected output, applies the SiLU gate, normalizes groups, scales by the learned norm, then applies the dense output matrix. The rectangular worker owns one head. The projection consumes all heads. A direct matrix multiply inside that worker would skip required operations and need cross-worker reduction. A smaller candidate is to pack only the last step into the gate input after verifying that no other consumer needs the full sequence. Keep projection separate until a graph-level equivalence test covers those operations.
