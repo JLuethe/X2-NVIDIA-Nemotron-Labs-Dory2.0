@@ -1,8 +1,12 @@
 # Dory 2.0 on Snapdragon X2
 
-**Release goal** — Ship one tested GGUF and a local launcher for the 48 GB Zenbook A16 running ARM64 Linux. Let users choose one to four loops without downloading different weights. Recommend a default based on time to a correct answer. Start on Oryon CPU so the first release can run without accelerator drivers.
+**Release goal** — Ship one tested GGUF and a local launcher for the 48 GB Zenbook A16 running ARM64 Linux. Let users choose one to four loops without downloading different weights. Recommend a default based on time to a correct answer. Prioritize Hexagon v81 acceleration and keep Oryon CPU as the reference and fallback.
 
 **Research question** — At the same file size, does giving selected recurrent tensors more precision preserve more of BF16's four-loop accuracy gain than ordinary quantization? If the standard build wins, ship it and publish the comparison.
+
+## Engineering preview
+
+The [NPU-first preview](HEXAGON.md) exercises both backends with a single mixed Q4 and Q8 file. The 12 public prompts are development checks. They are excluded from the later quality evaluation. The priority is to measure CPU fallbacks, particularly the 64 by 32 delta update, before assigning more operators to Hexagon. The remaining phases describe the full release.
 
 ## 1. Establish the reference
 

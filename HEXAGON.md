@@ -70,3 +70,13 @@ The launcher requires a model buffer on HTP0 for the Hexagon run. Review the raw
 - The [Qwen experiments](https://github.com/JLuethe/S16-Qwen4-35B-A3B) motivate measuring prompt and generation time separately before choosing device placement.
 
 Only our scripts and original documentation use MIT. NVIDIA's model terms and third-party runtime, SDK and FastRPC licenses apply separately. No vendor libraries are committed.
+
+## Which operations run on the NPU?
+
+A separate two-loop probe with link-time optimization enabled logged [Hexagon profile records](results/x2/profile.json) for matrix multiplication, flash attention, fused state-space convolution, ReLU and squaring. No gated delta update appeared in the DSP records. This agrees with the backend's width restriction above. The counts include server warm-up. They show operator coverage, not time spent. The 2,196.06 MiB HTP0 model buffer excludes 216 MiB in the HTP0-HOST buffer.
+
+```bash
+bash scripts/hexagon-build.sh
+HTP_BUILD=hexagon GGML_HEXAGON_PROFILE=1 THREADS=4 python3 scripts/x2.py htp --loops 2 --count 2
+python3 scripts/profile.py
+```
