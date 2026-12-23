@@ -2,7 +2,9 @@
 
 [![Dory loops through 24 shared layers up to four times. The Snapdragon X2 build shrinks from 8.24 GB to 2.52 GB. The original roadmap shows the 64 × 32 recurrent state.](social/dory-snapdragon-x2.png)](social/dory-snapdragon-x2.png)
 
-[Experimental X2 decode results](results/v04/hexagon.md) · Four-loop generation reached 13.21 tokens/s on a short v0.2 Select test. The default runtime is unchanged.
+**[X2 runtime preview](results/v05/)** · Four-loop generation reached 14.80 tokens/s in a short matched Select test. Try `./dory --x2-preview 4` on a prepared checkout.
+
+[Previous X2 decode results](results/v04/hexagon.md) · Four-loop generation reached 13.21 tokens/s on a short v0.2 Select test. The default runtime is unchanged.
 
 **[v0.3 CPU preview](results/v03/)** · [2.65 GB Q8 Head and 2.45 GB Compact](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) · [CPU checks](results/v03/quality.json)
 

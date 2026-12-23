@@ -64,7 +64,8 @@ if args.device == 'htp':
         if os.environ.get('DORY_NO_OP_OFFLOAD') == '1':
             params.append('--no-op-offload')
 graph = None
-graph_mode = os.environ.get("DORY_GRAPH", "0")
+# A CPU retry must use the ordinary graph, even after a preview HTP failure.
+graph_mode = os.environ.get("DORY_GRAPH", "0") if rect else "0"
 if graph_mode not in ("0", "1", "features", "decode-features", "glu", "learned", "views"):
     parser.error("Unknown DORY_GRAPH")
 if graph_mode != "0":

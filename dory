@@ -1,7 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
-if [[ ${1:-} == --mixed ]]; then
+if [[ ${1:-} == --x2-preview ]]; then
+    export DORY_MODEL="$PWD/.local/v02/mixed/select.gguf"
+    export HTP_BUILD=rect-hmx-dma DORY_GRAPH=views DORY_CACHE=per_loop DORY_UBATCH=64
+    export GGML_HEXAGON_GDN_SELECT=5 GGML_HEXAGON_MBUF=128M,256M
+    export GGML_HEXAGON_OPBATCH=2048 GGML_HEXAGON_OPQUEUE=8
+    shift
+elif [[ ${1:-} == --mixed ]]; then
     export DORY_MODEL="$PWD/.local/v02/mixed/select.gguf"
     shift
 elif [[ ${1:-} == --compact || ${1:-} == --head ]]; then

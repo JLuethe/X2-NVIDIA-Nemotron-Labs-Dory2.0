@@ -74,4 +74,15 @@ if __name__=="__main__":
         if len(cases)!=4:
             raise ValueError(d)
         data["questions"][d]={c["id"]:dict(answer=c["answer"],correct=c["correct"]) for c in cases}
+    data["screen"] = {}
+    for d in ["screen-hvx","screen-views-hvx","screen-views-auto"]:
+        entry = load(d,4,"12")
+        cases = entry["cases"]
+        if len(cases)!=12 or entry["model_sha256"]!=ref["model_sha256"]:
+            raise ValueError(d)
+        data["screen"][d] = dict(correct=sum(c["correct"] for c in cases),
+                                  median_ms=round(median(c["seconds"] for c in cases)*1000,2),
+                                  answers={c["id"]:c["answer"] for c in cases})
+    data["model_sha256"] = ref["model_sha256"]
+    data["rpc_sha256"] = ref["fastrpc"]
     (out/"bench.json").write_text(json.dumps(data,indent=2)+"\n")

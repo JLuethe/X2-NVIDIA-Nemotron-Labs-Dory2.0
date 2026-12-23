@@ -1,0 +1,332 @@
+{
+  "timings": {
+    "1": {
+      "mode-2": {
+        "match": true,
+        "decode_tps": 27.412,
+        "prompt_ms": 195.496,
+        "wall_ms": 451.644
+      },
+      "mode-4": {
+        "match": true,
+        "decode_tps": 27.372,
+        "prompt_ms": 188.482,
+        "wall_ms": 445.034
+      },
+      "mode-5": {
+        "match": true,
+        "decode_tps": 27.302,
+        "prompt_ms": 183.4445,
+        "wall_ms": 440.659
+      },
+      "learned": {
+        "match": true,
+        "decode_tps": 29.483,
+        "prompt_ms": 174.296,
+        "wall_ms": 412.593
+      },
+      "views": {
+        "match": true,
+        "decode_tps": 29.226,
+        "prompt_ms": 175.422,
+        "wall_ms": 415.788
+      }
+    },
+    "2": {
+      "mode-2": {
+        "match": true,
+        "decode_tps": 20.858,
+        "prompt_ms": 285.6325,
+        "wall_ms": 622.158
+      },
+      "mode-4": {
+        "match": true,
+        "decode_tps": 20.851,
+        "prompt_ms": 276.9045,
+        "wall_ms": 613.61
+      },
+      "mode-5": {
+        "match": true,
+        "decode_tps": 20.952,
+        "prompt_ms": 266.247,
+        "wall_ms": 601.286
+      },
+      "learned": {
+        "match": true,
+        "decode_tps": 22.44,
+        "prompt_ms": 254.317,
+        "wall_ms": 567.15
+      },
+      "views": {
+        "match": true,
+        "decode_tps": 22.751,
+        "prompt_ms": 255.1855,
+        "wall_ms": 563.838
+      }
+    },
+    "3": {
+      "mode-2": {
+        "match": true,
+        "decode_tps": 16.136,
+        "prompt_ms": 380.862,
+        "wall_ms": 815.603
+      },
+      "mode-4": {
+        "match": true,
+        "decode_tps": 16.124,
+        "prompt_ms": 366.7855,
+        "wall_ms": 801.901
+      },
+      "mode-5": {
+        "match": true,
+        "decode_tps": 16.159,
+        "prompt_ms": 353.682,
+        "wall_ms": 787.853
+      },
+      "learned": {
+        "match": true,
+        "decode_tps": 17.809,
+        "prompt_ms": 333.152,
+        "wall_ms": 727.192
+      },
+      "views": {
+        "match": true,
+        "decode_tps": 18.111,
+        "prompt_ms": 331.1805,
+        "wall_ms": 718.707
+      }
+    },
+    "4": {
+      "mode-2": {
+        "match": true,
+        "decode_tps": 13.19,
+        "prompt_ms": 470.8845,
+        "wall_ms": 1002.565
+      },
+      "mode-4": {
+        "match": true,
+        "decode_tps": 13.211,
+        "prompt_ms": 452.182,
+        "wall_ms": 983.084
+      },
+      "mode-5": {
+        "match": true,
+        "decode_tps": 13.419,
+        "prompt_ms": 434.12350000000004,
+        "wall_ms": 956.758
+      },
+      "learned": {
+        "match": true,
+        "decode_tps": 14.524,
+        "prompt_ms": 410.55100000000004,
+        "wall_ms": 893.509
+      },
+      "views": {
+        "match": true,
+        "decode_tps": 14.803,
+        "prompt_ms": 413.26800000000003,
+        "wall_ms": 887.244
+      }
+    }
+  },
+  "probes": {
+    "meter-1": {
+      "match": true,
+      "decode_tps": 13.159,
+      "prompt_ms": 438.40999999999997,
+      "wall_ms": 971.281
+    },
+    "meter-2": {
+      "match": true,
+      "decode_tps": 13.183,
+      "prompt_ms": 437.749,
+      "wall_ms": 969.708
+    },
+    "meter-4": {
+      "match": true,
+      "decode_tps": 13.251,
+      "prompt_ms": 435.46299999999997,
+      "wall_ms": 964.713
+    },
+    "meter-8": {
+      "match": true,
+      "decode_tps": 13.169,
+      "prompt_ms": 441.274,
+      "wall_ms": 973.889
+    },
+    "learned-meter": {
+      "match": true,
+      "decode_tps": 14.534,
+      "prompt_ms": 414.3735,
+      "wall_ms": 897.017
+    },
+    "threads6": {
+      "match": true,
+      "decode_tps": 13.936,
+      "prompt_ms": 473.44849999999997,
+      "wall_ms": 976.804
+    },
+    "flat": {
+      "match": true,
+      "decode_tps": 4.479,
+      "prompt_ms": 2006.0504999999998,
+      "wall_ms": 3570.341
+    },
+    "block": {
+      "match": true,
+      "decode_tps": 14.188,
+      "prompt_ms": 418.39149999999995,
+      "wall_ms": 912.948
+    },
+    "fewer": {
+      "match": true,
+      "decode_tps": 14.62,
+      "prompt_ms": 409.50149999999996,
+      "wall_ms": 889.338
+    },
+    "compiler-o3": {
+      "match": true,
+      "decode_tps": 14.541,
+      "prompt_ms": 409.654,
+      "wall_ms": 892.089
+    },
+    "compiler-lto": {
+      "match": true,
+      "decode_tps": 14.606,
+      "prompt_ms": 408.5985,
+      "wall_ms": 888.97
+    }
+  },
+  "questions": {
+    "questions-2": {
+      "addition": {
+        "answer": "42",
+        "correct": true
+      },
+      "product": {
+        "answer": "91",
+        "correct": true
+      },
+      "change": {
+        "answer": "20",
+        "correct": true
+      },
+      "code": {
+        "answer": "32",
+        "correct": true
+      }
+    },
+    "questions-5": {
+      "addition": {
+        "answer": "42",
+        "correct": true
+      },
+      "product": {
+        "answer": "91",
+        "correct": true
+      },
+      "change": {
+        "answer": "20",
+        "correct": true
+      },
+      "code": {
+        "answer": "32",
+        "correct": true
+      }
+    },
+    "learned-questions": {
+      "addition": {
+        "answer": "42",
+        "correct": true
+      },
+      "product": {
+        "answer": "91",
+        "correct": true
+      },
+      "change": {
+        "answer": "20",
+        "correct": true
+      },
+      "code": {
+        "answer": "32",
+        "correct": true
+      }
+    },
+    "views-questions": {
+      "addition": {
+        "answer": "42",
+        "correct": true
+      },
+      "product": {
+        "answer": "91",
+        "correct": true
+      },
+      "change": {
+        "answer": "20",
+        "correct": true
+      },
+      "code": {
+        "answer": "32",
+        "correct": true
+      }
+    }
+  },
+  "screen": {
+    "screen-hvx": {
+      "correct": 12,
+      "median_ms": 866.0,
+      "answers": {
+        "addition": "42",
+        "product": "91",
+        "change": "20",
+        "code": "32",
+        "slice": "snap",
+        "sort": "[2, 5, 8]",
+        "lookup": "blue",
+        "extract": "19",
+        "missing": "no",
+        "format": "{\"count\": 3}",
+        "copy": "ZX-482",
+        "case": "RIVER"
+      }
+    },
+    "screen-views-hvx": {
+      "correct": 12,
+      "median_ms": 811.75,
+      "answers": {
+        "addition": "42",
+        "product": "91",
+        "change": "20",
+        "code": "32",
+        "slice": "snap",
+        "sort": "[2, 5, 8]",
+        "lookup": "blue",
+        "extract": "19",
+        "missing": "no",
+        "format": "{\"count\": 3}",
+        "copy": "ZX-482",
+        "case": "RIVER"
+      }
+    },
+    "screen-views-auto": {
+      "correct": 12,
+      "median_ms": 789.0,
+      "answers": {
+        "addition": "42",
+        "product": "91",
+        "change": "20",
+        "code": "32",
+        "slice": "snap",
+        "sort": "[2, 5, 8]",
+        "lookup": "blue",
+        "extract": "19",
+        "missing": "no",
+        "format": "{\"count\": 3}",
+        "copy": "ZX-482",
+        "case": "RIVER"
+      }
+    }
+  },
+  "model_sha256": "7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3",
+  "rpc_sha256": "e515aa95a476079b767115a4f8ba5367f5e5bafcd58ee927f661e724e175ca6a"
+}
