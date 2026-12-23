@@ -1,5 +1,7 @@
 # Nemotron Labs Dory 2.0 4B on Snapdragon X2
 
+[![Dory loops through 24 shared layers up to four times. The Snapdragon X2 build shrinks from 8.24 GB to 2.52 GB. Next up is a Hexagon kernel for the 64 × 32 recurrent state.](social/dory-snapdragon-x2.png)](social/dory-snapdragon-x2.png)
+
 Can a smaller GGUF preserve Dory's reasoning gains as the same block of layers runs one to four times? This independent project will test that question on an ASUS Zenbook A16 with Snapdragon X2 Elite Extreme and 48 GB of shared memory running ARM64 Linux.
 
 [GGUF release page](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) · [NVIDIA base model](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16)
