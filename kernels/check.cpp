@@ -23,7 +23,7 @@ struct Carry {
 
 static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int width = 64,
                  bool staged = false, unsigned seed = 0, float amplitude = 1, Carry *carry = nullptr,
-                 const char *group = nullptr, int seqs = 1, bool copy = false, int slots = 1, bool last_only = false) {
+                 const char *group = nullptr, int seqs = 1, bool copy = false, int slots = 1, bool last_only = false, double tolerance = 1e-4) {
     auto ctx = ggml_init({2 << 20, nullptr, true});
     check(ctx, "ggml init");
     const auto type = GGML_TYPE_F32;
@@ -187,7 +187,7 @@ static void test(ggml_backend_t htp, int heads, int tokens, bool zero_state, int
         ggml_backend_buffer_free(buf);
     }
     ggml_free(ctx);
-    check(output_error < 1e-4 && state_error < 1e-4, "accuracy threshold exceeded");
+    check(output_error < tolerance && state_error < tolerance, "accuracy threshold exceeded");
 }
 
 static void stress(ggml_backend_t htp) {
@@ -219,6 +219,16 @@ int main(int argc, char **argv) {
     try {
         if (argc == 2 && !std::strcmp(argv[1], "--stress")) {
             stress(htp);
+        } else if (argc == 2 && !std::strcmp(argv[1], "--hmx")) {
+            puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
+            // HMX rounds intermediate tile products to FP16. Track drift separately.
+            for (int heads : {1, 2, 4, 8, 96}) {
+                Carry carry;
+                for (int n : {3, 8, 15, 16, 33, 63, 64, 65, 96, 128, 192})
+                    test(htp, heads, n, true, 64, true, 960000+n, 1, &carry, "rounding", 1, true, 1, false, 0.01);
+            }
+            for (int n : {8, 64, 65, 128})
+                test(htp, 4, n, false, 64, false, 970000+n, 1, nullptr, "direct", 1, false, 1, false, 0.01);
         } else if (argc == 2 && !std::strcmp(argv[1], "--last")) {
             puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             for (bool marked : {false, true}) {
@@ -281,7 +291,7 @@ int main(int argc, char **argv) {
             for (int n : {1, 3, 15, 16, 17, 33, 48, 99})
                 test(htp, 96, n, false, 64, true, 500100 + n, 1, nullptr, "rounding");
         } else {
-            check(argc == 1, "usage: check [--last|--prefill|--decode|--stress|--extended|--compact|--sync|--snapshots]");
+            check(argc == 1, "usage: check [--hmx|--last|--prefill|--decode|--stress|--extended|--compact|--sync|--snapshots]");
             puts("heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             test(htp, 1, 1, false, 128);
             test(htp, 97, 1, false);

@@ -12,7 +12,13 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--features", action="store_true")
 parser.add_argument("--decode-features", action="store_true")
 parser.add_argument("--glu", action="store_true")
+parser.add_argument("--learned", action="store_true")
+parser.add_argument("--views", action="store_true")
 args = parser.parse_args()
+if args.views:
+    args.learned = True
+if args.learned:
+    args.glu = True
 if args.glu:
     args.decode_features = True
 if args.decode_features:
@@ -22,6 +28,10 @@ if args.decode_features:
     out = root / ".local/v04/decode-features"
 if args.glu:
     out = root / ".local/v04/glu"
+if args.learned:
+    out = root / ".local/v05/learned"
+if args.views:
+    out = root / ".local/v05/views"
 dest = out / "src/models/dory2.cpp"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_bytes(src.read_bytes())
@@ -32,6 +42,10 @@ if args.decode_features:
     patches.append("decode-features")
 if args.glu:
     patches.append("glu-model")
+if args.learned:
+    patches.append("learned")
+if args.views:
+    patches.append("views")
 for patch in patches:
     subprocess.run(["git", "apply", "--no-index", str(root / "kernels" / (patch + ".patch"))],
                    cwd=out, check=True)

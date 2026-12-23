@@ -1,0 +1,46 @@
+--- a/src/models/dory2.cpp
++++ b/src/models/dory2.cpp
+@@ -316,6 +316,9 @@
+     conv = ggml_silu(ctx0, ggml_ssm_conv(ctx0, conv, l.ssm_conv1d));
+ 
+     const auto section = [&](int64_t dim, int64_t count, int64_t offset) {
++        if (nt == 1 && ns == 1) {
++            return ggml_view_1d(ctx0, conv, dim*count, offset*ggml_element_size(conv));
++        }
+         return ggml_cont(ctx0, ggml_view_4d(ctx0, conv, dim, count, nt, ns,
+                 dim*ggml_element_size(conv), conv->nb[1], conv->nb[2], offset*ggml_element_size(conv)));
+     };
+@@ -324,13 +327,21 @@
+     q = ggml_reshape_4d(ctx0, section(kd, 1, m*(vd + kd)), sk, hk, nt, ns);
+     k = build_gdn_l2_norm(ctx0, k, 1e-6f);
+     q = build_gdn_l2_norm(ctx0, q, 1e-6f);
+-    q = ggml_reshape_4d(ctx0, q, kd, 1, nt, ns);
+-    q = ggml_reshape_4d(ctx0, ggml_repeat_4d(ctx0, q, kd, m, nt, ns), sk, hk, m*nt, ns);
++    // For one decode token the query is identical at all three GDP steps.
++    // Broadcast both the head group and step dimensions in one operation.
++    const bool decode = nt == 1 && ns == 1;
++    if (decode) {
++        q = ggml_reshape_4d(ctx0, q, sk, 1, hk, 1);
++        q = ggml_reshape_4d(ctx0, ggml_repeat_4d(ctx0, q, sk, hv/hk, hk, m), sk, hv, m, 1);
++    } else {
++        q = ggml_reshape_4d(ctx0, q, kd, 1, nt, ns);
++        q = ggml_reshape_4d(ctx0, ggml_repeat_4d(ctx0, q, kd, m, nt, ns), sk, hk, m*nt, ns);
++    }
+     const auto repeat_heads = [&](ggml_tensor * x) {
+         x = ggml_reshape_4d(ctx0, x, sk, 1, hk, m*nt*ns);
+         return ggml_reshape_4d(ctx0, ggml_repeat_4d(ctx0, x, sk, hv/hk, hk, m*nt*ns), sk, hv, m*nt, ns);
+     };
+-    q = repeat_heads(q);
++    if (!decode) q = repeat_heads(q);
+     k = repeat_heads(k);
+ 
+     auto * a = ggml_add(ctx0, build_lora_mm(l.ssm_alpha, cur), l.ssm_dt);
+@@ -352,7 +363,7 @@
+     const size_t offset = inp->mctx->get_head()*hparams.n_embd_s()*ggml_element_size(state_all);
+     auto * dst = ggml_view_2d(ctx0, state_all, hparams.n_embd_s(), ns, state_all->nb[1], offset);
+     ggml_build_forward_expand(gf, ggml_cpy(ctx0, state, dst));
+-    out = ggml_cont_2d(ctx0, out, vd, n_tokens);
++    out = decode ? ggml_view_1d(ctx0, out, vd, 0) : ggml_cont_2d(ctx0, out, vd, n_tokens);
+     out = ggml_swiglu_split(ctx0, ggml_reshape_3d(ctx0, z, vd/hk, hk, n_tokens),
+                                   ggml_reshape_3d(ctx0, out, vd/hk, hk, n_tokens));
+     out = ggml_rms_norm(ctx0, out, hparams.f_norm_rms_eps);
