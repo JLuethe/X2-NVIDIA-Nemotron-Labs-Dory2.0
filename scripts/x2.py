@@ -32,6 +32,8 @@ cache = os.getenv('DORY_CACHE', 'per_loop')
 if cache not in ('per_loop', 'last_loop'):
     parser.error('Unknown DORY_CACHE')
 env = os.environ.copy()
+if args.device == 'cpu':
+    env.pop('GGML_BACKEND_PATH', None)
 params = ['--device', 'none', '-ngl', '0']
 htp = ROOT / '.local' / os.getenv('HTP_BUILD', 'hexagon')
 rect = args.device == 'htp' and htp.name.startswith('rect')
@@ -81,7 +83,11 @@ if not args.low_memory and os.getenv('DORY_UBATCH'):
     cmd.extend(['-ub', str(int(os.environ['DORY_UBATCH']))])
 if args.serve is not None:
     if args.device == 'htp':
-        devices = sp.check_output([str(SERVER), '--list-devices'], env=env, stderr=sp.STDOUT, text=True)
+        probe = sp.run([str(SERVER), '--list-devices'], env=env, stdout=sp.PIPE,
+                       stderr=sp.STDOUT, text=True, timeout=15)
+        devices = probe.stdout
+        if probe.returncode:
+            raise SystemExit(devices[-2000:] + '\nHTP0 probe failed')
         if 'HTP0:' not in devices:
             raise SystemExit('HTP0 unavailable')
     cmd[cmd.index('-lv') + 1] = '3'
@@ -105,9 +111,11 @@ if args.device == 'htp':
                   fastrpc=sha(rpc / 'libcdsprpc.so'))
 if rect:
     result.update(ggml_base=sha(base_lib), patch=sha(Path('kernels/hexagon-64x32.patch')))
-    if htp.name.endswith('-dma') or htp.name in ('rect-decode', 'rect-overlap'):
+    if htp.name.endswith('-dma') or htp.name in ('rect-decode', 'rect-overlap', 'rect-prefill'):
         result.update(htp_build=htp.name, allocator_patch=sha(Path('kernels/msm-prime.patch')))
-    if htp.name == 'rect-decode':
+    if htp.name == 'rect-prefill':
+        result.update(prefill_patch=sha(Path('kernels/prefill.patch')))
+    if htp.name in ('rect-decode', 'rect-prefill'):
         result.update(decode_patch=sha(Path('kernels/decode.patch')))
 with log.open('w') as f:
     proc = sp.Popen(cmd, env=env, stdout=f, stderr=sp.STDOUT)

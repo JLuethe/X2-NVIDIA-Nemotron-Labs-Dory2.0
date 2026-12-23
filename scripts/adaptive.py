@@ -1,12 +1,9 @@
 """Route a local conversation across lazy, persistent workers with fixed loop budgets."""
 
 import argparse
-import os
 import tempfile
-from contextlib import ExitStack
-from pathlib import Path
 
-from phase1 import server
+from recover import Workers
 from route import depth
 
 
@@ -18,12 +15,10 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.tokens <= 2048:
         parser.error("tokens must be between 1 and 2048")
-    device = "cpu" if args.cpu else "rect"
     fixed = None
     history = []
-    workers = {}
     print("Use /auto, /1 through /4, /new or /quit. Each used depth stays resident.")
-    with tempfile.TemporaryDirectory(dir=".local") as logs, ExitStack() as stack:
+    with tempfile.TemporaryDirectory(dir=".local") as logs, Workers(logs, cpu=args.cpu, tokens=args.tokens) as workers:
         while True:
             try:
                 question = input("You > ").strip()
@@ -44,18 +39,8 @@ def main():
                 continue
             k = min(args.limit, fixed or depth(question))
             print(f"Dory ({k} loops) > ", end="", flush=True)
-            if k not in workers:
-                workers[k] = stack.enter_context(
-                    server(
-                        device,
-                        k,
-                        build=os.getenv("HTP_BUILD", "rect-eight-dma"),
-                        log_dir=Path(logs),
-                        max_tokens=args.tokens,
-                    )
-                )
             turns = history + [{"role": "user", "content": question}]
-            choice = workers[k](turns)["choices"][0]
+            choice = workers.request(k, turns)
             text = choice["message"]["content"]
             print(text, "[truncated]" if choice["finish_reason"] == "length" else "")
             history = turns + [{"role": "assistant", "content": text}]

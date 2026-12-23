@@ -6,7 +6,7 @@ export DORY_MODEL=.local/v02/mixed/select.gguf THREADS=4 GGML_HEXAGON_GDN_SELECT
 export GGML_HEXAGON_MBUF=128M,256M DORY_UBATCH=64
 for k in "${@:-1}"; do
     variants=(rect-overlap rect-decode)
-    if ((k==2)); then variants=(rect-decode rect-overlap); fi
+    if ((k%2==0)); then variants=(rect-decode rect-overlap); fi
     for build in "${variants[@]}"; do
         export HTP_BUILD=$build DORY_RESULTS=.local/decode/bench
         mkdir -p "$DORY_RESULTS"

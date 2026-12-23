@@ -12,6 +12,8 @@ Dory can run the same 24 layers one to four times per token. You can change the 
 
 ## Current status
 
+[Recovery and prefill work](results/v03/) includes automatic CPU fallback in both chat modes. If FastRPC cannot create a DSP session, use `./install.sh --cpu --mixed` followed by `./dory --mixed 2 --cpu`. Benchmark commands still fail if the requested device cannot run.
+
 The experimental [single-token decode kernel](results/decode/) pipelines the three recurrent steps per Dory token across 96 heads. The v0.2 runtime remains the default.
 
 [Overnight CPU results](results/overnight/) cover 400 synthetic tasks at each loop count. Four loops solved 233/400. Two loops gave the lowest time per correct answer under a 160% CPU quota. The [Linux MSM memory workaround](HEXAGON.md#fastrpc-allocation-failures) restored full layer offload in [short tests](results/recovery/) at one and four loops.

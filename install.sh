@@ -4,8 +4,10 @@ set -euo pipefail
 cd "$(dirname "$0")"
 if [[ ${DORY_GUARDED:-} != 1 ]]; then exec python3 scripts/cool-run.py bash install.sh "$@"; fi
 [[ $(uname -m) == aarch64 && $(uname -s) == Linux ]] || { echo 'Requires ARM64 Linux' >&2; exit 1; }
+device=htp
+if [[ ${1:-} == --cpu ]]; then device=cpu; shift; fi
 rpc=${FASTRPC_LIB:-../X2-Nemotron-3.5-Decision/.local/fastrpc-x2/src/.libs}
-[[ -r "$rpc/libcdsprpc.so" && -w /dev/fastrpc-cdsp && -w /dev/dri/renderD128 ]] || {
+[[ $device == cpu ]] || [[ -r "$rpc/libcdsprpc.so" && -w /dev/fastrpc-cdsp && -w /dev/dri/renderD128 ]] || {
     echo 'Complete FastRPC and device setup in HEXAGON.md first' >&2; exit 1;
 }
 export JOBS=${JOBS:-2} BUILD_JOBS=1 DSP_CPUS=0-1 THREADS=4
@@ -20,7 +22,7 @@ if [[ ${1:-} == --mixed && $# == 1 ]]; then
     digest=7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3
     name=Dory2.0-4B-X2-Select-Q5-Q6-v0.2.gguf
 elif (( $# )); then
-    echo 'Usage: ./install.sh [--mixed]' >&2
+    echo 'Usage: ./install.sh [--cpu] [--mixed]' >&2
     exit 2
 fi
 if [[ ! -f $file ]]; then
@@ -31,13 +33,18 @@ else
     echo "$digest  $file" | sha256sum -c -
 fi
 [[ -x .local/build/bin/llama-server ]] || bash scripts/build.sh
-[[ -f .local/rect/base/bin/libggml-base.so.1 ]] || bash scripts/build-rect.sh
-if [[ ! -f .local/rect-eight-dma/libggml-hexagon.so || ! -f .local/rect-eight-dma/dsp/libggml-htp-rect-v81.so ]]; then
-    BUILD_ONLY=1 bash scripts/eight.sh
-    bash scripts/build-dma.sh rect-eight
+if [[ $device == htp ]]; then
+    [[ -f .local/rect/base/bin/libggml-base.so.1 ]] || bash scripts/build-rect.sh
+    if [[ ! -f .local/rect-eight-dma/libggml-hexagon.so || ! -f .local/rect-eight-dma/dsp/libggml-htp-rect-v81.so ]]; then
+        BUILD_ONLY=1 bash scripts/eight.sh
+        bash scripts/build-dma.sh rect-eight
+    fi
 fi
-DORY_MODEL=$file HTP_BUILD=rect-eight-dma python3 scripts/x2.py htp --loops 1 --count 1 | tee .local/v02/install.log
+DORY_MODEL=$file HTP_BUILD=rect-eight-dma python3 scripts/x2.py "$device" --loops 1 --count 1 | tee .local/v02/install.log
 grep -q "addition .42. True " .local/v02/install.log
+if [[ $device == cpu ]]; then
+    echo 'CPU check passed. Append --cpu to your chat command.'
+fi
 if [[ $file == */mixed/* ]]; then
     echo 'Ready. Start ./dory --mixed 2 or ./dory --mixed auto'
 else

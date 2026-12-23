@@ -212,6 +212,13 @@ int main(int argc, char **argv) {
     try {
         if (argc == 2 && !std::strcmp(argv[1], "--stress")) {
             stress(htp);
+        } else if (argc == 2 && !std::strcmp(argv[1], "--prefill")) {
+            puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
+            Carry carry;
+            for (int n : {6, 15, 18, 30, 33, 48, 51, 96, 192, 3})
+                test(htp, 96, n, true, 64, true, 906000 + n, 1, &carry, "rounding", 1, true);
+            for (int n : {16, 17, 32})
+                test(htp, 96, n, true, 64, true, 907000 + n, 1, nullptr, "rounding", 1, true);
         } else if (argc == 2 && !std::strcmp(argv[1], "--decode")) {
             puts("group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             for (bool staged : {false, true}) {
@@ -260,7 +267,7 @@ int main(int argc, char **argv) {
             for (int n : {1, 3, 15, 16, 17, 33, 48, 99})
                 test(htp, 96, n, false, 64, true, 500100 + n, 1, nullptr, "rounding");
         } else {
-            check(argc == 1, "usage: check [--decode|--stress|--extended|--compact|--sync|--snapshots]");
+            check(argc == 1, "usage: check [--prefill|--decode|--stress|--extended|--compact|--sync|--snapshots]");
             puts("heads,tokens,inputs,initial_state,max_output_error,max_state_error");
             test(htp, 1, 1, false, 128);
             test(htp, 97, 1, false);

@@ -1,0 +1,105 @@
+--- a/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ b/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -1569,22 +1569,12 @@
+     ctx->store_out(out, scratch + 6, 32);
+ }
+ 
+-static void gdn_step_64x32_eight(
+-    const struct htp_gdn_context * ctx, float * restrict state, void * restrict out,
+-    const void * restrict q, const void * restrict k, const void * restrict v,
+-    const float * restrict g, const float * restrict beta, HVX_Vector * restrict scratch,
+-    float scale, uint32_t width, const void * next, bool has_memory
+-) {
+-    (void) width;
+-    (void) next;
+-    (void) has_memory;
+-    HVX_Vector * qv = scratch;
+-    HVX_Vector * kv = scratch + 2;
+-    HVX_Vector * vv = scratch + 4;
+-    float * y = (float *)(scratch + 6);
+-    ctx->load_q(qv, q, 64);
+-    ctx->load_k(kv, k, 64);
+-    ctx->load_v(vv, v, 32);
++// Combine the two four-lane reductions before scaling. Assemble the
++// four groups in registers, preserving the order of the FP32 sums.
++static inline HVX_Vector gdn_rows_64x32(float * state, const HVX_Vector * qv,
++        const HVX_Vector * kv, const HVX_Vector * vv, const float * g,
++        const float * beta, float scale) {
++    HVX_Vector y = Q6_V_vzero();
+     const HVX_Vector decay = gdn_vec_exp_f32(hvx_vec_splat_f32(*g));
+     const HVX_Vector gain = hvx_vec_splat_f32(*beta);
+     const HVX_Vector norm = hvx_vec_splat_f32(scale);
+@@ -1599,12 +1589,46 @@
+         const HVX_Vector upper = gdn_scale_add_dot4_f32(
+             r+256, r+320, r+384, r+448, decay, kv,
+             Q6_V_vror_VR(delta, 4 * sizeof(float)), qv, 64);
+-        hvx_vec_store_u(y+j+4, 4 * sizeof(float), hvx_vec_mul_f32_f32(upper, norm));
+-        hvx_vec_store_u(y+j, 4 * sizeof(float), hvx_vec_mul_f32_f32(attention, norm));
++        const HVX_Vector group = Q6_V_vmux_QVV(Q6_Q_vsetq2_R(16), attention, Q6_V_vror_VR(upper, 112));
++        y = Q6_V_valign_VVR(group, y, 32);
+     }
++    return hvx_vec_mul_f32_f32(y, norm);
++}
++
++static void gdn_step_64x32_eight(
++    const struct htp_gdn_context * ctx, float * restrict state, void * restrict out,
++    const void * restrict q, const void * restrict k, const void * restrict v,
++    const float * restrict g, const float * restrict beta, HVX_Vector * restrict scratch,
++    float scale, uint32_t width, const void * next, bool has_memory
++) {
++    (void) width;
++    (void) next;
++    (void) has_memory;
++    HVX_Vector * qv = scratch;
++    HVX_Vector * kv = scratch + 2;
++    HVX_Vector * vv = scratch + 4;
++    ctx->load_q(qv, q, 64);
++    ctx->load_k(kv, k, 64);
++    ctx->load_v(vv, v, 32);
++    scratch[6] = gdn_rows_64x32(state, qv, kv, vv, g, beta, scale);
+     ctx->store_out(out, scratch + 6, 32);
+ }
+ 
++// A tile can split a three-step token. Keep each head's state in VTCM
++// and process exactly the available steps, including the final short tile.
++static void gdn_prefill_64x32(float * state, uint8_t * out, const uint8_t * q,
++        const uint8_t * k, const uint8_t * v, const float * g, const float * beta,
++        HVX_Vector * tmp, float scale, unsigned count, bool half_out) {
++    for (unsigned t = 0; t < count; ++t) {
++        gdn_load_vec_f16_to_f32(tmp, q + t * 128, 64);
++        gdn_load_vec_f16_to_f32(tmp + 2, k + t * 128, 64);
++        gdn_load_vec_f16_to_f32(tmp + 4, v + t * 64, 32);
++        tmp[6] = gdn_rows_64x32(state, tmp, tmp + 2, tmp + 4, g + t, beta + t, scale);
++        if (half_out) gdn_store_vec_f16(out + t * 64, tmp + 6, 32);
++        else gdn_store_vec_f32(out + t * 128, tmp + 6, 32);
++    }
++}
++
+ // One Dory token expands to three consecutive GDP steps per head. Reuse
+ // the prompt reservation, but buffer two independent heads instead of tiles.
+ struct gdn_decode_head {
+@@ -1741,6 +1765,10 @@
+ 
+     struct htp_thread_trace * tr = th->trace;
+     const gdn_step_fn_t step_fn  = gctx->step_fn;
++    const bool prompt64 = S_k == 64 && S_v == 32 && H == 96 && n_seqs == 1 &&
++        n_tokens > 3 && n_tokens % 3 == 0 && K == 1 && !replay && !kparams->kda &&
++        kparams->rect_rows == 8 && dst_cache && (dst->type == HTP_TYPE_F16 || dst->type == HTP_TYPE_F32) &&
++        q->type == HTP_TYPE_F16 && k->type == HTP_TYPE_F16 && v->type == HTP_TYPE_F16;
+     const uint32_t n_tiles       = (n_tokens + HTP_GDN_TOKEN_TILE - 1) / HTP_GDN_TOKEN_TILE;
+ 
+     for (uint32_t ir = gctx->row_start + ith; ir < row_end; ir += nth) {
+@@ -1829,7 +1857,12 @@
+             uint8_t *       o_curr = o_spad[curr_buf];
+ 
+             htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_COMP, (uint16_t) ir);
+-            for (uint32_t t_local = 0; t_local < tile_tokens; ++t_local) {
++            if (prompt64) {
++                htp_trace_event_start(tr, HTP_TRACE_EVT_HVX_GDN_PREP, (uint16_t)(512 + ir));
++                gdn_prefill_64x32(s_work_curr, o_curr, q_curr, k_curr, v_curr,
++                                  (const float *)g_curr, b_curr, vtcm_scratch, scale, tile_tokens, dst->type == HTP_TYPE_F16);
++                htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_GDN_PREP, (uint16_t)(512 + ir));
++            } else for (uint32_t t_local = 0; t_local < tile_tokens; ++t_local) {
+                 const void * k_next = (t_local + 1 < tile_tokens) ? (k_curr + (t_local + 1) * k_row_bytes) : NULL;
+                 step_fn(gctx, s_work_curr,
+                         o_curr + t_local * out_row_bytes,

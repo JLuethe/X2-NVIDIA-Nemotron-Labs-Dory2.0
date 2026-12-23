@@ -32,8 +32,34 @@ CASES = [
 ]
 
 
+def read_stream(response):
+    parts = []
+    reason = None
+    for line in response:
+        if not line.startswith(b"data: "):
+            continue
+        data = line[6:].strip()
+        if data == b"[DONE]":
+            if reason is None:
+                break
+            print()
+            return {"choices": [{"message": {"content": "".join(parts)}, "finish_reason": reason}]}
+        chunk = json.loads(data)
+        if "error" in chunk:
+            raise RuntimeError("generation failed")
+        if not chunk["choices"]:
+            continue
+        choice = chunk["choices"][0]
+        text = choice["delta"].get("content") or ""
+        print(text, end="", flush=True)
+        parts.append(text)
+        reason = choice.get("finish_reason") or reason
+    raise ConnectionError("incomplete response")
+
+
 @contextmanager
-def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24):
+def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24,
+           low_memory=False, stream=False, threads="4"):
     if device not in {"cpu", "rect", "fast", "bf16"} or k not in range(1, 5):
         raise ValueError("invalid backend or loop count")
     log_dir.mkdir(exist_ok=True, parents=True)
@@ -43,7 +69,7 @@ def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24)
     env = dict(
         os.environ,
         HTP_BUILD=build or ("fast" if device == "fast" else "rect"),
-        THREADS="4",
+        THREADS=threads,
         DORY_API_KEY=secrets.token_hex(24),
     )
     if device != "bf16":
@@ -56,6 +82,8 @@ def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24)
             "--serve",
             port,
         ]
+        if low_memory:
+            cmd.append("--low-memory")
     else:
         env["LLAMA_API_KEY"] = env["DORY_API_KEY"]
         cmd = [
@@ -99,6 +127,7 @@ def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24)
                     "max_tokens": max_tokens,
                     "cache_prompt": False,
                     "seed": 42,
+                    "stream": stream,
                     **({"logprobs": True, "top_logprobs": 5} if logprobs else {}),
                     "chat_template_kwargs": {"enable_thinking": False},
                 }
@@ -112,7 +141,9 @@ def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24)
                 "Content-Type": "application/json",
             },
         )
-        with urlopen(req, timeout=120) as response:
+        with urlopen(req, timeout=3 if messages is None else 180) as response:
+            if stream and messages is not None:
+                return read_stream(response)
             return json.load(response)
 
     with (log_dir / f"{device}-{k}.log").open("w") as log:
@@ -125,7 +156,7 @@ def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24)
                 try:
                     if call("/health")["status"] == "ok":
                         break
-                except URLError:
+                except (URLError, TimeoutError):
                     pass
                 time.sleep(0.25)
             yield lambda turns: call("/v1/chat/completions", turns)
