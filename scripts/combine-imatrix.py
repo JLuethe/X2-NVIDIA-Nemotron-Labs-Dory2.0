@@ -1,5 +1,6 @@
 """Equal loop-budget weighting of dense, per-input-channel imatrices."""
 
+import os
 import hashlib
 import json
 import re
@@ -9,7 +10,7 @@ from pathlib import Path
 import gguf
 import numpy as np
 
-root = Path(".local/study")
+root = Path(os.environ.get("DORY_IMATRIX_DIR", ".local/study"))
 paths = [root / f"im-{k}.gguf" for k in range(1, 5)]
 
 
@@ -69,7 +70,11 @@ if sys.argv[1:] == ["--baseline"]:
     rows = {key: int(x.item()) for key, x in first.items() if key.endswith(".counts")}
     if (
         len(rows) != 308
-        or set(rows.values()) != {384}
+        or (
+            set(rows.values()) != {384}
+            if "DORY_IMATRIX_DIR" not in os.environ
+            else len(set(rows.values())) != 1 or min(rows.values()) <= 384
+        )
         or any(key.removesuffix(".counts") + ".in_sum2" not in first for key in rows)
     ):
         raise ValueError("unexpected pilot coverage")

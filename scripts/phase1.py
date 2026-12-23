@@ -33,7 +33,7 @@ CASES = [
 
 
 @contextmanager
-def server(device, k, *, log_dir=OUT):
+def server(device, k, *, log_dir=OUT, build=None, logprobs=False):
     if device not in {"cpu", "rect", "fast", "bf16"} or k not in range(1, 5):
         raise ValueError("invalid backend or loop count")
     log_dir.mkdir(exist_ok=True, parents=True)
@@ -42,7 +42,7 @@ def server(device, k, *, log_dir=OUT):
         port = str(sock.getsockname()[1])
     env = dict(
         os.environ,
-        HTP_BUILD="fast" if device == "fast" else "rect",
+        HTP_BUILD=build or ("fast" if device == "fast" else "rect"),
         THREADS="4",
         DORY_API_KEY=secrets.token_hex(24),
     )
@@ -99,6 +99,7 @@ def server(device, k, *, log_dir=OUT):
                     "max_tokens": 24,
                     "cache_prompt": False,
                     "seed": 42,
+                    **({"logprobs": True, "top_logprobs": 5} if logprobs else {}),
                     "chat_template_kwargs": {"enable_thinking": False},
                 }
             ).encode()

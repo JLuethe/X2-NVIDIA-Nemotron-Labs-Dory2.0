@@ -8,5 +8,7 @@ export LD_LIBRARY_PATH="$PWD/.local/rect/base/bin:$PWD/.local/build/bin:$dir/dsp
 export ADSP_LIBRARY_PATH=$dir/dsp
 export GGML_BACKEND_PATH="$dir/libggml-hexagon.so"
 export GGML_NO_BACKTRACE=1
-c++ -O2 -std=c++17 kernels/check.cpp -I.local/llama.cpp/ggml/include -L"$PWD/.local/rect/base/bin" -L.local/build/bin -lggml -lggml-base -o "$dir/check"
+if [[ ${CHECK_REUSE:-0} != 1 ]]; then
+    c++ -O2 -std=c++17 kernels/check.cpp -I.local/llama.cpp/ggml/include -L"$PWD/.local/rect/base/bin" -L.local/build/bin -lggml -lggml-base -o "$dir/check"
+fi
 "$dir/check" "$@"

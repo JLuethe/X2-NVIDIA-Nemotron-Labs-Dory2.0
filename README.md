@@ -8,7 +8,7 @@ Dory can run the same 24 layers one to four times per token. You can change the 
 
 ## Current status
 
-[Overnight CPU results](results/overnight/) cover 400 synthetic tasks at each loop count. Four loops solved 233/400. Two loops gave the lowest time per correct answer under a 160% CPU quota. Full-model NPU evaluation remains blocked by FastRPC allocation failures.
+[Overnight CPU results](results/overnight/) cover 400 synthetic tasks at each loop count. Four loops solved 233/400. Two loops gave the lowest time per correct answer under a 160% CPU quota. The [Linux MSM memory workaround](HEXAGON.md#fastrpc-allocation-failures) restored full layer offload in [short tests](results/recovery/) at one and four loops.
 
 The [2.52 GB mixed-precision GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) is public. The [64 × 32 Hexagon kernel](kernels/) shown as “Next up” in the illustration now runs on the Zenbook. It is opt-in and uses the same weights.
 
@@ -78,4 +78,4 @@ Our original code and documentation use the [MIT License](LICENSE). NVIDIA’s w
 
 The [roadmap](ROADMAP.md) links each completed task to evidence. The [calibration pilot](calibration/) tests how often shared weights are observed at each loop count. The [four versus eight row experiment](results/phase2/#four-and-eight-rows-per-update) and [frozen evaluation](evaluation/) have separate correctness checks.
 
-Recent full-model retries encountered FastRPC allocation failures on the test laptop. Earlier on-device measurements remain specific to their recorded builds. The experimental [compact layout](results/compact/) has passed direct operator checks. Use the preview as the control until the candidate passes full-model testing.
+If the original allocator fails, use the opt-in `rect-dma` build or the partial offload option. Earlier on-device measurements remain specific to their recorded builds. The experimental [compact layout](results/compact/) has passed direct operator checks. Use the preview as the control until the candidate passes full-model testing.

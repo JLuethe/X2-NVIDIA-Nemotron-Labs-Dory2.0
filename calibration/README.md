@@ -21,3 +21,17 @@ bash scripts/kl.sh
 Local artifacts stay under `.local/study/`. The KL probe uses a separate development passage, one 32-token chunk and one loop. The saved logits include the exact input token IDs. The preliminary tensor screen samples up to 64 evenly spaced rows per tensor and measures relative reconstruction error. Model-level sensitivity still requires controlled perturbations. No new GGUF is approved for release by this recipe alone.
 
 The combiner checks that collected tensors in physical blocks 14–37 have observation counts proportional to 1, 2, 3 and 4. Counts must remain constant elsewhere. It stops on missing visits, mismatched tensor sets or nonfinite statistics. Run `.local/bench-env/bin/python scripts/test-combine.py` to exercise the rule with small synthetic inputs. Passing that test alone does not validate the Dory matrices.
+
+## Expanded corpus
+
+The [extension](extension.txt) adds original dialogue, unit conversions, Python, SQL, data interpretation, multilingual text and troubleshooting. The two files together contain 1,007 whitespace-separated words. Keep the original pilot reproducible. The following optional, slow collection uses all complete 128-token chunks in a separate directory keyed by the corpus hash.
+
+```bash
+bash scripts/calibrate.sh --expanded
+export DORY_IMATRIX_DIR=.local/study/expanded-$(cat calibration/{corpus,extension}.txt | sha256sum | cut -c1-16)
+.local/bench-env/bin/python scripts/combine-imatrix.py --baseline
+.local/bench-env/bin/python scripts/combine-imatrix.py
+unset DORY_IMATRIX_DIR
+```
+
+The [short comparison](../results/recovery/) uses the existing pilot matrices. Accuracy on the expanded corpus is unmeasured.

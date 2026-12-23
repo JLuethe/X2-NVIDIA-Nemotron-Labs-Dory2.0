@@ -1,5 +1,6 @@
 """Reject partial or mismatched row-width experiments before comparing times."""
 
+import sys
 import csv
 import json
 import math
@@ -7,12 +8,12 @@ import re
 from pathlib import Path
 from statistics import median
 
-root = Path(".local/study/eight")
+root = Path(sys.argv[1] if len(sys.argv) > 1 else ".local/study/eight")
 samples = {}
 for mode in (1, 2):
     for label, n in [
         ("snapshots", 14),
-        ("stress", 1915),
+        *([] if root.name == "eight-quick" else [("stress", 1915)]),
         ("seq", 24),
         ("extra", 10),
     ] + [(f"check-{mode}-{i}", 10) for i in range(1, 7)]:

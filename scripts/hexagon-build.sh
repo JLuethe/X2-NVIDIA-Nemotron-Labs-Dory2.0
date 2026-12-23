@@ -6,12 +6,9 @@ out=$base/${HTP_BUILD:-hexagon}
 mkdir -p "$out"
 src=${GGML_SRC:-$base/llama.cpp/ggml}
 image=ghcr.io/snapdragon-toolchain/arm64-linux:v0.8
-limits=()
-if [[ -n ${DSP_CPUS:-} ]]; then
-    limits+=(--cpuset-cpus "$DSP_CPUS")
-fi
-podman run --rm "${limits[@]}" -e BUILD_JOBS="${BUILD_JOBS:-6}" -e LTO="${LTO:-1}" --network none --platform linux/amd64 \
+podman run --rm -e DSP_CPUS="${DSP_CPUS:-}" -e BUILD_JOBS="${BUILD_JOBS:-6}" -e LTO="${LTO:-1}" --network none --platform linux/amd64 \
     -v "$src:/src/ggml:ro" -v "$out:/out" "$image" bash -ec '
+    if [[ -n "$DSP_CPUS" ]]; then taskset -pc "$DSP_CPUS" "$$"; fi
     src=/src/ggml/src/ggml-hexagon/htp
     cp -r "$HEXAGON_SDK_ROOT/incs" /out/
     cp "$src/cmake-toolchain.cmake" /out/toolchain.cmake

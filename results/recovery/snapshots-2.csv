@@ -1,0 +1,15 @@
+group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error
+slots4,800004,1,96,4,direct,random,2.48010722e-08,1.92626079e-07
+restore,801004,1,96,3,direct,carried,1.53717109e-08,1.41338104e-07
+slots4,800015,1,96,15,direct,random,3.20192609e-08,3.18290299e-07
+restore,801015,1,96,3,direct,carried,2.76960718e-08,3.08979119e-07
+slots4,800016,1,96,16,direct,random,2.87913113e-08,2.77969012e-07
+restore,801016,1,96,3,direct,carried,2.33941209e-08,2.19247138e-07
+slots4,800017,1,96,17,direct,random,4.86041016e-08,5.57309204e-07
+restore,801017,1,96,3,direct,carried,3.47613441e-08,3.28829618e-07
+slots4,800033,1,96,33,direct,random,7.13414023e-08,4.3919271e-07
+restore,801033,1,96,3,direct,carried,2.29907642e-08,3.36782868e-07
+slots4,800048,1,96,48,direct,random,4.20626859e-08,3.43941781e-07
+restore,801048,1,96,3,direct,carried,2.47508561e-08,3.04320733e-07
+slots4,800099,1,96,99,direct,random,3.14140521e-08,2.63383303e-07
+restore,801099,1,96,3,direct,carried,2.02745523e-08,2.518545e-07

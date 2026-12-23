@@ -44,7 +44,7 @@ In the pinned `src/models/dory2.cpp` at lines 315–329, the model selects only 
 
 ## Four and eight rows per update
 
-The [eight-row patch](../../kernels/eight.patch) is an unverified experiment on top of the compact layout. It uses the existing eight-way dot product for predictions and two four-way updates for the new state and output. Both modes share one binary. No change to the default build is proposed.
+The [eight-row patch](../../kernels/eight.patch) has [short device results](../recovery/) for an experiment on top of the compact layout. It uses the existing eight-way dot product for predictions and two four-way updates for the new state and output. Both modes share one binary. No change to the default build is proposed.
 
 Run `bash scripts/eight.sh` after the reference build. It restricts DSP compilation to one job, runs the numerical checks in each mode and alternates measurement order over six trials. The [reporter](../../scripts/report-eight.py) checks all expected rows before reporting timing medians. The separate instrumented traces bracket state-input dequeue, input-tile dequeue and final output drain. The drain includes submission of the state write. These intervals include queue management and instrumentation overhead.
 

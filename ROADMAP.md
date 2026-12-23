@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**61 of 80 tasks complete.** [Overnight results](results/overnight/) include 1,600 CPU responses, four calibration matrices and the combined V2 pilot. Full-model Hexagon allocation, the eight-row build and cross-backend comparisons remain open.
+**64 of 80 tasks complete.** [Overnight results](results/overnight/) include 1,600 CPU responses, four calibration matrices and the combined V2 pilot. [Short X2 checks](results/recovery/) cover full offload with MSM PRIME, four-loop drift and the eight-row comparison. Broader cross-backend evaluation remains open.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -27,10 +27,10 @@ Use identical inputs and a single change per comparison. Retain a change only if
 
 - [x] 11. Profile individual kernel execution times by shape and execution stage. [Results](results/phase2/)
 - [x] 12. Measure HVX vector utilization. [Evidence](results/phase2/)
-- [ ] 13. Measure DMA transfer overhead separately from computation.
+- [x] 13. Measure DMA transfer overhead separately from computation. [Evidence](results/recovery/)
 - [ ] 14. Optimize recurrent-state memory alignment.
 - [x] 15. Investigate overlap from double-buffered DMA transfers. [Evidence](results/phase2/)
-- [ ] 16. Compare processing four and eight rows simultaneously.
+- [x] 16. Compare processing four and eight rows simultaneously. [Evidence](results/recovery/)
 - [ ] 17. Optimize vector reduction operations.
 - [x] 18. Reduce intermediate memory allocations. [Evidence](results/compact/)
 - [x] 19. Tune on-chip VTCM allocation. [Evidence](results/compact/)
@@ -47,7 +47,7 @@ Trace actual DSP execution, CPU fallback and synchronization. Compare each new o
 - [x] 25. Implement rectangular state-copy fusion. [Evidence](results/compact/)
 - [x] 26. Investigate direct recurrent-cache writes. [Evidence](results/compact/)
 - [x] 27. Support multiple concurrent sequences and verify isolation. [Evidence](results/compact/)
-- [ ] 28. Investigate rectangular state snapshots and restore behavior.
+- [x] 28. Investigate rectangular state snapshots and restore behavior. [Evidence](results/recovery/)
 - [ ] 29. Profile every remaining CPU fallback on the test workloads.
 - [x] 30. Measure CPU–NPU synchronization overhead. [Evidence](results/overnight/)
 

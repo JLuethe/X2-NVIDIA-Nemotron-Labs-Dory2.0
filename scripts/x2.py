@@ -76,7 +76,7 @@ if args.serve is not None:
 suffix = 'bench' if args.bench else str(args.count)
 name = f'{args.device}-k{args.loops}-{suffix}'
 if rect:
-    name = 'rect-' + name
+    name = htp.name + '-' + name
 if args.low_memory:
     name += '-hybrid'
 log = Path(os.getenv('DORY_LOG', f'.local/{name}.log'))
@@ -88,6 +88,8 @@ if args.device == 'htp':
                   fastrpc=sha(rpc / 'libcdsprpc.so'))
 if rect:
     result.update(ggml_base=sha(base_lib), patch=sha(Path('kernels/hexagon-64x32.patch')))
+    if htp.name.endswith('-dma'):
+        result.update(htp_build=htp.name, allocator_patch=sha(Path('kernels/msm-prime.patch')))
 with log.open('w') as f:
     proc = sp.Popen(cmd, env=env, stdout=f, stderr=sp.STDOUT)
     try:

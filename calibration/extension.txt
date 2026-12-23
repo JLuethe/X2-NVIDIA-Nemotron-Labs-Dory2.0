@@ -1,0 +1,44 @@
+A museum labels a box of loose photographs before scanning them. The number on each sleeve follows the physical order in the box. A second field records the estimated date of the photograph, and a third records the date of the scan. Sorting the digital catalog by date should not change the order of the physical collection. If a year is uncertain, the catalog keeps the original handwritten note alongside the estimate.
+
+Visitor: Is the ferry running this afternoon?
+Agent: The eastbound ferry leaves at 14:10 and comes back at 16:35. Bicycles need a reservation in both directions.
+Visitor: I have a folding bicycle. Does that count?
+Agent: Fold it and carry it in a bag and it travels as luggage. Otherwise, reserve a bicycle space. The last bus leaves the pier twelve minutes after the scheduled return.
+
+Report the total mass of flour in grams. Two bags weigh 1.25 kilograms each and a third contains 375 grams. Convert the kilograms first. Together the sealed bags contain 2,500 grams. Adding the open bag gives 2,875 grams. A recipe requires 450 grams per batch. Six complete batches use 2,700 grams and leave 175 grams. A seventh batch needs another 275 grams.
+
+def group_by_station(records):
+    groups = {}
+    for record in records:
+        key = record["station"].strip().casefold()
+        groups.setdefault(key, []).append(record["reading"])
+    return groups
+
+A missing key raises KeyError. A blank station groups readings under the empty string. If blank stations should be rejected, check the normalized key before appending. Keep readings of zero. They are valid observations. To distinguish missing readings from zero, use an explicit comparison with None.
+
+SELECT team, COUNT(*) AS attempts,
+       SUM(CASE WHEN outcome = 'ok' THEN 1 ELSE 0 END) AS successes
+FROM runs
+WHERE created_at >= '2025-01-01' AND created_at < '2025-02-01'
+GROUP BY team
+ORDER BY successes DESC, team ASC;
+
+The half-open interval includes the entire final day. Define the reporting time zone before comparing timestamps. Repeated requests may share a job identifier. Decide whether retries should count separately before presenting this table to a reader.
+
+{"shipment":"FL-092","units":[{"item":"washer","quantity":36},{"item":"pin","quantity":12}],"fragile":false,"arrival":null}
+The arrival field has no value yet. Do not infer a delivery date from the shipment identifier. The package contains three washers per pin. When the warehouse confirms receipt, record a timestamp and preserve the original quantities for reconciliation.
+
+Une équipe de bénévoles installe un jardin près de la gare. La pluie a rempli les deux citernes pendant la nuit. Avant de commencer, les élèves vérifient le niveau de chaque réservoir et dessinent un plan des plates-bandes. Le sentier central doit rester accessible aux fauteuils roulants.
+
+La biblioteca abre de martes a sábado. Para renovar un préstamo, entra en tu cuenta y elige el título. Si otra persona ya lo ha reservado, devuélvelo antes de la fecha indicada. El buzón exterior permanece abierto incluso cuando el edificio está cerrado.
+
+朝の市場で、店主は野菜の産地を小さな紙に書いた。午後には風が強くなるので、紙を木の板に留めた。買い物を終えた人は、駅まで川沿いの道を歩いた。
+
+A tide gauge records water height every six minutes. One complete day has 240 readings. Two neighboring instruments sometimes differ because their reference points have different elevations. Convert both series to a shared datum before subtracting. Mark gaps in the record. Replacing a missing value with zero could create an artificial low tide.
+
+Technician: The sensor reconnects after a restart, but the first measurement repeats the last value from yesterday.
+Engineer: Compare the timestamp on the measurement with the timestamp on the request. A successful connection can return a cached reading.
+Technician: The timestamps are identical on the first two replies.
+Engineer: Save both replies and check the device sequence number. If the number does not advance, label the reading stale until the next update.
+
+A notebook describes a path through an orchard. Begin at the gate and walk north for eighty meters. Turn east and walk sixty meters to the well. The direct distance from the gate to the well is one hundred meters by the Pythagorean theorem. The path on the ground covers one hundred forty meters. The difference matters when estimating how much hose will reach the well along the fence.

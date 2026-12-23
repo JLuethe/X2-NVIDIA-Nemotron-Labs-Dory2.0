@@ -67,7 +67,17 @@ New test results go to `.local/results/x2/` by default. Use `DORY_RESULTS` to se
 
 ## FastRPC allocation failures
 
-If HTP0 reports `rpcmem_alloc failed` during model loading, try partial offload.
+On Linux X2 with libdrm headers, an accessible MSM render node at `/dev/dri/renderD128` and the existing FastRPC setup, build a separate host plugin. Start with the rectangular build from `bash scripts/build-rect.sh`. The following commands keep its original plugin intact.
+
+```bash
+python3 scripts/cool-run.py bash scripts/build-dma.sh
+HTP_BUILD=rect-dma THREADS=2 python3 scripts/cool-run.py python3 scripts/x2.py htp --loops 1 --bench
+HTP_BUILD=rect-dma THREADS=2 ./chat 4
+```
+
+The [host patch](kernels/msm-prime.patch) allocates buffers of at least 4 MiB as write-combined MSM GEM objects, exports PRIME DMA-BUF descriptors and maps them into the process. Smaller allocations still use rpcmem. FastRPC transports operations to Hexagon. This option checks the driver name and fails if the render node is unavailable. It requires no changes to device permissions. See [on-device checks and limitations](results/recovery/).
+
+If HTP0 reports `rpcmem_alloc failed` and the MSM path is unavailable, try partial offload.
 
 ```bash
 ./chat 2 --low-memory

@@ -1,0 +1,75 @@
+--- a/ggml/src/ggml-hexagon/ggml-hexagon.cpp
++++ b/ggml/src/ggml-hexagon/ggml-hexagon.cpp
+@@ -1,5 +1,10 @@
+ #define _USE_MATH_DEFINES
+ 
++#include <fcntl.h>
++#include <unistd.h>
++#include <sys/ioctl.h>
++#include <sys/mman.h>
++#include <libdrm/msm_drm.h>
+ #include <assert.h>
+ #include <inttypes.h>
+ #include <stdio.h>
+@@ -443,7 +448,49 @@
+ 
+     std::unordered_set<ggml_hexagon_session *> clones;
+ 
++    bool prime = false;
++
++    void allocate_prime(size_t bytes) {
++        int dev = open("/dev/dri/renderD128", O_RDWR | O_CLOEXEC);
++        if (dev < 0) throw std::runtime_error("cannot open MSM render node");
++        char name[16] = {};
++        drm_version version = {};
++        version.name = name;
++        version.name_len = sizeof(name) - 1;
++        if (ioctl(dev, DRM_IOCTL_VERSION, &version) < 0 || strcmp(name, "msm") != 0) {
++            close(dev);
++            throw std::runtime_error("expected MSM render node");
++        }
++        drm_msm_gem_new request = {};
++        request.size = bytes;
++        request.flags = MSM_BO_WC;
++        if (ioctl(dev, DRM_IOCTL_MSM_GEM_NEW, &request) < 0) {
++            close(dev);
++            throw std::runtime_error("MSM GEM allocation failed");
++        }
++        drm_prime_handle handle = {};
++        handle.handle = request.handle;
++        handle.flags = DRM_CLOEXEC | DRM_RDWR;
++        int rc = ioctl(dev, DRM_IOCTL_PRIME_HANDLE_TO_FD, &handle);
++        close(dev);
++        if (rc < 0) throw std::runtime_error("PRIME export failed");
++        fd = handle.fd;
++        void *ptr = ::mmap(nullptr, bytes, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
++        if (ptr == MAP_FAILED) {
++            close(fd);
++            throw std::runtime_error("PRIME mmap failed");
++        }
++        base = static_cast<uint8_t *>(ptr);
++        size = bytes;
++        prime = true;
++        GGML_LOG_INFO("ggml-hex: MSM PRIME shared buffer %zu bytes\n", bytes);
++    }
++
+     ggml_hexagon_rpcmem_block(size_t size) {
++        if (size >= 4 * 1024 * 1024) {
++            allocate_prime(size);
++            return;
++        }
+         base = (uint8_t *) rpcmem_alloc2(RPCMEM_HEAP_ID_SYSTEM, RPCMEM_DEFAULT_FLAGS, size);
+         if (!base) {
+             throw std::runtime_error("ggml-hex: rpcmem_alloc failed");
+@@ -457,6 +504,11 @@
+     }
+ 
+     ~ggml_hexagon_rpcmem_block() {
++        if (prime) {
++            ::munmap(base, size);
++            close(fd);
++            return;
++        }
+         if (base) {
+             rpcmem_free(base);
+         }

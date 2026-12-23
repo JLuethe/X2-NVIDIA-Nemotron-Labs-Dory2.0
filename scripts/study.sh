@@ -2,6 +2,7 @@
 # Run sequentially in a CPU-limited user unit. Each matrix probe can resume.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+if [[ ${DORY_GUARDED:-} != 1 ]]; then exec python scripts/cool-run.py bash scripts/study.sh "$@"; fi
 mkdir -p .local/study
 ulimit -c 0
 export OPENBLAS_NUM_THREADS=1 OMP_WAIT_POLICY=PASSIVE
