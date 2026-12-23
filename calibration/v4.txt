@@ -1,0 +1,47 @@
+Math workshop
+A ferry makes five trips with 26 passengers each. Seven passengers on the last trip travel free. How many paid fares are there?
+Five trips carry 130 passengers. Subtract seven free rides to get 123 paid fares.
+A square garden has perimeter 52 m. A path 1 m wide runs around the inside. The central plot has side 11 m and area 121 square metres.
+A queue doubles every hour. If it holds 96 requests at noon, it held 24 at ten in the morning. Explain each division.
+A bag contains four amber beads and six jade beads. Drawing without replacement changes the second denominator from ten to nine.
+
+Programming
+User: Write a Python generator for adjacent differences.
+Assistant:
+def differences(values):
+    it = iter(values)
+    try:
+        previous = next(it)
+    except StopIteration:
+        return
+    for current in it:
+        yield current - previous
+        previous = current
+User: What happens for a single element?
+Assistant: The iterator is exhausted before the loop, so the generator yields nothing.
+User: Translate this operation into C++ for integer samples.
+Assistant:
+std::vector<long long> diff(const std::vector<int>& values) {
+    std::vector<long long> result;
+    for (size_t i = 1; i < values.size(); ++i) {
+        result.push_back(static_cast<long long>(values[i]) - values[i - 1]);
+    }
+    return result;
+}
+Debugging exercise
+A log parser silently drops the last line because it always calls lines.pop(). A trailing newline is optional. Use text.splitlines() and test empty input, a single unterminated line and several lines with a final newline.
+Repair the mutable default argument in def append_item(item, items=[]). Use None as the default and construct a fresh list only when the caller supplies None.
+
+Structured output
+Extract a machine-readable maintenance record. Pump B was inspected at 09:15 UTC. No leak was found. Its next inspection date is unknown.
+{"unit":"B","time":"09:15Z","leak":false,"next_inspection":null}
+Transform the ordered names Elm, Rowan and Pine into objects with one-based positions.
+[{"name":"Elm","position":1},{"name":"Rowan","position":2},{"name":"Pine","position":3}]
+
+Document review
+The western branch library will replace its roof between April and June. During the work, the reading room closes on Tuesday mornings. The book return remains open at all times. A mobile collection will visit the park twice a week, except on public holidays. The east branch keeps its regular schedule throughout the renovation. Library cards issued by either branch work at both locations.
+A later notice changes the Tuesday closure to Wednesday afternoons starting in May. No change was announced for the book return or the mobile collection. The notice supersedes the earlier schedule only for the western reading room.
+User: Can I return a book on a Tuesday morning in April?
+Assistant: Yes. The book return remains open even when the reading room closes.
+User: And can I use the western reading room then in May?
+Assistant: Yes. Starting in May the closure moves to Wednesday afternoons.

@@ -1,0 +1,84 @@
+{
+  "device": "cpu",
+  "model": "v0.3 Q8 Head",
+  "correct": 10,
+  "before_then_after_each_cycle": [
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3875983360,
+      "large_blocks_bytes": 2176843776
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3852554240,
+      "large_blocks_bytes": 2357198848
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3823529984,
+      "large_blocks_bytes": 2357198848
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3801612288,
+      "large_blocks_bytes": 2357198848
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3804745728,
+      "large_blocks_bytes": 2390753280
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3675865088,
+      "large_blocks_bytes": 2285895680
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3795144704,
+      "large_blocks_bytes": 2401239040
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3707633664,
+      "large_blocks_bytes": 2323644416
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3503493120,
+      "large_blocks_bytes": 2151677952
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3746619392,
+      "large_blocks_bytes": 2449473536
+    },
+    {
+      "owners": 0,
+      "dma": 31,
+      "refs": 858,
+      "normal_free": 3644858368,
+      "large_blocks_bytes": 2367684608
+    }
+  ]
+}

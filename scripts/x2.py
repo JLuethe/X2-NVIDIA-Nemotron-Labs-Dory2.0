@@ -90,7 +90,7 @@ if args.serve is not None:
             raise SystemExit(devices[-2000:] + '\nHTP0 probe failed')
         if 'HTP0:' not in devices:
             raise SystemExit('HTP0 unavailable')
-    cmd[cmd.index('-lv') + 1] = '3'
+    cmd[cmd.index('-lv') + 1] = '5' if env.get('DORY_VERBOSE') == '1' else '3'
     if os.environ.get('DORY_API_KEY'):
         env['LLAMA_API_KEY'] = os.environ['DORY_API_KEY']
     os.execve(SERVER, cmd, env)

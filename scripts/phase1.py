@@ -59,7 +59,7 @@ def read_stream(response):
 
 @contextmanager
 def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24,
-           low_memory=False, stream=False, threads="4"):
+           low_memory=False, stream=False, threads="4", verbose=False, check_health=False):
     if device not in {"cpu", "rect", "fast", "bf16"} or k not in range(1, 5):
         raise ValueError("invalid backend or loop count")
     log_dir.mkdir(exist_ok=True, parents=True)
@@ -72,6 +72,8 @@ def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24,
         THREADS=threads,
         DORY_API_KEY=secrets.token_hex(24),
     )
+    if verbose:
+        env["DORY_VERBOSE"] = "1"
     if device != "bf16":
         cmd = [
             sys.executable,
@@ -159,7 +161,12 @@ def server(device, k, *, log_dir=OUT, build=None, logprobs=False, max_tokens=24,
                 except (URLError, TimeoutError):
                     pass
                 time.sleep(0.25)
-            yield lambda turns: call("/v1/chat/completions", turns)
+            def infer(turns):
+                if check_health and (p.poll() is not None or call("/health").get("status") != "ok"):
+                    raise ConnectionError("unhealthy worker")
+                return call("/v1/chat/completions", turns)
+
+            yield infer
         finally:
             if p.poll() is None:
                 p.terminate()

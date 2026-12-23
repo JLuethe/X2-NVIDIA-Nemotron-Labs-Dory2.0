@@ -1,6 +1,8 @@
 """Route a local conversation across lazy, persistent workers with fixed loop budgets."""
 
 import argparse
+import signal
+import sys
 import tempfile
 
 from recover import Workers
@@ -8,6 +10,7 @@ from route import depth
 
 
 def main():
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cpu", action="store_true")
     parser.add_argument("--limit", type=int, choices=range(1, 5), default=4)

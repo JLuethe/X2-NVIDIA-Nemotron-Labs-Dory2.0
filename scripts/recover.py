@@ -20,13 +20,15 @@ class Workers(ExitStack):
         self.workers = {}
 
     def request(self, k, turns):
+        retried = False
         while True:
             try:
-                if k not in self.workers:
+                reused = k in self.workers
+                if not reused:
                     self.workers[k] = self.enter_context(server(
                         self.device, k, log_dir=self.logs,
                         build=os.getenv("HTP_BUILD", "rect-eight-dma"),
-                        max_tokens=self.tokens, low_memory=self.partial,
+                        check_health=True, max_tokens=self.tokens, low_memory=self.partial,
                         stream=self.stream, threads=os.getenv("THREADS", "4"),
                     ))
                 return self.workers[k](turns)["choices"][0]
@@ -46,9 +48,15 @@ class Workers(ExitStack):
                 mapping = any(x in log for x in (b"fastrpc_mmap", b"rpcmem_alloc failed",
                                                    b"failed to allocate", b"map buffer"))
                 session = any(x in log for x in (b"open session", b"enospc", b"no space left"))
-                self.partial = mapping and not session and not self.partial
-                if not self.partial:
+                if not session and not retried and mapping and not self.partial:
+                    self.partial = True
+                    target = "partial offload"
+                elif not session and not retried and reused and not mapping:
+                    target = "a fresh Hexagon worker"
+                else:
                     self.device = "cpu"
-                target = "partial offload" if self.partial else "CPU"
+                    self.partial = False
+                    target = "CPU"
+                retried = True
                 print(f"\nHexagon failed. Discard any partial reply. Retrying with {target}.",
                       file=sys.stderr, flush=True)

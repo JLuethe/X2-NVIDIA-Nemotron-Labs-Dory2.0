@@ -39,6 +39,42 @@ class Recovery(unittest.TestCase):
         self.assertEqual(self.exercise("rpcmem_alloc failed"),
                          [("rect", False), ("rect", True), ("cpu", False)])
 
+    def test_reconnect(self):
+        events = []
+
+        @contextmanager
+        def mock(device, k, **kwargs):
+            events.append(device)
+            def answer(turns):
+                if device == "rect" and turns == ["second"]:
+                    raise ConnectionError()
+                return {"choices": [turns]}
+            self.assertTrue(kwargs["check_health"])
+            yield answer
+
+        with tempfile.TemporaryDirectory() as logs, patch("recover.server", mock), Workers(logs) as w:
+            w.request(1, ["first"])
+            w.request(1, ["first"])
+            self.assertEqual(events, ["rect"])
+            self.assertEqual(w.request(1, ["second"]), ["second"])
+        self.assertEqual(events, ["rect", "rect", "cpu"])
+
+    def test_hybrid_survives(self):
+        events = []
+
+        @contextmanager
+        def mock(device, k, **kwargs):
+            events.append((device, kwargs["low_memory"]))
+            if not kwargs["low_memory"]:
+                (kwargs["log_dir"] / "rect-1.log").write_text("fastrpc_mmap failed")
+                raise RuntimeError()
+            yield lambda t: {"choices": [t]}
+
+        with tempfile.TemporaryDirectory() as logs, patch("recover.server", mock), Workers(logs) as w:
+            for i in range(2):
+                self.assertEqual(w.request(1, [i]), [i])
+        self.assertEqual(events, [("rect", False), ("rect", True)])
+
     def test_interrupted_reply(self):
         with redirect_stdout(io.StringIO()), self.assertRaises(ConnectionError):
             read_stream([b'data: {"choices":[{"delta":{"content":"partial"}}]}'])
