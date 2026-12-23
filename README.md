@@ -5,6 +5,7 @@ Can a smaller GGUF preserve Dory's reasoning gains as the same block of layers r
 [GGUF release page](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) · [NVIDIA base model](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16)
 
 ## Snapdragon X2 preview
+[Measured speed and BF16 comparison](RESULTS.md) · [Public download](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF)
 
 [Run the 2.52 GB experimental build on Hexagon or Oryon](HEXAGON.md) · [Reproduce the BF16 reference](RUN.md)
 

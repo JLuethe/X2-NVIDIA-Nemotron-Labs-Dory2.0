@@ -10,15 +10,15 @@ The [NPU-first preview](HEXAGON.md) exercises both backends with a single mixed 
 
 ## 1. Establish the reference
 
-- [ ] Record the OS, kernel, compiler, CPU topology, frequency policy, power source, memory and available disk in a run manifest. Keep downloaded weights and builds under `.local/`. Allow 35 GiB for the first round and check space before each build.
-- [ ] Build CPU-only `llama-server`, `llama-quantize`, `llama-imatrix` and `llama-perplexity` from [the fork NVIDIA documents](https://github.com/shan18/llama.cpp/tree/c7a2009584dce855eb7dece379010e89f1ceb521). Pin the commit and record any ARM64 patches. Track [upstream support](https://github.com/ggml-org/llama.cpp/pull/32766) separately.
-- [ ] Download [NVIDIA's BF16 GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/a08b6fd522cfca5b2a5d63cb075073da944125c9). Verify the 8,243,634,912-byte file against NVIDIA's SHA-256 below before loading it.
+- [x] Record the OS, kernel, compiler, CPU topology, frequency policy, power source, memory and available disk in a run manifest. Keep downloaded weights and builds under `.local/`. Allow 35 GiB for the first round and check space before each build.
+- [x] Build CPU-only `llama-server`, `llama-quantize`, `llama-imatrix` and `llama-perplexity` from [the fork NVIDIA documents](https://github.com/shan18/llama.cpp/tree/c7a2009584dce855eb7dece379010e89f1ceb521). Pin the commit and record any ARM64 patches. Track [upstream support](https://github.com/ggml-org/llama.cpp/pull/32766) separately.
+- [x] Download [NVIDIA's BF16 GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/a08b6fd522cfca5b2a5d63cb075073da944125c9). Verify the 8,243,634,912-byte file against NVIDIA's SHA-256 below before loading it.
 
 ```text
 9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17
 ```
 
-- [ ] Run 12 short, checkable prompts at each loop count. Use a fresh process per setting, 4,096 context, one slot, the supplied chat template, greedy decoding and no prompt reuse. Set `--override-kv "dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop"` and substitute 1, 2, 3 or 4. Confirm the effective setting in logs and verify recurrent execution counts with a trace.
+- [x] Run 12 short, checkable prompts at each loop count. Use a fresh process per setting, 4,096 context, one slot, the supplied chat template, greedy decoding and no prompt reuse. Set `--override-kv "dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop"` and substitute 1, 2, 3 or 4. Confirm the effective setting in logs and verify recurrent execution counts with a trace.
 - [ ] Check tokenization, stop tokens, finite logits, repeatability and isolation between requests. Compare a small fixed token sequence against an independent BF16 implementation if available. Document any missing cross-check. Resolve crashes, ignored loop settings or corrupt output before tuning.
 
 **First deliverable** — A reproducible build script, manifest, smoke test and 48 recorded BF16 responses. These validate the runtime. They do not establish a quality ranking.

@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-23T04:17:16.383580+00:00",
+  "system": "Omarchy",
+  "kernel": "7.3.6-47-omarchy",
+  "cpu": "CPU CORE    MAXMHZ\n  0    0 3609.6001\n  1    1 3609.6001\n  2    2 3609.6001\n  3    3 3609.6001\n  4    4 3609.6001\n  5    5 3609.6001\n  6    6 4454.3999\n  7    7 4454.3999\n  8    8 4454.3999\n  9    9 4454.3999\n 10   10 4454.3999\n 11   11 4454.3999\n 12   12 4454.3999\n 13   13 4454.3999\n 14   14 4454.3999\n 15   15 4454.3999\n 16   16 4454.3999\n 17   17 4454.3999",
+  "memory": "total        used        free      shared  buff/cache   available\nMem:     49971535872  8506441728 31134072832  1296990208 13895335936 41465094144\nSwap:     8589930496           0  8589930496",
+  "storage": "1B-blocks       Avail\n509943480320 83140628480",
+  "power": {
+    "qcom-battmgr-usb": "1",
+    "ucsi-source-psy-pmic_glink.ucsi.01": "0",
+    "qcom-battmgr-ac": "0",
+    "qcom-battmgr-wls": "0",
+    "ucsi-source-psy-pmic_glink.ucsi.02": "1",
+    "hid-0018:04F3:4645.0001-battery-7": "1"
+  },
+  "governor": "schedutil",
+  "compiler": "c++ (GCC) 16.1.1 20260430",
+  "commit": "c7a2009584dce855eb7dece379010e89f1ceb521",
+  "model_sha256": "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17",
+  "server_sha256": "57173af15d64345f712d1a35cabe567df442fbda61cee16944981a51e76b5fc2",
+  "prompts_sha256": "b69c6267c311fd5ba5aed38cb98bc1c3cdd028ee42ab8fa2ffc887a3b9cc8606"
+}
