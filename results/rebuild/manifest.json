@@ -1,0 +1,208 @@
+{
+  "quantizer_commit": "c7a2009584dce855eb7dece379010e89f1ceb521",
+  "quantizer_sha256": "70d5263fb39b4d8378bfbb9c43f762976575dcbf6487c8bbb2f303da889ea3fc",
+  "bf16_sha256": "9cbc59e3100d768affe4372fb0cc5cbc2ed28c3e19529171aadd254f344ccd17",
+  "archive_sha256": "c1dfad21221e2f169b0b77195b3dbd14312c36bcc75c74512159ff5dbc22c291",
+  "matrices": {
+    "study/combined.gguf": "81e30d2dc0e1a035c1fdb8003ef5f60d9ded24865fd3a4d7f238239c326b68d0",
+    "study/conventional-im.gguf": "58e1a4397a1c6d3b1c4bb5e9dadd8e3efb9ae481e43552c4c80553adbbfd2b97",
+    "v03/combined.gguf": "d0ba28ea0ac1169792f24932304678e48b01609c8152e634363563f1ab19e2c5"
+  },
+  "outputs": {
+    "attention": {
+      "path": ".local/study/attention.gguf",
+      "options": [
+        "--tensor-type",
+        "(loop_|state_update).*[.]weight$=q8_0",
+        "--tensor-type",
+        "blk[.](5|12|19|26|33|42)[.]attn_.*[.]weight$=q8_0"
+      ],
+      "format": "Q4_0",
+      "threads": 8,
+      "sha256": "554b3e476f0b69f0fb60fed60e1dbc3e7de0f31d7154b1528e513cc719ba7a65",
+      "bytes": 2590626528
+    },
+    "embedding": {
+      "path": ".local/study/embedding.gguf",
+      "options": [
+        "--tensor-type",
+        "(loop_|state_update).*[.]weight$=q8_0",
+        "--token-embedding-type",
+        "q8_0"
+      ],
+      "format": "Q4_0",
+      "threads": 8,
+      "sha256": "1f0ba716524f4f8541a7ccff7e6e2c21c0c2c6018584161e9c1b504733b20fe3",
+      "bytes": 2716455648
+    },
+    "gdp": {
+      "path": ".local/study/gdp.gguf",
+      "options": [
+        "--tensor-type",
+        "(loop_|state_update).*[.]weight$=q8_0",
+        "--tensor-type",
+        ".*[.]ssm_.*[.]weight$=q8_0"
+      ],
+      "format": "Q4_0",
+      "threads": 8,
+      "sha256": "070b4fad7cd4697090e897f829d25390cba375a3282fa551e9933f32265b6392",
+      "bytes": 2637222624
+    },
+    "head": {
+      "path": ".local/study/head.gguf",
+      "options": [
+        "--tensor-type",
+        "(loop_|state_update).*[.]weight$=q8_0",
+        "--output-tensor-type",
+        "q8_0"
+      ],
+      "format": "Q4_0",
+      "threads": 8,
+      "sha256": "faccaede462ae9a21fab09d7ebc2402da78eb67acba5e1a913df287bdfd47f6a",
+      "bytes": 2612646624
+    },
+    "km": {
+      "path": ".local/study/km.gguf",
+      "options": [],
+      "format": "Q4_K_M",
+      "threads": 8,
+      "sha256": "68ac738a6a2ae773ff0049b4bdbb39ca9c95f04ad923853fc8b5130f1bea2a54",
+      "bytes": 2693927648
+    },
+    "pure": {
+      "path": ".local/study/pure.gguf",
+      "options": [
+        "--pure"
+      ],
+      "format": "Q4_0",
+      "threads": 8,
+      "sha256": "c6e1d092086d5b44105e2f256a6a02e04a105152bf758f4db340a7a4fe95fa6d",
+      "bytes": 2328974048
+    },
+    "q5rec": {
+      "path": ".local/study/q5rec.gguf",
+      "options": [
+        "--tensor-type",
+        "blk[.](1[4-9]|2[0-9]|3[0-7])[.](attn_.*|ssm_out|ffn_.*)[.]weight$=q5_0",
+        "--tensor-type",
+        "(loop_|state_update).*[.]weight$=q8_0"
+      ],
+      "format": "Q4_0",
+      "threads": 8,
+      "sha256": "039509aefa94eafc128104b281dfeb9ed1bed9d36661c774099a8389304ee62b",
+      "bytes": 2692469472
+    },
+    "q6rec": {
+      "path": ".local/study/q6rec.gguf",
+      "options": [
+        "--tensor-type",
+        "blk[.](1[4-9]|2[0-9]|3[0-7])[.](attn_.*|ssm_out|ffn_.*)[.]weight$=q6_k",
+        "--tensor-type",
+        "(loop_|state_update).*[.]weight$=q8_0"
+      ],
+      "format": "Q4_0",
+      "threads": 8,
+      "sha256": "cd0bcf5de540cf41f2acf06072cf6097ea975cbf910c7d7c800ecb81ffc9359b",
+      "bytes": 2880893664
+    },
+    "q8": {
+      "path": ".local/study/q8.gguf",
+      "options": [],
+      "format": "Q8_0",
+      "threads": 8,
+      "sha256": "e13dc66aefcff96d84db97627e05ad4d70b8b55cb62b2322466a37c19f63bf18",
+      "bytes": 4386247392
+    },
+    "conventional": {
+      "path": ".local/study/conventional.gguf",
+      "options": [
+        "--imatrix",
+        ".local/study/conventional-im.gguf",
+        "--tensor-type",
+        "(loop_|state_update).*[.]weight$=q8_0"
+      ],
+      "format": "Q4_0",
+      "threads": 3,
+      "sha256": "a06cd2c3dbe736e96c0d2fb9e0df4294e264a4be6d7929f7cee86b952ae95987",
+      "bytes": 2550518688
+    },
+    "combined-v2": {
+      "path": ".local/study/combined-v2.gguf",
+      "options": [
+        "--imatrix",
+        ".local/study/combined.gguf",
+        "--tensor-type",
+        "(loop_|state_update).*[.]weight$=q8_0"
+      ],
+      "format": "Q4_0",
+      "threads": 3,
+      "sha256": "ce3c80bac060d29a7ca13633042dcac5fed704dee47309f832030deb0e66e575",
+      "bytes": 2550518688
+    },
+    "balanced": {
+      "path": ".local/v04/balanced.gguf",
+      "options": [
+        "--imatrix",
+        ".local/v03/combined.gguf",
+        "--output-tensor-type",
+        "q8_0",
+        "--tensor-type",
+        "(loop_|state_update|ssm_alpha|ssm_beta).*[.]weight$=q8_0",
+        "--tensor-type",
+        "blk[.]39[.]attn_k[.]weight$=q8_0",
+        "--tensor-type",
+        "(ssm_out|attn_(q|k|v|gate|output))[.]weight$=q5_0"
+      ],
+      "format": "Q4_0",
+      "threads": 6,
+      "sha256": "e0d6f1947292b1e4e66ad9a8cccb57190c02d0dbd199c58b7ef79af7c5cc5093",
+      "bytes": 2835993504
+    },
+    "quality": {
+      "path": ".local/v04/quality.gguf",
+      "options": [
+        "--imatrix",
+        ".local/v03/combined.gguf",
+        "--output-tensor-type",
+        "q8_0",
+        "--tensor-type",
+        "(loop_|state_update|ssm_alpha|ssm_beta).*[.]weight$=q8_0",
+        "--tensor-type",
+        "blk[.]39[.]attn_k[.]weight$=q8_0",
+        "--tensor-type",
+        "ffn_down[.]weight$=q5_0",
+        "--token-embedding-type",
+        "q5_0",
+        "--tensor-type",
+        "(ssm_out|attn_(q|k|v|gate|output))[.]weight$=q6_k"
+      ],
+      "format": "Q4_0",
+      "threads": 6,
+      "sha256": "568c94400960df2ef97e7bf01db6860bb3edf31b4a9d90eb1ad1facf07f5ed0c",
+      "bytes": 3142247328
+    },
+    "ultra": {
+      "path": ".local/v04/ultra.gguf",
+      "options": [
+        "--imatrix",
+        ".local/v03/combined.gguf",
+        "--output-tensor-type",
+        "q8_0",
+        "--tensor-type",
+        "(loop_|state_update|ssm_alpha|ssm_beta).*[.]weight$=q8_0",
+        "--tensor-type",
+        "blk[.]39[.]attn_k[.]weight$=q8_0",
+        "--tensor-type",
+        "ffn_down[.]weight$=q8_0",
+        "--token-embedding-type",
+        "q8_0",
+        "--tensor-type",
+        "(ssm_out|attn_(q|k|v|gate|output))[.]weight$=q8_0"
+      ],
+      "format": "Q4_0",
+      "threads": 6,
+      "sha256": "834214f8a882102aec69abd3f93cb48b92555ca4463d787de78559a2d0647b8d",
+      "bytes": 3952137120
+    }
+  }
+}
