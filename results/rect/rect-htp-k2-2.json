@@ -1,0 +1,107 @@
+{
+  "model_sha256": "6a363bbfed3204c91c2ee9258d063034f2e94bf639e7e430ee957ff59a6518a1",
+  "device": "htp",
+  "loops": 2,
+  "command": [
+    ".local/build/bin/llama-server",
+    "-m",
+    ".local/dory-x2-loop-q8.gguf",
+    "--alias",
+    "dory",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "59355",
+    "-lv",
+    "5",
+    "-t",
+    "4",
+    "-tb",
+    "4",
+    "-np",
+    "1",
+    "-c",
+    "4096",
+    "--jinja",
+    "--reasoning",
+    "off",
+    "--no-cache-prompt",
+    "--cache-ram",
+    "0",
+    "--no-context-shift",
+    "--override-kv",
+    "dory2.num_loops=int:2,dory2.recurrent_kv_cache_mode=str:per_loop",
+    "--device",
+    "HTP0",
+    "-ngl",
+    "999"
+  ],
+  "cases": [
+    {
+      "id": "addition",
+      "answer": "42",
+      "finish": "stop",
+      "correct": true,
+      "seconds": 0.3959,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 32,
+        "total_tokens": 35,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 32,
+        "prompt_ms": 294.086,
+        "prompt_per_token_ms": 9.1901875,
+        "prompt_per_second": 108.81170813979584,
+        "predicted_n": 3,
+        "predicted_ms": 98.51,
+        "predicted_per_token_ms": 49.255,
+        "predicted_per_second": 20.302507359658918
+      },
+      "finite_top_logprobs": 9
+    },
+    {
+      "id": "product",
+      "answer": "91",
+      "finish": "stop",
+      "correct": true,
+      "seconds": 0.3944,
+      "usage": {
+        "completion_tokens": 3,
+        "prompt_tokens": 32,
+        "total_tokens": 35,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        }
+      },
+      "timings": {
+        "cache_n": 0,
+        "prompt_n": 32,
+        "prompt_ms": 295.545,
+        "prompt_per_token_ms": 9.23578125,
+        "prompt_per_second": 108.27454363971646,
+        "predicted_n": 3,
+        "predicted_ms": 96.757,
+        "predicted_per_token_ms": 48.3785,
+        "predicted_per_second": 20.670339096912883
+      },
+      "finite_top_logprobs": 9
+    }
+  ],
+  "host": "281bcc6842b21665ef31530482c040e60bdd52be149eba7597b58dcfdb5a0dd8",
+  "dsp": "0511fd04d1885513ec936b1c92e9bb8f84296a8051355ce33f27c1ffc68c6d9a",
+  "fastrpc": "2f9962251d35929aed1b7e99c81f575201f140b6533d8a58a11e68a9f7cf7828",
+  "ggml_base": "b4f06e4a566e57e2e641d96b58cbf1dde8f1bff2def07291836c5af508292ed7",
+  "patch": "7dbe678d8364c752d573c1dddb461e6bd48b31008166562b1521ee62803e13f0",
+  "placement": [
+    "0.00.117.684 I load_tensors:         HTP0 model buffer size =     0.00 MiB",
+    "0.00.117.685 I load_tensors:    HTP0-HOST model buffer size =     0.00 MiB",
+    "0.00.273.106 I load_tensors:         HTP0 model buffer size =  2196.06 MiB",
+    "0.00.273.106 I load_tensors:    HTP0-HOST model buffer size =   216.00 MiB"
+  ],
+  "exit_code": 0
+}

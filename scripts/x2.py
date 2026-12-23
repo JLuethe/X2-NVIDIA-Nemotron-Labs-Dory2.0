@@ -22,6 +22,8 @@ model = Path('.local/dory-x2-loop-q8.gguf')
 env = os.environ.copy()
 params = ['--device', 'none', '-ngl', '0']
 htp = ROOT / '.local' / os.getenv('HTP_BUILD', 'hexagon')
+rect = args.device == 'htp' and htp.name == 'rect'
+dsp = htp / 'dsp' / ('libggml-htp-rect-v81.so' if rect else 'libggml-htp-v81.so')
 if args.device == 'htp':
     if not os.access('/dev/fastrpc-cdsp', os.R_OK | os.W_OK):
         raise SystemExit('Current user needs read/write access to /dev/fastrpc-cdsp')
@@ -31,6 +33,11 @@ if args.device == 'htp':
     env.update(GGML_BACKEND_PATH=str(htp / 'libggml-hexagon.so'),
                LD_LIBRARY_PATH=f"{htp}/dsp:{rpc}:{ROOT}/.local/build/bin",
                ADSP_LIBRARY_PATH=str(htp / 'dsp'), GGML_NO_BACKTRACE='1')
+    if rect:
+        base_lib = htp / 'base/bin/libggml-base.so.1'
+        if not all(p.is_file() for p in (dsp, base_lib, htp / 'libggml-hexagon.so')):
+            raise SystemExit('Run scripts/build-rect.sh first')
+        env['LD_LIBRARY_PATH'] = f"{base_lib.parent}:{env['LD_LIBRARY_PATH']}"
     params = ['--device', 'HTP0', '-ngl', '999']
 with socket.socket() as sock:
     sock.bind(('127.0.0.1', 0))
@@ -56,11 +63,15 @@ if args.serve is not None:
     os.execve(SERVER, cmd, env)
 suffix = 'bench' if args.bench else str(args.count)
 name = f'{args.device}-k{args.loops}-{suffix}'
+if rect:
+    name = 'rect-' + name
 log = Path(f'.local/{name}.log')
 result = dict(model_sha256=sha(model), device=args.device, loops=args.loops, command=cmd, cases=[])
 if args.device == 'htp':
-    result.update(host=sha(htp / 'libggml-hexagon.so'), dsp=sha(htp / 'dsp/libggml-htp-v81.so'),
+    result.update(host=sha(htp / 'libggml-hexagon.so'), dsp=sha(dsp),
                   fastrpc=sha(rpc / 'libcdsprpc.so'))
+if rect:
+    result.update(ggml_base=sha(base_lib), patch=sha(Path('kernels/hexagon-64x32.patch')))
 with log.open('w') as f:
     proc = sp.Popen(cmd, env=env, stdout=f, stderr=sp.STDOUT)
     try:

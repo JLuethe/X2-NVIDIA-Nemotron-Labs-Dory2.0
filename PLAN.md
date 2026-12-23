@@ -6,7 +6,7 @@
 
 ## Engineering preview
 
-The [NPU-first preview](HEXAGON.md) exercises both backends with a single mixed Q4 and Q8 file. The 12 public prompts are development checks. They are excluded from the later quality evaluation. The priority is to measure CPU fallbacks, particularly the 64 by 32 delta update, before assigning more operators to Hexagon. The remaining phases describe the full release.
+The [NPU-first preview](HEXAGON.md) exercises both backends with a single mixed Q4 and Q8 file. The 12 public prompts are development checks. They are excluded from the later quality evaluation. The [experimental 64 × 32 kernel](kernels/) now handles that update on Hexagon. Next compare multi-turn cache behavior, long inputs and sustained power against the original runtime. The remaining phases describe the full release.
 
 ## 1. Establish the reference
 

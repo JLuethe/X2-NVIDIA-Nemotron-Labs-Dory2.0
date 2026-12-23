@@ -1,0 +1,58 @@
+{
+  "operator_cases": 34,
+  "max_output_error": 4.89421707e-08,
+  "max_state_error": 3.80317459e-07,
+  "rectangular_profile_records": 408,
+  "checks": [
+    {
+      "loops": 1,
+      "correct": 11,
+      "changed": []
+    },
+    {
+      "loops": 2,
+      "correct": 12,
+      "changed": []
+    },
+    {
+      "loops": 3,
+      "correct": 12,
+      "changed": []
+    },
+    {
+      "loops": 4,
+      "correct": 12,
+      "changed": []
+    }
+  ],
+  "timings": [
+    {
+      "loops": 1,
+      "variant": "fast",
+      "prompt_tps": 353.79,
+      "decode_tps": 29.43,
+      "combined_ms": 871.53
+    },
+    {
+      "loops": 1,
+      "variant": "rect",
+      "prompt_tps": 402.86,
+      "decode_tps": 34.6,
+      "combined_ms": 752.05
+    },
+    {
+      "loops": 2,
+      "variant": "fast",
+      "prompt_tps": 240.71,
+      "decode_tps": 19.5,
+      "combined_ms": 1300.85
+    },
+    {
+      "loops": 2,
+      "variant": "rect",
+      "prompt_tps": 268.89,
+      "decode_tps": 23.26,
+      "combined_ms": 1121.4
+    }
+  ]
+}

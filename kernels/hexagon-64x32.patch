@@ -1,0 +1,265 @@
+diff --git a/ggml/src/ggml-backend.cpp b/ggml/src/ggml-backend.cpp
+index f60010e3b4b28cd2b99e550cb3fd6f9f9fd18407..8c578a0c89da7779737e8a5694888a27912456fe 100644
+--- a/ggml/src/ggml-backend.cpp
++++ b/ggml/src/ggml-backend.cpp
+@@ -1041,10 +1041,10 @@ ggml_backend_buffer_t ggml_backend_dev_buffer_from_host_ptr(ggml_backend_dev_t d
+ 
+ bool ggml_backend_dev_supports_op(ggml_backend_dev_t device, const struct ggml_tensor * op) {
+     GGML_ASSERT(device);
+-    // Limit rectangular GDN to CPU, CUDA and Metal. Meta devices delegate to their constituent devices.
++    // HTP validates its supported rectangular shapes in the backend solver.
+     if (op->op == GGML_OP_GATED_DELTA_NET && op->src[0]->ne[0] != op->src[2]->ne[0] && device->reg != nullptr) {
+         const char * name = ggml_backend_reg_name(device->reg);
+-        if (strcmp(name, "CPU") != 0 && strcmp(name, "CUDA") != 0 && strcmp(name, "MTL") != 0) {
++        if (strcmp(name, "CPU") != 0 && strcmp(name, "CUDA") != 0 && strcmp(name, "MTL") != 0 && strcmp(name, "HTP") != 0) {
+             return false;
+         }
+     }
+diff --git a/ggml/src/ggml-hexagon/ggml-hexagon.cpp b/ggml/src/ggml-hexagon/ggml-hexagon.cpp
+index ddbd35a9eaf31100a9b6a63a779ca64bbb14302d..46f2b201dc8b9c9da4d45ed3268c4bb075a71a8b 100644
+--- a/ggml/src/ggml-hexagon/ggml-hexagon.cpp
++++ b/ggml/src/ggml-hexagon/ggml-hexagon.cpp
+@@ -2299,7 +2299,7 @@ void ggml_hexagon_session::allocate(const ggml_hexagon_device_config & config) n
+     }
+ 
+     auto open_session = [&](const std::string & prefix, std::string & uri_out) -> int {
+-        const std::string htp_uri = prefix + "libggml-htp-v" + std::to_string(opt_arch) +
++        const std::string htp_uri = prefix + "libggml-htp-rect-v" + std::to_string(opt_arch) +
+                                     ".so?htp_iface_skel_handle_invoke&_modver=1.0";
+ 
+         std::vector<char> session_uri(htp_uri.size() + 256);
+diff --git a/ggml/src/ggml-hexagon/htp-fusion.cpp b/ggml/src/ggml-hexagon/htp-fusion.cpp
+index 3ec84acfcd1546247b97ed14a7838a52036bc6c6..7f573818052fd419abcc90a153fa290c038e25b1 100644
+--- a/ggml/src/ggml-hexagon/htp-fusion.cpp
++++ b/ggml/src/ggml-hexagon/htp-fusion.cpp
+@@ -629,6 +629,7 @@ static bool fuse_gdn_cpy(const ggml_hexagon_session * sess, htp_opnode & prev, c
+     GGML_UNUSED(sess);
+     if (prev.opcode != HTP_OP_GATED_DELTA_NET || prev.outputs.size() != 1) return false;
+ 
++    if (prev.inputs[0]->ne[0] != prev.inputs[2]->ne[0]) return false;
+     const ggml_tensor * gdn_out  = prev.dst();
+     const ggml_tensor * cpy_node = cur.node;
+     const ggml_tensor * cpy_src  = cur.src0();
+@@ -1132,6 +1133,7 @@ static void htp_fuse_gdn_state(const struct ggml_hexagon_session * sess, std::ve
+             nodes[c].fused.size() >= HTP_OP_MAX_FUSED) {
+             continue;
+         }
++        if (nodes[c].inputs[0]->ne[0] != nodes[c].inputs[2]->ne[0]) continue;
+         const ggml_tensor * v = nodes[c].inputs[2];
+         const ggml_tensor * s = nodes[c].inputs[5];
+ 
+diff --git a/ggml/src/ggml-hexagon/htp-kparams.cpp b/ggml/src/ggml-hexagon/htp-kparams.cpp
+index 85c3595206f3a2d0d852dacf3798a428dfd26337..73c4f91d29d2e7492f0780364b99dfcc64824ee2 100644
+--- a/ggml/src/ggml-hexagon/htp-kparams.cpp
++++ b/ggml/src/ggml-hexagon/htp-kparams.cpp
+@@ -572,7 +572,18 @@ static bool htp_kparams_solve_gated_delta_net(
+     if (S_v <= 0 || S_v > 128 || H <= 0 || n_tokens <= 0 || n_seqs <= 0) {
+         return false;
+     }
+-    if (q->ne[0] != S_v || k->ne[0] != S_v || q->ne[1] <= 0 || k->ne[1] <= 0 ||
++    const int64_t S_k = q->ne[0];
++    const bool rect = S_k != S_v;
++    // Dory uses scalar gates, plain contiguous state and one final snapshot.
++    if (rect && (S_k != 64 || S_v != 32 || K != 1 || dst_cache || ids || replay ||
++                 op->src[6] || op->src[7] || op->src[8] || op->src[9] ||
++                 g->ne[0] != 1 || !ggml_are_same_shape(g, beta) ||
++                 g->ne[1] != H || g->ne[2] != n_tokens || g->ne[3] != n_seqs ||
++                 q->ne[1] != H || k->ne[1] != H || q->ne[3] != n_seqs || k->ne[3] != n_seqs ||
++                 H > 96 || n_seqs != 1 || n_tokens > 4096)) {
++        return false;
++    }
++    if (k->ne[0] != S_k || q->ne[1] <= 0 || k->ne[1] <= 0 ||
+         q->ne[2] != n_tokens || k->ne[2] != n_tokens || q->ne[3] <= 0 || k->ne[3] <= 0 ||
+         (n_seqs % q->ne[3]) != 0 || (n_seqs % k->ne[3]) != 0) {
+         return false;
+@@ -588,10 +599,10 @@ static bool htp_kparams_solve_gated_delta_net(
+             (state->nb[1] % sizeof(float)) != 0 || !ggml_is_matrix(state)) {
+             return false;
+         }
+-    } else if (state->ne[0] != S_v || state->ne[1] != S_v || state->ne[2] != H || state->ne[3] != n_seqs) {
++    } else if (state->ne[0] != S_k || state->ne[1] != S_v || state->ne[2] != H || state->ne[3] != n_seqs) {
+         return false;
+     }
+-    if (dst->ne[0] != S_v * H || dst->ne[1] != n_tokens * n_seqs + S_v * n_seqs * K ||
++    if (dst->ne[0] != S_v * H || dst->ne[1] != n_tokens * n_seqs + S_k * n_seqs * K ||
+         !ggml_is_matrix(dst)) {
+         return false;
+     }
+@@ -636,7 +647,7 @@ static bool htp_kparams_solve_gated_delta_net(
+         kparams->n_heads_batch = (uint16_t) n_heads_batch;
+         kparams->vtcm_size     = (uint32_t) hmx_layout.total_bytes;
+     } else {
+-        htp_gdn_vtcm_layout_build(&hvx_layout, (uint32_t) S_v, n_hvx);
++        htp_gdn_vtcm_layout_build(&hvx_layout, (uint32_t) S_k, n_hvx);
+         if (hvx_layout.total_bytes > vtcm_size) {
+             return false;
+         }
+@@ -654,8 +665,8 @@ static bool htp_kparams_solve_gated_delta_net(
+     kparams->total_rows          = total_rows;
+     kparams->kda                 = (g->ne[0] == S_v) ? 1 : 0;
+     kparams->state_seq_stride    = (uint32_t) ((ids ? state->nb[1] : state->nb[3]) / sizeof(float));
+-    kparams->state_size_per_snap = (uint32_t) (S_v * S_v * H * n_seqs);
+-    kparams->scale               = 1.0f / sqrtf((float) S_v);
++    kparams->state_size_per_snap = (uint32_t) (S_k * S_v * H * n_seqs);
++    kparams->scale               = 1.0f / sqrtf((float) S_k);
+ 
+     if (H > 0)        kparams->div_H   = init_fastdiv_values((uint32_t) H);
+     if (q->ne[1] > 0) kparams->div_q1  = init_fastdiv_values((uint32_t) q->ne[1]);
+diff --git a/ggml/src/ggml-hexagon/htp-opnode.cpp b/ggml/src/ggml-hexagon/htp-opnode.cpp
+index 7ef3830169b484e5301e664abcc042f5f8c7e4ae..8359e0006a245967e5ef97ba5c77870133cde939 100644
+--- a/ggml/src/ggml-hexagon/htp-opnode.cpp
++++ b/ggml/src/ggml-hexagon/htp-opnode.cpp
+@@ -234,7 +234,7 @@ static std::string format_kernel_params(const htp_opnode & node) {
+                  (unsigned int) kparams->n_hvx, (unsigned int) kparams->vtcm_size);
+     } else if (node.opcode == HTP_OP_GATED_DELTA_NET) {
+         const auto * kparams = node.kparams<htp_gdn_kernel_params>();
+-        const char * path = (kparams->kernel_type == HTP_GDN_KERNEL_HMX_CHUNKED) ? "hmx-chunked" : "hvx-recurrent";
++        const char * path = node.inputs[0]->ne[0] != kparams->S_v ? "hvx-64x32" : (kparams->kernel_type == HTP_GDN_KERNEL_HMX_CHUNKED) ? "hmx-chunked" : "hvx-recurrent";
+         snprintf(str, max_size, "%s-%s nhvx %u vtcm %u", path, kparams->kda ? "kda" : "scalar",
+                  (unsigned int) kparams->n_hvx, (unsigned int) kparams->vtcm_size);
+     } else if (node.opcode == HTP_OP_DSV4_HC_PRE) {
+diff --git a/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c b/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+index 159a12a7eb5a435a55420779275b241a42e10b0d..972fc020e7f6f28c3961dd80e466d569a5957bc9 100644
+--- a/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
++++ b/ggml/src/ggml-hexagon/htp/gated-delta-net-ops.c
+@@ -1534,6 +1534,41 @@ static void gdn_replay_f32(
+     }
+ }
+ 
++// Dory GDP: 32 value rows, each spanning two 32-float HVX vectors.
++// The gate scales the previous state before the delta update. Q,K have
++// width 64, while V and the output each fit in one vector.
++static void gdn_step_64x32(
++    const struct htp_gdn_context * ctx, float * restrict state, void * restrict out,
++    const void * restrict q, const void * restrict k, const void * restrict v,
++    const float * restrict g, const float * restrict beta, HVX_Vector * restrict scratch,
++    float scale, uint32_t width, const void * next, bool has_memory
++) {
++    (void) width;
++    (void) next;
++    (void) has_memory;
++    HVX_Vector * qv = scratch;
++    HVX_Vector * kv = scratch + 2;
++    HVX_Vector * vv = scratch + 4;
++    float * y = (float *)(scratch + 6);
++    ctx->load_q(qv, q, 64);
++    ctx->load_k(kv, k, 64);
++    ctx->load_v(vv, v, 32);
++    const HVX_Vector decay = gdn_vec_exp_f32(hvx_vec_splat_f32(*g));
++    const HVX_Vector gain = hvx_vec_splat_f32(*beta);
++    const HVX_Vector norm = hvx_vec_splat_f32(scale);
++    for (unsigned j = 0; j < 32; j += 4) {
++        float * r = state + 64 * j;
++        const HVX_Vector pred = gdn_dot4_f32(r, r+64, r+128, r+192, kv, 64);
++        const HVX_Vector value = Q6_V_vror_VR(vv[0], j * sizeof(float));
++        const HVX_Vector delta = hvx_vec_mul_f32_f32(
++            hvx_vec_sub_f32_f32(value, hvx_vec_mul_f32_f32(pred, decay)), gain);
++        const HVX_Vector attention = gdn_scale_add_dot4_f32(
++            r, r+64, r+128, r+192, decay, kv, delta, qv, 64);
++        hvx_vec_store_u(y+j, 4 * sizeof(float), hvx_vec_mul_f32_f32(attention, norm));
++    }
++    ctx->store_out(out, scratch + 6, 32);
++}
++
+ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int nth, unsigned int ith, void * data) {
+     struct htp_gdn_context * gctx = (struct htp_gdn_context *) data;
+     struct htp_ops_context * octx = gctx->octx;
+@@ -1547,6 +1582,7 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+     const struct htp_tensor * state = octx->src[5];
+     const struct htp_tensor * dst   = octx->dst;
+ 
++    const uint32_t S_k      = q->ne[0];
+     const uint32_t S_v      = kparams->S_v;
+     const uint32_t H        = kparams->H;
+     const uint32_t n_tokens = kparams->n_tokens;
+@@ -1561,8 +1597,8 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+     const struct htp_tensor * dst_cache = octx->dsts[1];
+     const float scale = kparams->scale;
+ 
+-    const uint32_t q_row_bytes    = S_v * ((q->type == HTP_TYPE_F16) ? sizeof(__fp16) : sizeof(float));
+-    const uint32_t k_row_bytes    = S_v * ((k->type == HTP_TYPE_F16) ? sizeof(__fp16) : sizeof(float));
++    const uint32_t q_row_bytes    = S_k * ((q->type == HTP_TYPE_F16) ? sizeof(__fp16) : sizeof(float));
++    const uint32_t k_row_bytes    = S_k * ((k->type == HTP_TYPE_F16) ? sizeof(__fp16) : sizeof(float));
+     const uint32_t v_row_bytes    = S_v * ((v->type == HTP_TYPE_F16) ? sizeof(__fp16) : sizeof(float));
+     const uint32_t g_row_bytes    = (kparams->kda ? S_v : 1) * sizeof(float);
+     const uint32_t out_row_bytes  = S_v * ((dst->type == HTP_TYPE_F16) ? sizeof(__fp16) : sizeof(float));
+@@ -1616,12 +1652,12 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+         const uint32_t ik3 = fastdiv(iv3, fd_rk3);
+         const uint32_t is3 = gdn_read_seq_idx(gctx->ids_data, gctx->ids_type, iv3);
+ 
+-        const dma_addr_t s_in  = state->data + ((size_t) is3 * state_seq_stride + (size_t) iv1 * S_v * S_v) * sizeof(float);
+-        const dma_addr_t s_out = state_out_dma_base + ((size_t) iv3 * H + iv1) * S_v * S_v * sizeof(float);
++        const dma_addr_t s_in  = state->data + ((size_t) is3 * state_seq_stride + (size_t) iv1 * S_k * S_v) * sizeof(float);
++        const dma_addr_t s_out = state_out_dma_base + ((size_t) iv3 * H + iv1) * S_k * S_v * sizeof(float);
+ 
+         dma_queue_push(dma_q, dma_make_data(s_work_curr, s_in),
+-                       S_v * sizeof(float), S_v * sizeof(float),
+-                       S_v * sizeof(float), S_v);
++                       S_k * sizeof(float), S_k * sizeof(float),
++                       S_k * sizeof(float), S_v);
+         dma_queue_pop(dma_q);
+ 
+         if (replay) {
+@@ -1638,8 +1674,8 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+             }
+             if (keep) {
+                 dma_queue_push(dma_q, dma_make_data(s_out, s_work_curr),
+-                               S_v * sizeof(float), S_v * sizeof(float),
+-                               S_v * sizeof(float), S_v);
++                               S_k * sizeof(float), S_k * sizeof(float),
++                               S_k * sizeof(float), S_v);
+                 dma_queue_pop(dma_q);
+             }
+         }
+@@ -1694,10 +1730,10 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+                     const int32_t target_slot = (int32_t) n_tokens - 1 - (int32_t) t;
+                     if (target_slot > 0 && target_slot < (int32_t) K) {
+                         const dma_addr_t snap_dma = state_out_dma_base +
+-                            ((size_t) target_slot * state_size_per_snap + ((size_t) iv3 * H + iv1) * S_v * S_v) * sizeof(float);
++                            ((size_t) target_slot * state_size_per_snap + ((size_t) iv3 * H + iv1) * S_k * S_v) * sizeof(float);
+                         dma_queue_push(dma_q, dma_make_data(snap_dma, s_work_curr),
+-                                       S_v * sizeof(float), S_v * sizeof(float),
+-                                       S_v * sizeof(float), S_v);
++                                       S_k * sizeof(float), S_k * sizeof(float),
++                                       S_k * sizeof(float), S_v);
+                         dma_queue_pop(dma_q);
+                     }
+                 }
+@@ -1722,8 +1758,8 @@ static void gated_delta_net_f32_pp_thread(const htp_thread_t * th, unsigned int
+ 
+         if (!keep) {
+             dma_queue_push(dma_q, dma_make_data(s_out, s_work_curr),
+-                           S_v * sizeof(float), S_v * sizeof(float),
+-                           S_v * sizeof(float), S_v);
++                           S_k * sizeof(float), S_k * sizeof(float),
++                           S_k * sizeof(float), S_v);
+             dma_queue_pop(dma_q);
+         }
+     }
+@@ -3458,7 +3494,16 @@ int op_gated_delta_net(struct htp_ops_context * octx) {
+     gctx.store_out = (dst->type == HTP_TYPE_F16) ? gdn_store_vec_f16 : gdn_store_vec_f32;
+     gctx.step_fn   = kparams->kda ? gdn_step_kda_f32 : gdn_step_scalar_f32;
+ 
+-    htp_gdn_vtcm_layout_build(&gctx.layout, S_v, n_hvx);
++    const uint32_t S_k = octx->src[0]->ne[0];
++    if (S_k != S_v) {
++        if (S_k != 64 || S_v != 32 || kparams->K != 1 || kparams->kda ||
++            ids || replay || dst_cache || octx->src[1]->ne[0] != 64) {
++            return HTP_STATUS_NO_SUPPORT;
++        }
++        gctx.step_fn = gdn_step_64x32;
++    }
++    // Reserve tiles for the wider operand, including two state buffers.
++    htp_gdn_vtcm_layout_build(&gctx.layout, S_k, n_hvx);
+     gctx.vtcm_base = VTCM_LAYOUT_PTR(uint8_t, octx->ctx->vtcm_base, gctx.layout.off_state);
+ 
+     if (gctx.layout.total_bytes > octx->ctx->vtcm_size) {
+@@ -3496,7 +3541,7 @@ int op_gated_delta_net(struct htp_ops_context * octx) {
+         }
+     }
+ 
+-    if (n_tokens == 1 && !has_replay_work) {
++    if (S_k == S_v && n_tokens == 1 && !has_replay_work) {
+         work_queue_run(octx->ctx->hvx_queue, gated_delta_net_f32_tg_thread, &gctx, n_hvx);
+     } else {
+         work_queue_run(octx->ctx->hvx_queue, gated_delta_net_f32_pp_thread, &gctx, n_hvx);

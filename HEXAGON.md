@@ -1,5 +1,7 @@
 # Snapdragon X2 engineering preview
 
+The [experimental 64 × 32 HVX path](kernels/) now runs the gated delta update on the NPU. This page documents the original control build unless stated otherwise.
+
 ## First results
 
 On the 48 GB Zenbook A16 the custom GGUF produced the same answer text on Oryon and Hexagon for all 48 requests. The two devices made the same mistake at one loop, returning `snapdragon` for `print('snapdragon'[:4])`. Both returned `snap` at higher loop counts. The test used four host threads, thinking off, per-loop caches and the v81 build with link-time optimization disabled. All eight servers exited cleanly.
@@ -32,7 +34,7 @@ The experiment asks whether Hexagon v81 can reduce prompt time enough to outweig
 
 The custom candidate starts from NVIDIA's BF16 file. Q4_0 covers 232 matrices, including the main shared projections. Q8_0 covers 235 conditioning, adapter and state-update matrices. The output head uses Q6_K. All 306 F32 tensors stay F32. Check the actual weights with [the layout report](results/x2/layout.json). The name `loop-q8` refers only to those control matrices.
 
-The first target is a hybrid run. Dory's [delta update](https://github.com/shan18/llama.cpp/blob/c7a2009584dce855eb7dece379010e89f1ceb521/src/models/dory2.cpp#L294-L315) has 64 key dimensions and 32 value dimensions per head. The pinned [Hexagon check](https://github.com/shan18/llama.cpp/blob/c7a2009584dce855eb7dece379010e89f1ceb521/ggml/src/ggml-hexagon/htp-kparams.cpp#L566-L578) requires equal widths for this operation. A future rectangular kernel needs its own state layout and numerical tests. Removing that check alone would leave the square kernel with incompatible inputs.
+The first target is a hybrid run. Dory's [delta update](https://github.com/shan18/llama.cpp/blob/c7a2009584dce855eb7dece379010e89f1ceb521/src/models/dory2.cpp#L294-L315) has 64 key dimensions and 32 value dimensions per head. The pinned [Hexagon check](https://github.com/shan18/llama.cpp/blob/c7a2009584dce855eb7dece379010e89f1ceb521/ggml/src/ggml-hexagon/htp-kparams.cpp#L566-L578) requires equal widths for this operation. The experimental patch handles rectangular state strides separately and keeps the original square path.
 
 ## Build locally
 

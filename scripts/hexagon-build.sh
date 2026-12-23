@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 base=$PWD/.local
 out=$base/${HTP_BUILD:-hexagon}
 mkdir -p "$out"
-src=$base/llama.cpp/ggml
+src=${GGML_SRC:-$base/llama.cpp/ggml}
 image=ghcr.io/snapdragon-toolchain/arm64-linux:v0.8
 podman run --rm -e LTO="${LTO:-1}" --network none --platform linux/amd64 \
     -v "$src:/src/ggml:ro" -v "$out:/out" "$image" bash -ec '

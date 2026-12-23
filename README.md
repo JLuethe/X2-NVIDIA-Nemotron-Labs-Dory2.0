@@ -1,6 +1,6 @@
 # NVIDIA Nemotron Dory 2.0 4B on Snapdragon X2
 
-[![Dory loops through 24 shared layers up to four times. The Snapdragon X2 build shrinks from 8.24 GB to 2.52 GB. Next up is a Hexagon kernel for the 64 × 32 recurrent state.](social/dory-snapdragon-x2.png)](social/dory-snapdragon-x2.png)
+[![Dory loops through 24 shared layers up to four times. The Snapdragon X2 build shrinks from 8.24 GB to 2.52 GB. The original roadmap shows the 64 × 32 recurrent state.](social/dory-snapdragon-x2.png)](social/dory-snapdragon-x2.png)
 
 **v0.1 experimental preview** · [Download the 2.52 GB GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/Dory2.0-4B-X2-Loop-Q8-v0.1.gguf) · [Hexagon setup](HEXAGON.md) · [Test results](RESULTS.md)
 
@@ -37,9 +37,11 @@ Hexagon processed prompts about twice as fast, while Oryon generated more tokens
 
 The BF16 reference and both quantized runs produced identical answer text on all 48 checks. Each passed 47. All three returned `snapdragon` instead of `snap` for `print('snapdragon'[:4])` at one loop. These were 12 short prompts repeated at four loop counts with thinking disabled. [See the measurements and limitations](RESULTS.md) before drawing conclusions about longer tasks.
 
-## Why a 64 × 32 kernel?
+## Experimental 64 × 32 Hexagon kernel
 
-Dory’s recurrent memory has 64 key dimensions and 32 value dimensions per head. The current Hexagon gated delta kernel expects equal widths, so the CPU handles that update. We plan to build and test a rectangular kernel, then measure whether it reduces transfers and response time. The [project plan](PLAN.md) also covers broader accuracy tests.
+Dory’s recurrent memory uses 64 key dimensions and 32 value dimensions per head. The default runtime sends this update to the CPU. The [new HVX kernel and tests](kernels/) run it directly on Hexagon v81 with the same GGUF. The table above describes the original runtime.
+
+After the fast Hexagon setup, run `scripts/build-rect.sh` and `scripts/check-rect.sh` from the GitHub checkout. Start chat with `HTP_BUILD=rect ./chat 2`. The new path matched the original answer text on all 48 short checks. Longer prompts and sustained use still need testing.
 
 ## Credits
 
