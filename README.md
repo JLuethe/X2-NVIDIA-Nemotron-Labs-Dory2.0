@@ -7,6 +7,7 @@ Can a smaller GGUF preserve Dory's reasoning gains as the same block of layers r
 ## Status
 
 Setup only. No weights or Dory benchmark results are available yet.
+[Follow the build and evaluation plan](PLAN.md) for the pinned BF16 checkpoint, test matrix and release criteria.
 
 ## First experiment
 
