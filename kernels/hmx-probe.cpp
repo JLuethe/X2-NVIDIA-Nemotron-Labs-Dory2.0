@@ -9,7 +9,7 @@
 #include <random>
 #include <vector>
 
-static bool probe(ggml_backend_t dsp, int heads) {
+static bool probe(ggml_backend_t dsp, int heads, int steps) {
     auto ctx = ggml_init({2 << 20, nullptr, true});
     const int rows = 32*heads;
     auto s = ggml_new_tensor_2d(ctx, GGML_TYPE_F16, 64, rows);
@@ -25,7 +25,7 @@ static bool probe(ggml_backend_t dsp, int heads) {
     std::vector<ggml_fp16_t> state(rows*64);
     std::vector<float> keys(rows*64), result(rows*rows);
     double peak = 0;
-    for (int step = 0; ok && step < 4; ++step) {
+    for (int step = 0; ok && step < steps; ++step) {
         for (int i = 0; i < rows*64; ++i) {
             state[i] = ggml_fp32_to_fp16(dist(rng));
             keys[i] = dist(rng);
@@ -56,8 +56,8 @@ int main() {
     ggml_backend_load_all();
     auto dsp = ggml_backend_init_by_name("HTP0", nullptr);
     if (!dsp) return 2;
-    bool ok = probe(dsp, 1);
-    ok &= probe(dsp, 2);
+    bool ok = true; // Same 32 independent heads and random draws for each layout.
+    for (int width : {1, 2, 4}) ok &= probe(dsp, width, 32/width);
     ggml_backend_free(dsp);
     return ok ? 0 : 1;
 }

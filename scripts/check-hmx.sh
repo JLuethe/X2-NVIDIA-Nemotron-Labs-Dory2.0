@@ -16,10 +16,15 @@ fi
 log=$(mktemp)
 trap 'rm "$log"' EXIT
 "$dir/hmx-probe" 2>"$log" || { tail -30 "$log" >&2; exit 1; }
-for rows in 32 64; do
-    [[ $(grep -c "profile-op MUL_MAT|.*|64:$rows x 64:$rows -> $rows:$rows|.*|hmx-flat " "$log") == 4 ]] || {
-        echo "Missing HMX dispatch for $rows rows" >&2
-        exit 1
-    }
-done
-echo "Verified eight HMX operations"
+python - "$log" <<'PY'
+import re, statistics, sys
+lines = open(sys.argv[1]).read().splitlines()
+for width in (1, 2, 4):
+    n = width*32
+    times = [int(re.search(r"usec (\d+)", line)[1]) for line in lines
+             if "profile-op MUL_MAT|" in line and "|hmx-flat " in line
+             and f"|64:{n} x 64:{n} -> {n}:{n}|" in line]
+    if len(times) != 32//width:
+        raise SystemExit(f"Unexpected HMX dispatch count for {width} heads: {len(times)}")
+    print(f"{width} heads per call, {len(times)} calls, total {sum(times)} us, median {statistics.median(times)} us, samples {times}")
+PY
