@@ -111,6 +111,6 @@ with log.open('w') as f:
                 proc.kill()
                 proc.wait()
 result['exit_code'] = proc.returncode
-out = Path('results/x2')
+out = Path(os.getenv('DORY_RESULTS', '.local/results/x2'))
 out.mkdir(exist_ok=True, parents=True)
 (out / f'{name}.json').write_text(json.dumps(result, indent=2, allow_nan=False) + '\n')

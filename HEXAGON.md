@@ -61,7 +61,7 @@ for device in cpu htp; do
 done
 ```
 
-The launcher requires a model buffer on HTP0 for the Hexagon run. Review the raw logs in `.local/` to check placement and fallbacks. A device listing alone does not demonstrate acceleration. The fixed-length probe uses one warm-up and three measured trials with 128 prompt tokens and 16 generated tokens. Use it to choose follow-up experiments. The release benchmark uses longer inputs and more trials.
+New test results go to `.local/results/x2/` by default. Use `DORY_RESULTS` to select a different output folder. The launcher requires a model buffer on HTP0 for the Hexagon run. Review the raw logs in `.local/` to check placement and fallbacks. A device listing alone does not demonstrate acceleration. The fixed-length probe uses one warm-up and three measured trials with 128 prompt tokens and 16 generated tokens. Use it to choose follow-up experiments. The release benchmark uses longer inputs and more trials.
 
 ## Prior work
 

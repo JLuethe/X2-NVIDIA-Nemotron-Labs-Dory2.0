@@ -11,6 +11,12 @@ Can a smaller GGUF preserve Dory's reasoning gains as the same block of layers r
 The CPU and Hexagon-assisted runs gave identical answers on 48 short checks, 12 prompts at each loop count. Both scored 47/48. These checks validate basic operation. Broader accuracy and speed tests remain in progress.
 [Follow the build and evaluation plan](PLAN.md) for the pinned BF16 checkpoint, test matrix and release criteria.
 
+## Chat on the Zenbook
+
+After [setup](HEXAGON.md), open a terminal in this folder and run `./chat`. The default is Hexagon with two loops and the fast v81 build. Use `./chat 4` for four loops or `./chat --cpu` for Oryon. Type `/new` to reset the conversation or `/quit` to shut down the local server. The launcher uses a temporary loopback port and a random API key. No cloud account is needed for inference.
+
+Try asking “What is 7 plus 5?” followed by “Double that number.” For a harder comparison, repeat the same coding question in `./chat 1` and `./chat 4`. The preview uses a 4,096-token context and caps each reply at 512 tokens with thinking disabled.
+
 ## First experiment
 
 1. Record BF16 answers and timings on the Oryon CPU at each loop count.
