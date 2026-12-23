@@ -17,7 +17,11 @@ parser.add_argument('--loops', type=int, choices=range(1, 5), default=1)
 parser.add_argument('--count', type=int, choices=range(1, 13), default=12)
 parser.add_argument('--serve', type=int, metavar='PORT', help='Serve requests on loopback instead of testing')
 parser.add_argument('--bench', action='store_true', help='Use fixed 128 prompt and 16 output tokens')
+parser.add_argument('--low-memory', action='store_true',
+                    help='Use partial HTP offload when FastRPC cannot allocate the full model')
 args = parser.parse_args()
+if args.low_memory and args.device != 'htp':
+    parser.error('--low-memory requires htp')
 model = Path(os.getenv('DORY_MODEL', '.local/dory-x2-loop-q8.gguf'))
 cache = os.getenv('DORY_CACHE', 'per_loop')
 if cache not in ('per_loop', 'last_loop'):
@@ -41,7 +45,10 @@ if args.device == 'htp':
         if not all(p.is_file() for p in (dsp, base_lib, htp / 'libggml-hexagon.so')):
             raise SystemExit('Run scripts/build-rect.sh first')
         env['LD_LIBRARY_PATH'] = f"{base_lib.parent}:{env['LD_LIBRARY_PATH']}"
-    params = ['--device', 'HTP0', '-ngl', '999']
+    params = ['--device', 'HTP0', '-ngl', '2' if args.low_memory else '999']
+    if args.low_memory:
+        # Keep the large vocabulary projection and host weights out of FastRPC.
+        params.extend(['--no-host', '-ot', r'^output[.]weight$=CPU', '-ub', '16'])
 with socket.socket() as sock:
     sock.bind(('127.0.0.1', 0))
     port = str(sock.getsockname()[1])
@@ -55,7 +62,7 @@ cmd = [str(SERVER), '-m', str(model), '--alias', 'dory', '--host', '127.0.0.1',
        '-c', '4096', '--jinja', '--reasoning', 'off', '--no-cache-prompt',
        '--cache-ram', '0', '--no-context-shift', '--override-kv',
        f'dory2.num_loops=int:{args.loops},dory2.recurrent_kv_cache_mode=str:{cache}', *params]
-if os.getenv('DORY_UBATCH'):
+if not args.low_memory and os.getenv('DORY_UBATCH'):
     cmd.extend(['-ub', str(int(os.environ['DORY_UBATCH']))])
 if args.serve is not None:
     if args.device == 'htp':
@@ -70,9 +77,13 @@ suffix = 'bench' if args.bench else str(args.count)
 name = f'{args.device}-k{args.loops}-{suffix}'
 if rect:
     name = 'rect-' + name
+if args.low_memory:
+    name += '-hybrid'
 log = Path(os.getenv('DORY_LOG', f'.local/{name}.log'))
 result = dict(model_sha256=sha(model), device=args.device, loops=args.loops, command=cmd, cases=[])
 if args.device == 'htp':
+    if args.low_memory:
+        result['offload'] = 'hybrid'
     result.update(host=sha(htp / 'libggml-hexagon.so'), dsp=sha(dsp),
                   fastrpc=sha(rpc / 'libcdsprpc.so'))
 if rect:
@@ -83,7 +94,11 @@ with log.open('w') as f:
         deadline = time.monotonic() + 120
         while True:
             if proc.poll() is not None or time.monotonic() > deadline:
-                raise RuntimeError(log.read_text(errors='replace')[-1400:])
+                logs = log.read_text(errors='replace')
+                if args.device == 'htp' and not args.low_memory and 'rpcmem_alloc failed' in logs:
+                    raise RuntimeError(f'FastRPC allocation failed. Try --low-memory for partial '
+                                       f'HTP offload. See {log}')
+                raise RuntimeError(logs[-1400:])
             try:
                 if request(url + '/health')['status'] == 'ok':
                     break

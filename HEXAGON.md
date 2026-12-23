@@ -65,6 +65,25 @@ done
 
 New test results go to `.local/results/x2/` by default. Use `DORY_RESULTS` to select a different output folder. The launcher requires a model buffer on HTP0 for the Hexagon run. Review the raw logs in `.local/` to check placement and fallbacks. A device listing alone does not demonstrate acceleration. The fixed-length probe uses one warm-up and three measured trials with 128 prompt tokens and 16 generated tokens. Use it to choose follow-up experiments. The release benchmark uses longer inputs and more trials.
 
+## FastRPC allocation failures
+
+If HTP0 reports `rpcmem_alloc failed` during model loading, try partial offload.
+
+```bash
+./chat 2 --low-memory
+HTP_BUILD=rect THREADS=2 python3 scripts/x2.py htp --low-memory --loops 1 --count 1
+```
+
+The second command needs the rectangular build. This mode requests two offload
+layers, keeps the output projection on CPU, bypasses the host buffer and fixes
+the microbatch at 16 even if `DORY_UBATCH` is set. Most work stays on the CPU.
+It reduces FastRPC memory demand and can still fail if shared memory is scarce.
+
+The smoke and benchmark launcher checks for positive HTP0 model placement.
+Hybrid results include `offload: hybrid` and use a `-hybrid` filename suffix.
+Keep these measurements separate from full offload. The default remains full
+offload with no automatic retry.
+
 ## Prior work
 
 - [Decision](https://github.com/JLuethe/snapdragon-x2-nemotron-decision) supplied the FastRPC build and v81 workflow. Its RoPE and SwiGLU changes target different operations from Dory's attention and squared ReLU.
