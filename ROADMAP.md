@@ -2,7 +2,7 @@
 
 [Current status](README.md#current-status) · [Kernel measurements](results/rect/summary.json) · [Evaluation protocol](PLAN.md)
 
-**64 of 80 tasks complete.** [Overnight results](results/overnight/) include 1,600 CPU responses, four calibration matrices and the combined V2 pilot. [Short X2 checks](results/recovery/) cover full offload with MSM PRIME, four-loop drift and the eight-row comparison. Broader cross-backend evaluation remains open.
+**66 of 80 tasks complete.** [Overnight results](results/overnight/) include 1,600 CPU responses, four calibration matrices and the combined V2 pilot. [Short X2 checks](results/recovery/) cover full offload with MSM PRIME, four-loop drift and the eight-row comparison. Broader cross-backend evaluation remains open.
 
 Keep `HTP_BUILD=fast` as the control and `HTP_BUILD=rect` as the candidate. For every comparison, record the source revision, model hash, loop count, device placement, power source and workload. A checked task links to evidence. The existing 34 operator cases and 12 repeated prompts are starting points.
 
@@ -105,8 +105,8 @@ Measure memory, throughput and response quality together. Check that changing lo
 - [x] 63. Measure cache memory across all four loop counts for both policies. [Per-loop baseline](RESULTS.md#bf16-comparison). [Evidence](results/overnight/)
 - [x] 64. Investigate self-speculative decoding on Hexagon. [Evidence](results/policy/)
 - [ ] 65. Test one-loop drafting with two-loop verification.
-- [ ] 66. Test one-loop drafting with four-loop verification.
-- [ ] 67. Measure speculative token acceptance rates and total latency.
+- [x] 66. Test one-loop drafting with four-loop verification. [Evidence](results/v02/)
+- [x] 67. Measure speculative token acceptance rates and total latency. [Evidence](results/v02/)
 - [x] 68. Develop automatic reasoning-depth selection. [Evidence](results/policy/)
 - [x] 69. Investigate changing loop budgets without restarting the server. [Evidence](results/policy/)
 - [x] 70. Develop task-aware compute allocation. [Evidence](results/policy/)

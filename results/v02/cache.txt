@@ -1,0 +1,4 @@
+.local/v02/8/k4.log:0.01.364.176 I llama_kv_cache:       HTP0 KV buffer size =   240.00 MiB
+.local/v02/8/k4.log:0.01.379.467 I llama_memory_recurrent:       HTP0 RS buffer size =    49.22 MiB
+.local/v02/shared.log:0.01.325.949 I llama_kv_cache:       HTP0 KV buffer size =    96.00 MiB
+.local/v02/shared.log:0.01.341.266 I llama_memory_recurrent:       HTP0 RS buffer size =    49.22 MiB

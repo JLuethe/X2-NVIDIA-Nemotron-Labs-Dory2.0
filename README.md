@@ -2,6 +2,10 @@
 
 [![Dory loops through 24 shared layers up to four times. The Snapdragon X2 build shrinks from 8.24 GB to 2.52 GB. The original roadmap shows the 64 × 32 recurrent state.](social/dory-snapdragon-x2.png)](social/dory-snapdragon-x2.png)
 
+**[v0.2 Select](results/v02/)** · [2.65 GB GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/Dory2.0-4B-X2-Select-v0.2.gguf) · [Measured performance](results/v02/benchmarks.json)
+
+After [Linux X2 and FastRPC setup](HEXAGON.md), run `./install.sh`, then `./dory 2` or `./dory auto`. Select uses higher precision for the output head and block 39’s key projection. It generated 28.38 tokens/s at one loop and 11.74 at four in a short 32+8 test. Both versions scored 10/12 on the matched one-loop check. The optional Q5/Q6 variant scored 11/12. Try it with `./install.sh --mixed` and `./dory --mixed 2`. Keep the smaller preview if memory matters.
+
 **v0.1 experimental preview** · [Download the 2.52 GB GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/Dory2.0-4B-X2-Loop-Q8-v0.1.gguf) · [Hexagon setup](HEXAGON.md) · [Test results](RESULTS.md)
 
 Dory can run the same 24 layers one to four times per token. You can change the loop count without changing model files. We tested this independent mixed-precision build on an ASUS Zenbook A16 with Snapdragon X2 Elite Extreme, 48 GB of shared memory and ARM64 Linux.

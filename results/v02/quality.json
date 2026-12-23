@@ -1,0 +1,154 @@
+[
+  [
+    {
+      "case": "subtract",
+      "target": "48",
+      "bf16": "48",
+      "preview": "48",
+      "select": "48",
+      "archived": "48",
+      "mixed": "48"
+    },
+    {
+      "case": "python",
+      "target": "5",
+      "bf16": "5",
+      "preview": "5",
+      "select": "5",
+      "archived": "5",
+      "mixed": "5"
+    },
+    {
+      "case": "lookup",
+      "target": "Kai",
+      "bf16": "Kai",
+      "preview": "Kai",
+      "select": "Kai",
+      "archived": "Kai",
+      "mixed": "Kai"
+    },
+    {
+      "case": "copy",
+      "target": "174",
+      "bf16": "74",
+      "preview": "74",
+      "select": "74",
+      "archived": "74",
+      "mixed": "74"
+    }
+  ],
+  [
+    {
+      "case": "subtract",
+      "target": "48",
+      "bf16": "48",
+      "preview": "48",
+      "select": "48",
+      "archived": "48",
+      "mixed": "48"
+    },
+    {
+      "case": "python",
+      "target": "5",
+      "bf16": "5",
+      "preview": "5",
+      "select": "5",
+      "archived": "5",
+      "mixed": "5"
+    },
+    {
+      "case": "lookup",
+      "target": "Kai",
+      "bf16": "Kai",
+      "preview": "Kai",
+      "select": "Kai",
+      "archived": "Kai",
+      "mixed": "Kai"
+    },
+    {
+      "case": "copy",
+      "target": "174",
+      "bf16": "4",
+      "preview": "74.",
+      "select": "74.",
+      "archived": "74.",
+      "mixed": "4"
+    }
+  ],
+  [
+    {
+      "case": "subtract",
+      "target": "48",
+      "bf16": "48",
+      "preview": "48",
+      "select": "48",
+      "archived": "48",
+      "mixed": "48"
+    },
+    {
+      "case": "python",
+      "target": "5",
+      "bf16": "5",
+      "preview": "5",
+      "select": "5",
+      "archived": "5",
+      "mixed": "5"
+    },
+    {
+      "case": "lookup",
+      "target": "Kai",
+      "bf16": "Kai",
+      "preview": "Kai",
+      "select": "Kai",
+      "archived": "Kai",
+      "mixed": "Kai"
+    },
+    {
+      "case": "copy",
+      "target": "174",
+      "bf16": "74.",
+      "preview": "74.",
+      "select": "74.",
+      "archived": "74.",
+      "mixed": "74."
+    }
+  ],
+  [
+    {
+      "case": "subtract",
+      "target": "48",
+      "bf16": "48",
+      "preview": "48",
+      "select": "48",
+      "archived": "48",
+      "mixed": "48"
+    },
+    {
+      "case": "python",
+      "target": "5",
+      "bf16": "5",
+      "preview": "5",
+      "select": "5",
+      "archived": "4",
+      "mixed": "5"
+    },
+    {
+      "case": "lookup",
+      "target": "Kai",
+      "bf16": "Kai",
+      "preview": "Kai",
+      "select": "Kai",
+      "archived": "Kai",
+      "mixed": "Kai"
+    },
+    {
+      "case": "copy",
+      "target": "174",
+      "bf16": "74.",
+      "preview": "74.",
+      "select": "74.",
+      "archived": "74.",
+      "mixed": "74."
+    }
+  ]
+]

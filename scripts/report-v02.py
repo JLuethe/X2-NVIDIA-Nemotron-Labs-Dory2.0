@@ -10,7 +10,17 @@ dest.mkdir(exist_ok=True)
 report = {}
 tokens = None
 sha = None
-for mode in ["cpu", "4", "8", "spec-htp", "shared", "micro", "candidate"]:
+for mode in [
+    "cpu",
+    "4",
+    "8",
+    "spec-htp",
+    "shared",
+    "micro",
+    "candidate",
+    "mixed-bench",
+    "overlap-bench",
+]:
     files = sorted((root / mode).glob("*.json"))
     if mode in ("cpu", "4", "8") and len(files) != 4:
         raise ValueError(mode)
@@ -24,7 +34,7 @@ for mode in ["cpu", "4", "8", "spec-htp", "shared", "micro", "candidate"]:
                 tokens = raw["input"]
             if raw["input"] != tokens:
                 raise ValueError(file)
-        if mode != "candidate":
+        if mode not in ("candidate", "mixed-bench"):
             if sha is None:
                 sha = raw["model_sha256"]
             if sha != raw["model_sha256"]:
@@ -62,6 +72,12 @@ for k, rows in enumerate(quality, 1):
             raise ValueError(k)
         row["archived"] = ctrl["archived"]
         row["preview"] = ctrl["preview"]
+    trial = root / "mixed-quality" / f"k{k}.json"
+    if trial.is_file():
+        for row, m in zip(rows, json.loads(trial.read_text()), strict=True):
+            if row["case"] != m["case"]:
+                raise ValueError(k)
+            row["mixed"] = m["mixed"]
 (dest / "quality.json").write_text(json.dumps(quality, indent=2) + "\n")
 for key in ["bf16", "preview", "select"]:
     print(key, sum(r[key] == r["target"] for rows in quality for r in rows))

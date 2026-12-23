@@ -1,0 +1,37 @@
+[
+  {
+    "op": "GATED_DELTA_NET+CPY",
+    "kernel": "hvx-64x32-scalar",
+    "count": 672
+  },
+  {
+    "op": "FLASH_ATTN_EXT",
+    "kernel": "hmx-f16-pipe",
+    "count": 120
+  },
+  {
+    "op": "MUL_MAT_NX",
+    "kernel": "hmx-w8a8",
+    "count": 500
+  },
+  {
+    "op": "MUL_MAT+ADD",
+    "kernel": "hmx-w8a8",
+    "count": 512
+  },
+  {
+    "op": "MUL_MAT+RMS_NORM+MUL",
+    "kernel": "hmx-w8a8+norm",
+    "count": 24
+  },
+  {
+    "op": "MUL_MAT_NX",
+    "kernel": "hmx-w8a8+norm",
+    "count": 8
+  },
+  {
+    "op": "MUL_MAT",
+    "kernel": "hmx-w8a8",
+    "count": 1068
+  }
+]

@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")"
+if [[ ${1:-} == --mixed ]]; then
+    export DORY_MODEL="$PWD/.local/v02/mixed/select.gguf"
+    shift
+fi
 export DORY_MODEL=${DORY_MODEL:-$PWD/.local/v02/select.gguf}
 export HTP_BUILD=${HTP_BUILD:-rect-eight-dma}
 export LD_LIBRARY_PATH="$PWD/.local/build/bin:${LD_LIBRARY_PATH:-/usr/lib}"

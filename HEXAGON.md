@@ -111,3 +111,7 @@ bash scripts/hexagon-build.sh
 HTP_BUILD=hexagon GGML_HEXAGON_PROFILE=1 THREADS=4 python3 scripts/x2.py htp --loops 2 --count 2
 python3 scripts/profile.py
 ```
+
+## Select v0.2
+
+The [release notes and short benchmark results](results/v02/) describe the eight-row MSM build. With this repository checked out and the prerequisites above in place, run `./install.sh`. It requires Python 3.11 or later, curl, Git, CMake, a C++ compiler, libdrm headers, Podman with amd64 emulation and access to CDSP and MSM. Set `FASTRPC_LIB` for both installation and chat if using an external FastRPC directory. Keep `./chat` for the original preview. The new launcher uses `./dory`.

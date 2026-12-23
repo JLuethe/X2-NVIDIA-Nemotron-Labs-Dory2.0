@@ -1,0 +1,5 @@
+Use /auto, /1 through /4, /new or /quit. Each used depth stays resident.
+You > Dory (1 loops) > 7
+You > You > Dory (4 loops) > 8
+You > You > Dory (1 loops) > 9
+You > Peak sampled temperature 45.7 C

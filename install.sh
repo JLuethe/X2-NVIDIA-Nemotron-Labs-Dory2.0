@@ -13,8 +13,18 @@ export LD_LIBRARY_PATH="$PWD/.local/build/bin:${LD_LIBRARY_PATH:-/usr/lib}"
 file=.local/v02/select.gguf
 mkdir -p .local/v02
 digest=12ca535ae8f3407ed0cc0687c0710bfd5c07d9c3756bc9fee6984b9330a510c5
+name=Dory2.0-4B-X2-Select-v0.2.gguf
+if [[ ${1:-} == --mixed && $# == 1 ]]; then
+    file=.local/v02/mixed/select.gguf
+    mkdir -p .local/v02/mixed
+    digest=7f5f6ccdbeae3c09c3576bba0ef7c856b23b898fdd89747802bc6dee30367aa3
+    name=Dory2.0-4B-X2-Select-Q5-Q6-v0.2.gguf
+elif (( $# )); then
+    echo 'Usage: ./install.sh [--mixed]' >&2
+    exit 2
+fi
 if [[ ! -f $file ]]; then
-    curl -fLsS -C - --retry 3 -o "$file.part" https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/Dory2.0-4B-X2-Select-v0.2.gguf
+    curl -fLsS -C - --retry 3 -o "$file.part" https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/"$name"
     echo "$digest  $file.part" | sha256sum -c -
     mv "$file.part" "$file"
 else
@@ -26,5 +36,10 @@ if [[ ! -f .local/rect-eight-dma/libggml-hexagon.so || ! -f .local/rect-eight-dm
     BUILD_ONLY=1 bash scripts/eight.sh
     bash scripts/build-dma.sh rect-eight
 fi
-DORY_MODEL=$file HTP_BUILD=rect-eight-dma python3 scripts/x2.py htp --loops 1 --count 1
-echo 'Ready. Start ./dory 2 or ./dory auto'
+DORY_MODEL=$file HTP_BUILD=rect-eight-dma python3 scripts/x2.py htp --loops 1 --count 1 | tee .local/v02/install.log
+grep -q "addition .42. True " .local/v02/install.log
+if [[ $file == */mixed/* ]]; then
+    echo 'Ready. Start ./dory --mixed 2 or ./dory --mixed auto'
+else
+    echo 'Ready. Start ./dory 2 or ./dory auto'
+fi

@@ -9,10 +9,15 @@ from phase1 import CASES, ask, server
 
 root = Path(".local/v02")
 k = int(sys.argv[1])
+if sys.argv[2:] not in ([], ["--preview"], ["--mixed"]):
+    raise ValueError("unknown variant")
 preview = sys.argv[2:] == ["--preview"]
-folder = root / ("control" if preview else "quality")
+mixed = sys.argv[2:] == ["--mixed"]
+folder = root / ("control" if preview else "mixed-quality" if mixed else "quality")
 os.environ.update(
-    DORY_MODEL=".local/dory-x2-loop-q8.gguf" if preview else str(root / "select.gguf"),
+    DORY_MODEL=".local/dory-x2-loop-q8.gguf"
+    if preview
+    else str(root / ("mixed" if mixed else ".") / "select.gguf"),
     DORY_CACHE="per_loop",
     GGML_HEXAGON_GDN_SELECT="2",
 )
@@ -29,7 +34,11 @@ with server("rect", k, build="rect-eight-dma", log_dir=folder) as infer:
                 target=target,
                 bf16=refs["bf16"][i]["answer"],
                 archived=refs["rect"][i]["answer"],
-                **({"preview": text} if preview else {"select": text}),
+                **(
+                    {"preview": text}
+                    if preview
+                    else {"mixed" if mixed else "select": text}
+                ),
             )
         )
         print(k, rows[-1], flush=True)

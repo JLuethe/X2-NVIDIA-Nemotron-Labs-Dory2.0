@@ -1,0 +1,11 @@
+group,seed,value_scale,heads,tokens,inputs,initial_state,max_output_error,max_state_error
+cpu128,500001,1,1,1,direct,random,2.82360484e-09,1.9192374e-08
+cpu64,500002,1,97,1,direct,random,6.02602958e-09,4.33468099e-08
+rounding,500101,1,96,1,staged,random,1.70527193e-08,1.08013896e-07
+rounding,500103,1,96,3,staged,random,1.62447749e-08,1.20386657e-07
+rounding,500115,1,96,15,staged,random,3.98639766e-08,2.44375672e-07
+rounding,500116,1,96,16,staged,random,3.18205382e-08,2.1293993e-07
+rounding,500117,1,96,17,staged,random,2.78600523e-08,2.75927528e-07
+rounding,500133,1,96,33,staged,random,3.08425419e-08,2.51448581e-07
+rounding,500148,1,96,48,staged,random,3.8151334e-08,2.87101626e-07
+rounding,500199,1,96,99,staged,random,5.23676364e-08,3.73406345e-07
