@@ -6,6 +6,19 @@
 
 Dory can run the same 24 layers one to four times per token. You can change the loop count without changing model files. We tested this independent mixed-precision build on an ASUS Zenbook A16 with Snapdragon X2 Elite Extreme, 48 GB of shared memory and ARM64 Linux.
 
+## Current status
+
+The [2.52 GB mixed-precision GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) is public. The [64 × 32 Hexagon kernel](kernels/) shown as “Next up” in the illustration now runs on the Zenbook. It is opt-in and uses the same weights.
+
+| Check | Result |
+|---|---|
+| [Kernel arithmetic](results/rect/errors.csv) | All 34 cases passed. Maximum absolute state error was below 0.0000004. |
+| [Hexagon execution](results/rect/trace-example.txt) | 408 rectangular update records in the two-loop probe including warm-up. |
+| [Answer comparison](results/rect/summary.json) | All 48 answers matched the previous build. Both missed the same one-loop question. |
+| [Speed comparison](kernels/README.md) | Median inference time fell from 872 to 752 ms at one loop and from 1,301 to 1,121 ms at two loops. |
+
+The timing test used 128 input tokens and 16 generated tokens. The answer checks used 12 prompts at four loop counts. Longer conversations, sustained speed and accuracy on unseen tasks are still open.
+
 ## Try it locally
 
 For the Oryon CPU, start with the [Linux build requirements](RUN.md). You can skip the Qualcomm SDK. If you already have the repository, start from the build step in its root directory.
@@ -24,7 +37,7 @@ For the Hexagon NPU, complete the [v81 and FastRPC setup](HEXAGON.md) with the f
 
 We quantized [NVIDIA’s 8.24 GB BF16 GGUF](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF/tree/a08b6fd522cfca5b2a5d63cb075073da944125c9) directly, without fine-tuning. The Q8 in the filename refers to 235 loop-control, adapter and state-update matrices. Another 232 matrices use Q4_0, the output head uses Q6_K and 306 tensors remain F32. The [tensor report](results/x2/layout.json) includes both file hashes. We still need to compare this layout with standard presets at similar file sizes.
 
-## What we measured
+## Original preview measurements
 
 Hexagon processed prompts about twice as fast, while Oryon generated more tokens per second. These are medians of three warm runs with 128 input tokens and 16 generated tokens. The Hexagon configuration also uses the CPU.
 
