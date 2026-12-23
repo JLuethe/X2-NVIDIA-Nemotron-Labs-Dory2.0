@@ -19,3 +19,5 @@ bash scripts/kl.sh
 ```
 
 Local artifacts stay under `.local/study/`. The KL probe uses a separate development passage, one 32-token chunk and one loop. The saved logits include the exact input token IDs. The preliminary tensor screen samples up to 64 evenly spaced rows per tensor and measures relative reconstruction error. Model-level sensitivity still requires controlled perturbations. No new GGUF is approved for release by this recipe alone.
+
+The combiner checks that collected tensors in physical blocks 14–37 have observation counts proportional to 1, 2, 3 and 4. Counts must remain constant elsewhere. It stops on missing visits, mismatched tensor sets or nonfinite statistics. Run `.local/bench-env/bin/python scripts/test-combine.py` to exercise the rule with small synthetic inputs. Passing that test alone does not validate the Dory matrices.

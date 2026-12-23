@@ -16,3 +16,10 @@ fi
 "$py" scripts/sensitivity.py >.local/study/sensitivity.tmp && mv .local/study/sensitivity.{tmp,csv}
 bash scripts/kl.sh || echo "KL probe needs investigation" >&2
 python scripts/matrix.py cpu-cache cpu-quality cpu
+for device in rect cpu; do
+    if python evaluation/run.py --device "$device"; then
+        python evaluation/report.py .local/study/eval/"$device"-k?.jsonl >".local/study/eval/$device-summary.json"
+    else
+        echo "Incomplete evaluation for $device" >&2
+    fi
+done

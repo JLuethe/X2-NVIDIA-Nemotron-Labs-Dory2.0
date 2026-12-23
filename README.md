@@ -71,3 +71,9 @@ Thanks to NVIDIA’s Nemotron team and [Shantanu Acharya](https://github.com/ggm
 ## License
 
 Our original code and documentation use the [MIT License](LICENSE). NVIDIA’s weights and this quantization use [OpenMDW 1.1](https://openmdw.ai/license/1-1/). See the [Hugging Face model card](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) and [NVIDIA’s base model](https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16).
+
+## Ongoing experiments
+
+The [roadmap](ROADMAP.md) links each completed task to evidence. The [calibration pilot](calibration/) tests how often shared weights are observed at each loop count. The [four versus eight row experiment](results/phase2/#four-and-eight-rows-per-update) and [frozen evaluation](evaluation/) have separate correctness checks.
+
+Recent full-model retries encountered FastRPC allocation failures on the test laptop. Earlier on-device measurements remain specific to their recorded builds. The experimental [compact layout](results/compact/) has passed direct operator checks. Use the preview as the control until the candidate passes full-model testing.

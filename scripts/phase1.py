@@ -33,7 +33,10 @@ CASES = [
 
 
 @contextmanager
-def server(device, k):
+def server(device, k, *, log_dir=OUT):
+    if device not in {"cpu", "rect", "fast", "bf16"} or k not in range(1, 5):
+        raise ValueError("invalid backend or loop count")
+    log_dir.mkdir(exist_ok=True, parents=True)
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = str(sock.getsockname()[1])
@@ -47,7 +50,7 @@ def server(device, k):
         cmd = [
             sys.executable,
             "scripts/x2.py",
-            "htp",
+            "cpu" if device == "cpu" else "htp",
             "--loops",
             str(k),
             "--serve",
@@ -111,7 +114,7 @@ def server(device, k):
         with urlopen(req, timeout=120) as response:
             return json.load(response)
 
-    with (OUT / f"{device}-{k}.log").open("w") as log:
+    with (log_dir / f"{device}-{k}.log").open("w") as log:
         p = subprocess.Popen(cmd, env=env, stdout=log, stderr=log)
         try:
             deadline = time.monotonic() + 90

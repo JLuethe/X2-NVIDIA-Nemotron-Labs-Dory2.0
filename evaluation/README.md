@@ -8,4 +8,6 @@ Trim whitespace and compare exact text. JSON requires matching keys, types and v
 
 Run `python evaluation/freeze.py` and `sha256sum -c evaluation/SHA256SUMS` from the repository root.
 
-Run `python evaluation/run.py` after installing the rectangular backend. The runner checks the frozen hashes and appends per-request results to `.local/study/heldout-k{1,2,3,4}.jsonl`. Resume only with unchanged model and backend files. A partial file does not constitute a score. The separate `kl.txt` passage is for development and is excluded from the 400 tasks.
+Run `python evaluation/run.py` after installing the rectangular backend. The runner checks the frozen hashes and appends per-request results to `.local/study/eval/rect-k{1,2,3,4}.jsonl`. Resume only with unchanged model and backend files. A partial file does not constitute a score. The separate `kl.txt` passage is for development and is excluded from the 400 tasks.
+
+The same frozen split and scoring apply to the additional CPU control. Use `python evaluation/run.py --device cpu`. The runner fingerprints the model and server before starting each loop count and checks the fingerprints on resume. Three consecutive transport or response errors interrupt the run. The saved failed requests still count toward cost. Use `python evaluation/report.py .local/study/eval/*-k?.jsonl` to rescore complete files. Keep any CPU-quota measurements separate from unrestricted performance results.
