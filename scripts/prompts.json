@@ -1,0 +1,14 @@
+[
+  ["addition", "What is 17 + 25? Reply with the number only.", "42"],
+  ["product", "What is 13 multiplied by 7? Reply with the number only.", "91"],
+  ["change", "I had 30 apples, gave away 8 and ate 2. How many remain? Reply with the number only.", "20"],
+  ["code", "What does Python print for print(2 ** 5)? Reply only with the output.", "32"],
+  ["slice", "In Python, what is printed by print('snapdragon'[:4])? Reply only with the output.", "snap"],
+  ["sort", "Sort 8, 2, 5 in ascending order. Reply with a JSON array only.", "[2,5,8]"],
+  ["lookup", "The red bin holds pens. The blue bin holds clips. Which bin holds clips? Reply only with its color in lowercase.", "blue"],
+  ["extract", "Record: ID 275, room 19, count 6. Return only the room number.", "19"],
+  ["missing", "The receipt lists milk and tea. Does it list coffee? Reply only yes or no in lowercase.", "no"],
+  ["format", "Return only a JSON object with key count and integer value 3.", "{\"count\":3}"],
+  ["copy", "Copy this identifier exactly and output nothing else: ZX-482", "ZX-482"],
+  ["case", "Convert river to uppercase. Output only the result.", "RIVER"]
+]
