@@ -1,0 +1,27 @@
+--- a/src/models/dory2.cpp
++++ b/src/models/dory2.cpp
+@@ -181,8 +181,15 @@
+     struct table_input final : llm_graph_input_i {
+         ggml_tensor * dst;
+         const std::vector<float> * values;
++        // Only the lifetime of this graph instance is shared. Rebuilds must reload.
++        ggml_backend_buffer_t uploaded = nullptr;
++        void * address = nullptr;
+         void set_input(const llama_ubatch *) override {
++            if (uploaded && dst->buffer == uploaded && dst->data == address) return;
+             ggml_backend_tensor_set(dst, values->data(), 0, values->size()*sizeof(float));
++            uploaded = dst->buffer;
++            address = dst->data;
++            if (getenv("DORY_TRACE_TABLE")) fprintf(stderr, "Dory upload %zu bytes\n", values->size()*sizeof(float));
+         }
+         bool can_reuse(const llm_graph_params &) override { return true; }
+     };
+@@ -199,6 +206,8 @@
+     table->values = &values;
+     auto * data = table->dst = ggml_new_tensor_1d(ctx0, GGML_TYPE_F32, count);
+     ggml_set_input(data);
++    // Pin the storage for the whole execution, including after its final read.
++    ggml_set_output(data);
+     ggml_set_name(data, "dory_condition_table");
+     res->add_input(std::move(table));
+     auto * alpha = ggml_view_1d(ctx0, data, 3072, 0);

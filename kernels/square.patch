@@ -1,0 +1,101 @@
+--- a/ggml/src/ggml-hexagon/htp/matmul-hvx.c
++++ b/ggml/src/ggml-hexagon/htp/matmul-hvx.c
+@@ -97,6 +97,15 @@
+     uint32_t vtcm_act_size_per_hvx;
+     uint32_t vtcm_dst_size_per_hvx;
+ };
++
++// Reproduce the intermediate FP16 rounding of the split ReGLU graph.
++static void dory_store_relu_square(void * restrict dst, uint32_t rows, HVX_Vector sum, const void * restrict unused) {
++    (void) unused;
++    sum = Q6_Vsf_vmax_VsfVsf(hvx_vec_splat_f32(-65504.0f), Q6_Vsf_vmin_VsfVsf(hvx_vec_splat_f32(65504.0f), sum));
++    HVX_Vector x = hvx_vec_f32_to_f16(sum, Q6_V_vzero());
++    HVX_Vector y = hvx_vec_mul_f16_f16(Q6_Vhf_vmax_VhfVhf(x, Q6_V_vzero()), x);
++    hvx_vec_store_u(dst, rows * sizeof(__fp16), y);
++}
+ 
+ static void hvx_mm_2d_tiled(const htp_thread_t * th, unsigned int nth, unsigned int ith, void * data) {
+     htp_matmul_preamble;
+@@ -1793,6 +1802,11 @@
+     } else {
+         mmctx->store_row = resolve_hvx_tiled_store_row_fn(dst_elem_size, bias != NULL && !is_batched, bias_elem_size);
+     }
++    if (octx->op_params[7] == 0x44535152) {
++        // Only the single-token tiled path uses the row store for this epilogue.
++        if (!use_mv || !is_tiled || scale || bias || dst_elem_size != sizeof(__fp16)) return HTP_STATUS_NO_SUPPORT;
++        mmctx->store_row = dory_store_relu_square;
++    }
+     mmctx->flat_store_1x1 = resolve_hvx_flat_store_1x1_fn(dst_elem_size);
+     mmctx->flat_store_2x1 = resolve_hvx_flat_store_2x1_fn(dst_elem_size);
+ 
+--- a/ggml/src/ggml-hexagon/htp-fusion.cpp
++++ b/ggml/src/ggml-hexagon/htp-fusion.cpp
+@@ -981,7 +981,11 @@
+              op == GGML_OP_MUL      || op == GGML_OP_DIV   || op == GGML_OP_MUL_MAT_ID ||
+              op == GGML_OP_SSM_CONV ||
+              (op == GGML_OP_MUL_MAT && !htp_is_hadamard(node))) &&
+-            ggml_node_has_n_uses(graph, i, 1)) {
++            (ggml_node_has_n_uses(graph, i, 1) ||
++             (op == GGML_OP_MUL_MAT && i + 1 < graph->n_nodes &&
++              graph->nodes[i+1]->op == GGML_OP_GLU &&
++              graph->nodes[i+1]->src[0] == node && graph->nodes[i+1]->src[1] == node &&
++              ggml_node_has_n_uses(graph, i, 2)))) {
+             ggml_hexagon_tensor_set_flags(node, HTP_TENSOR_FUSEABLE);
+         }
+     }
+@@ -990,7 +994,24 @@
+ bool htp_fusion_try_fuse(const struct ggml_hexagon_session * sess, struct htp_opnode & prev, const struct htp_opnode & cur) {
+     if (!opt_opfusion) return false;
+     if (!prev.node || !cur.node) return false;
+-    if (!cur.fused.empty()) return false;
++    if (!cur.fused.empty() || prev.params[7] == 0x44535152) return false;
++
++    // Only ReGLU(x,x) after a single-token packed Dory up projection.
++    if (cur.opcode == HTP_OP_GLU_REGLU && prev.opcode == HTP_OP_MUL_MAT &&
++        prev.fused.empty() && prev.inputs.size() == 2 && cur.inputs.size() == 2 &&
++        cur.node->src[0] == prev.node && cur.node->src[1] == prev.node &&
++        ggml_hexagon_tensor_is_fuseable(prev.node) && ggml_hexagon_tensor_is_tiled(prev.src0()) &&
++        prev.src0()->type == GGML_TYPE_Q4_0 && prev.src0()->ne[0] == 3072 &&
++        htp_effective_type(prev.dst()) == GGML_TYPE_F16 && htp_effective_type(cur.dst()) == GGML_TYPE_F16 &&
++        prev.dst()->ne[0] == 12288 && ggml_nrows(prev.dst()) == 1 &&
++        ggml_are_same_shape(prev.dst(), cur.dst()) && ggml_is_contiguous(cur.dst()) &&
++        !htp_tensors_overlap(cur.dst(), prev.src0()) && !htp_tensors_overlap(cur.dst(), prev.src1()) &&
++        !prev.kparams<htp_mm_kernel_params>()->n_hmx && !prev.kparams<htp_mm_kernel_params>()->scale_mask) {
++        prev.outputs = {cur.dst()};
++        prev.params[7] = 0x44535152;
++        prev.fused.push_back(cur.node);
++        return true;
++    }
+ 
+     switch (cur.opcode) {
+         case HTP_OP_RMS_NORM: {
+--- a/ggml/src/ggml-hexagon/htp-lower.cpp
++++ b/ggml/src/ggml-hexagon/htp-lower.cpp
+@@ -1,6 +1,7 @@
+ #include "htp-lower.h"
+ 
+ #include "htp-common.h"
++#include "htp-fusion.h"
+ #include "htp-kparams.h"
+ #include "htp-opnode.h"
+ 
+@@ -1288,6 +1289,19 @@
+         }
+     }
+ 
++    // Precision is final here. Fuse before the GLU output is reshaped into a dummy tensor.
++    if (opt_opfusion) {
++        size_t keep = 0;
++        for (size_t i = 0; i < nodes.size(); ++i) {
++            if (keep && nodes[i].opcode == HTP_OP_GLU_REGLU &&
++                nodes[keep-1].opcode == HTP_OP_MUL_MAT &&
++                htp_fusion_try_fuse(sess, nodes[keep-1], nodes[i])) continue;
++            if (keep != i) nodes[keep] = std::move(nodes[i]);
++            ++keep;
++        }
++        nodes.resize(keep);
++    }
++
+     for (htp_opnode & node : nodes) {
+         htp_lower_opnode(sess, node);
+     }

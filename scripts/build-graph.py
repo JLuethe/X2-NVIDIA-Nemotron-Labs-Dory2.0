@@ -14,7 +14,10 @@ parser.add_argument("--decode-features", action="store_true")
 parser.add_argument("--glu", action="store_true")
 parser.add_argument("--learned", action="store_true")
 parser.add_argument("--views", action="store_true")
+parser.add_argument("--resident", action="store_true")
 args = parser.parse_args()
+if args.resident:
+    args.views = True
 if args.views:
     args.learned = True
 if args.learned:
@@ -32,6 +35,8 @@ if args.learned:
     out = root / ".local/v05/learned"
 if args.views:
     out = root / ".local/v05/views"
+if args.resident:
+    out = root / ".local/v06/resident"
 dest = out / "src/models/dory2.cpp"
 dest.parent.mkdir(parents=True, exist_ok=True)
 dest.write_bytes(src.read_bytes())
@@ -46,6 +51,8 @@ if args.learned:
     patches.append("learned")
 if args.views:
     patches.append("views")
+if args.resident:
+    patches.append("resident")
 for patch in patches:
     subprocess.run(["git", "apply", "--no-index", str(root / "kernels" / (patch + ".patch"))],
                    cwd=out, check=True)
