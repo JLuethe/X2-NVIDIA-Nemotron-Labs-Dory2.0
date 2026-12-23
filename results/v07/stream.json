@@ -1,0 +1,78 @@
+{
+  "views": [
+    {
+      "ms": 598.02,
+      "turns": 1,
+      "answer": "40",
+      "target": "40"
+    },
+    {
+      "ms": 598.7,
+      "turns": 1,
+      "answer": "41",
+      "target": "41"
+    },
+    {
+      "ms": 598.06,
+      "turns": 1,
+      "answer": "42",
+      "target": "42"
+    },
+    {
+      "ms": 600.26,
+      "turns": 1,
+      "answer": "43",
+      "target": "43"
+    },
+    {
+      "ms": 832.37,
+      "turns": 3,
+      "answer": "45",
+      "target": "45"
+    },
+    {
+      "ms": 833.98,
+      "turns": 3,
+      "answer": "46",
+      "target": "46"
+    }
+  ],
+  "phases": [
+    {
+      "ms": 608.51,
+      "turns": 1,
+      "answer": "40",
+      "target": "40"
+    },
+    {
+      "ms": 590.52,
+      "turns": 1,
+      "answer": "41",
+      "target": "41"
+    },
+    {
+      "ms": 590.08,
+      "turns": 1,
+      "answer": "42",
+      "target": "42"
+    },
+    {
+      "ms": 594.23,
+      "turns": 1,
+      "answer": "43",
+      "target": "43"
+    },
+    {
+      "ms": 823.64,
+      "turns": 3,
+      "answer": "45",
+      "target": "45"
+    },
+    {
+      "ms": 821.38,
+      "turns": 3,
+      "answer": "46",
+      "target": "46"
+    }
+  ]
+}

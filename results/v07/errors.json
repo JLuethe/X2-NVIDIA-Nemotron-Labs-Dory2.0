@@ -1,0 +1,41 @@
+{
+  "control": {
+    "3": {
+      "max_output_error": 0.000158691591,
+      "max_state_error": 0.00120447725
+    },
+    "4": {
+      "max_output_error": 0.000158691591,
+      "max_state_error": 0.00120447725
+    },
+    "5": {
+      "max_output_error": 0.000158691591,
+      "max_state_error": 0.00120447725
+    }
+  },
+  "pack4": {
+    "3": {
+      "max_output_error": 0.000158691591,
+      "max_state_error": 0.00120447725
+    },
+    "4": {
+      "max_output_error": 0.000158691591,
+      "max_state_error": 0.00120447725
+    },
+    "5": {
+      "max_output_error": 0.000158691591,
+      "max_state_error": 0.00120447725
+    }
+  },
+  "pipeline": {
+    "3": {
+      "max_output_error": 0.000158691591,
+      "max_state_error": 0.00120447725
+    },
+    "4": {
+      "max_output_error": 0.000158691591,
+      "max_state_error": 0.00120447725
+    }
+  },
+  "decay": {}
+}

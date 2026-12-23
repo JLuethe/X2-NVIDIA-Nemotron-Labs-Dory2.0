@@ -1,0 +1,136 @@
+{
+  "hvx": [
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "1",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "1.96896695e-09",
+      "max_state_error": "2.08879536e-08",
+      "kernel": "hvx-64x32-scalar",
+      "us": 16
+    },
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "2",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "2.26652976e-09",
+      "max_state_error": "2.0960375e-08",
+      "kernel": "hvx-64x32-scalar",
+      "us": 17
+    },
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "4",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "2.70842892e-09",
+      "max_state_error": "2.19123359e-08",
+      "kernel": "hvx-64x32-scalar",
+      "us": 17
+    },
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "8",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "2.16799743e-09",
+      "max_state_error": "3.18920359e-08",
+      "kernel": "hvx-64x32-scalar",
+      "us": 18
+    },
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "96",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "5.09722185e-09",
+      "max_state_error": "3.36168727e-08",
+      "kernel": "hvx-64x32-scalar",
+      "us": 62
+    }
+  ],
+  "hmx": [
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "1",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "5.48288767e-06",
+      "max_state_error": "8.51216095e-05",
+      "kernel": "hmx-padded-scalar",
+      "us": 51
+    },
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "2",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "2.07814758e-05",
+      "max_state_error": "0.00012129374",
+      "kernel": "hmx-padded-scalar",
+      "us": 49
+    },
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "4",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "1.70208279e-05",
+      "max_state_error": "0.000151261796",
+      "kernel": "hmx-padded-scalar",
+      "us": 47
+    },
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "8",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "1.47455106e-05",
+      "max_state_error": "0.00012581934",
+      "kernel": "hmx-padded-scalar",
+      "us": 50
+    },
+    {
+      "group": "rounding",
+      "seed": "960003",
+      "value_scale": "1",
+      "heads": "96",
+      "tokens": "3",
+      "inputs": "staged",
+      "initial_state": "zero",
+      "max_output_error": "2.63379119e-05",
+      "max_state_error": "0.0002151427",
+      "kernel": "hmx-padded-scalar",
+      "us": 377
+    }
+  ]
+}

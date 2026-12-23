@@ -1,0 +1,1046 @@
+{
+  "control": {
+    "samples": 21,
+    "median_batch_us": 54916,
+    "median_gap_us": 88.17,
+    "logical_matrix_bytes": 4952457216,
+    "logical_GB_s": 90.04,
+    "hmx_tagged_us": 0.0,
+    "max_vtcm_bytes": 8368128,
+    "operators": {
+      "ffn_up": {
+        "calls": 53,
+        "median_us": 10660.34
+      },
+      "attn_v+attn_k+attn_q+ssm_alpha": {
+        "calls": 55,
+        "median_us": 10633.69
+      },
+      "ffn_down": {
+        "calls": 53,
+        "median_us": 9415.88
+      },
+      "output": {
+        "calls": 1,
+        "median_us": 3769.78
+      },
+      "ssm_beta+attn_gate": {
+        "calls": 55,
+        "median_us": 3319.77
+      },
+      "ssm_out": {
+        "calls": 56,
+        "median_us": 3125.04
+      },
+      "GATED_DELTA_NET+CPY": {
+        "calls": 56,
+        "median_us": 2640.0
+      },
+      "loop_adapter_down": {
+        "calls": 110,
+        "median_us": 1487.36
+      },
+      "attn_q+attn_v+attn_k": {
+        "calls": 15,
+        "median_us": 1391.54
+      },
+      "loop_adapter_up": {
+        "calls": 110,
+        "median_us": 1253.09
+      },
+      "REPEAT": {
+        "calls": 112,
+        "median_us": 1232.69
+      },
+      "MUL": {
+        "calls": 456,
+        "median_us": 1077.14
+      },
+      "attn_output": {
+        "calls": 15,
+        "median_us": 820.98
+      },
+      "ADD": {
+        "calls": 294,
+        "median_us": 674.02
+      },
+      "SSM_CONV+CONCAT+CPY+SILU": {
+        "calls": 56,
+        "median_us": 520.89
+      },
+      "RMS_NORM+MUL": {
+        "calls": 128,
+        "median_us": 504.99
+      },
+      "state_update": {
+        "calls": 4,
+        "median_us": 402.42
+      },
+      "RMS_NORM+SCALE": {
+        "calls": 112,
+        "median_us": 258.82
+      },
+      "CONCAT": {
+        "calls": 112,
+        "median_us": 252.92
+      },
+      "FLASH_ATTN_EXT": {
+        "calls": 15,
+        "median_us": 182.88
+      },
+      "attn_v+attn_q+ssm_alpha+ssm_beta": {
+        "calls": 1,
+        "median_us": 178.43
+      },
+      "SWIGLU+RMS_NORM": {
+        "calls": 56,
+        "median_us": 152.84
+      },
+      "SIGMOID": {
+        "calls": 56,
+        "median_us": 147.77
+      },
+      "REGLU": {
+        "calls": 53,
+        "median_us": 126.78
+      },
+      "SOFTPLUS": {
+        "calls": 56,
+        "median_us": 121.21
+      },
+      "PAD": {
+        "calls": 56,
+        "median_us": 105.74
+      },
+      "SET_ROWS": {
+        "calls": 30,
+        "median_us": 97.96
+      },
+      "attn_gate": {
+        "calls": 1,
+        "median_us": 56.07
+      },
+      "attn_k": {
+        "calls": 1,
+        "median_us": 50.32
+      },
+      "GET_ROWS": {
+        "calls": 2,
+        "median_us": 35.96
+      },
+      "SUB": {
+        "calls": 8,
+        "median_us": 20.05
+      },
+      "SIGMOID+MUL": {
+        "calls": 4,
+        "median_us": 17.0
+      }
+    },
+    "decode_batches": 2,
+    "graph_hits": {},
+    "blk_30_us": 64.0,
+    "blk_18_us": 61.999
+  },
+  "pack4": {
+    "samples": 21,
+    "median_batch_us": 54428,
+    "median_gap_us": 88.07,
+    "logical_matrix_bytes": 4952457216,
+    "logical_GB_s": 90.82,
+    "hmx_tagged_us": 0.0,
+    "max_vtcm_bytes": 8368128,
+    "operators": {
+      "ffn_up": {
+        "calls": 53,
+        "median_us": 10516.84
+      },
+      "attn_v+attn_k+attn_q+ssm_alpha": {
+        "calls": 55,
+        "median_us": 10477.84
+      },
+      "ffn_down": {
+        "calls": 53,
+        "median_us": 9536.93
+      },
+      "output": {
+        "calls": 1,
+        "median_us": 3781.77
+      },
+      "ssm_beta+attn_gate": {
+        "calls": 55,
+        "median_us": 3265.55
+      },
+      "ssm_out": {
+        "calls": 56,
+        "median_us": 3092.25
+      },
+      "GATED_DELTA_NET+CPY": {
+        "calls": 56,
+        "median_us": 2629.95
+      },
+      "loop_adapter_down": {
+        "calls": 110,
+        "median_us": 1470.91
+      },
+      "attn_q+attn_v+attn_k": {
+        "calls": 15,
+        "median_us": 1339.44
+      },
+      "loop_adapter_up": {
+        "calls": 110,
+        "median_us": 1224.95
+      },
+      "REPEAT": {
+        "calls": 112,
+        "median_us": 1217.49
+      },
+      "MUL": {
+        "calls": 456,
+        "median_us": 1069.3
+      },
+      "attn_output": {
+        "calls": 15,
+        "median_us": 809.2
+      },
+      "ADD": {
+        "calls": 294,
+        "median_us": 670.18
+      },
+      "SSM_CONV+CONCAT+CPY+SILU": {
+        "calls": 56,
+        "median_us": 515.83
+      },
+      "RMS_NORM+MUL": {
+        "calls": 128,
+        "median_us": 499.2
+      },
+      "state_update": {
+        "calls": 4,
+        "median_us": 366.44
+      },
+      "RMS_NORM+SCALE": {
+        "calls": 112,
+        "median_us": 257.14
+      },
+      "CONCAT": {
+        "calls": 112,
+        "median_us": 248.49
+      },
+      "FLASH_ATTN_EXT": {
+        "calls": 15,
+        "median_us": 184.99
+      },
+      "attn_v+attn_q+ssm_alpha+ssm_beta": {
+        "calls": 1,
+        "median_us": 178.37
+      },
+      "SWIGLU+RMS_NORM": {
+        "calls": 56,
+        "median_us": 140.71
+      },
+      "SIGMOID": {
+        "calls": 56,
+        "median_us": 140.41
+      },
+      "REGLU": {
+        "calls": 53,
+        "median_us": 125.42
+      },
+      "SOFTPLUS": {
+        "calls": 56,
+        "median_us": 118.08
+      },
+      "PAD": {
+        "calls": 56,
+        "median_us": 104.91
+      },
+      "SET_ROWS": {
+        "calls": 30,
+        "median_us": 96.08
+      },
+      "attn_gate": {
+        "calls": 1,
+        "median_us": 54.98
+      },
+      "attn_k": {
+        "calls": 1,
+        "median_us": 51.95
+      },
+      "GET_ROWS": {
+        "calls": 2,
+        "median_us": 35.84
+      },
+      "SUB": {
+        "calls": 8,
+        "median_us": 20.51
+      },
+      "SIGMOID+MUL": {
+        "calls": 4,
+        "median_us": 16.32
+      }
+    },
+    "decode_batches": 2,
+    "graph_hits": {},
+    "blk_30_us": 61.999,
+    "blk_18_us": 62.999
+  },
+  "direct": {
+    "samples": 21,
+    "median_batch_us": 55947,
+    "median_gap_us": 88.0,
+    "logical_matrix_bytes": 4952457216,
+    "logical_GB_s": 88.38,
+    "hmx_tagged_us": 0.0,
+    "max_vtcm_bytes": 8368128,
+    "operators": {
+      "attn_v+attn_k+attn_q+ssm_alpha": {
+        "calls": 55,
+        "median_us": 11108.32
+      },
+      "ffn_up": {
+        "calls": 53,
+        "median_us": 10661.38
+      },
+      "ffn_down": {
+        "calls": 53,
+        "median_us": 9545.5
+      },
+      "output": {
+        "calls": 1,
+        "median_us": 3792.76
+      },
+      "ssm_beta+attn_gate": {
+        "calls": 55,
+        "median_us": 3595.27
+      },
+      "ssm_out": {
+        "calls": 56,
+        "median_us": 3170.84
+      },
+      "GATED_DELTA_NET+CPY": {
+        "calls": 56,
+        "median_us": 2636.09
+      },
+      "loop_adapter_down": {
+        "calls": 110,
+        "median_us": 1487.29
+      },
+      "attn_q+attn_v+attn_k": {
+        "calls": 15,
+        "median_us": 1440.14
+      },
+      "loop_adapter_up": {
+        "calls": 110,
+        "median_us": 1259.98
+      },
+      "REPEAT": {
+        "calls": 112,
+        "median_us": 1249.48
+      },
+      "MUL": {
+        "calls": 456,
+        "median_us": 1085.11
+      },
+      "attn_output": {
+        "calls": 15,
+        "median_us": 837.88
+      },
+      "ADD": {
+        "calls": 294,
+        "median_us": 676.22
+      },
+      "SSM_CONV+CONCAT+CPY+SILU": {
+        "calls": 56,
+        "median_us": 516.5
+      },
+      "RMS_NORM+MUL": {
+        "calls": 128,
+        "median_us": 502.85
+      },
+      "state_update": {
+        "calls": 4,
+        "median_us": 399.75
+      },
+      "RMS_NORM+SCALE": {
+        "calls": 112,
+        "median_us": 258.98
+      },
+      "CONCAT": {
+        "calls": 112,
+        "median_us": 254.67
+      },
+      "FLASH_ATTN_EXT": {
+        "calls": 15,
+        "median_us": 186.68
+      },
+      "attn_v+attn_q+ssm_alpha+ssm_beta": {
+        "calls": 1,
+        "median_us": 185.44
+      },
+      "SWIGLU+RMS_NORM": {
+        "calls": 56,
+        "median_us": 153.45
+      },
+      "SIGMOID": {
+        "calls": 56,
+        "median_us": 146.83
+      },
+      "REGLU": {
+        "calls": 53,
+        "median_us": 126.12
+      },
+      "SOFTPLUS": {
+        "calls": 56,
+        "median_us": 120.0
+      },
+      "PAD": {
+        "calls": 56,
+        "median_us": 104.09
+      },
+      "SET_ROWS": {
+        "calls": 30,
+        "median_us": 102.9
+      },
+      "attn_gate": {
+        "calls": 1,
+        "median_us": 56.07
+      },
+      "attn_k": {
+        "calls": 1,
+        "median_us": 50.7
+      },
+      "GET_ROWS": {
+        "calls": 2,
+        "median_us": 35.48
+      },
+      "SUB": {
+        "calls": 8,
+        "median_us": 20.16
+      },
+      "SIGMOID+MUL": {
+        "calls": 4,
+        "median_us": 17.2
+      }
+    },
+    "decode_batches": 2,
+    "graph_hits": {},
+    "blk_30_us": 65.0,
+    "blk_18_us": 61.001
+  },
+  "static": {
+    "samples": 21,
+    "median_batch_us": 54571,
+    "median_gap_us": 88.48,
+    "logical_matrix_bytes": 4952457216,
+    "logical_GB_s": 90.6,
+    "hmx_tagged_us": 0.0,
+    "max_vtcm_bytes": 8368128,
+    "operators": {
+      "ffn_up": {
+        "calls": 53,
+        "median_us": 10576.43
+      },
+      "attn_v+attn_k+attn_q+ssm_alpha": {
+        "calls": 55,
+        "median_us": 10522.45
+      },
+      "ffn_down": {
+        "calls": 53,
+        "median_us": 9489.79
+      },
+      "output": {
+        "calls": 1,
+        "median_us": 3769.94
+      },
+      "ssm_beta+attn_gate": {
+        "calls": 55,
+        "median_us": 3251.26
+      },
+      "ssm_out": {
+        "calls": 56,
+        "median_us": 3115.55
+      },
+      "GATED_DELTA_NET+CPY": {
+        "calls": 56,
+        "median_us": 2635.16
+      },
+      "loop_adapter_down": {
+        "calls": 110,
+        "median_us": 1472.94
+      },
+      "attn_q+attn_v+attn_k": {
+        "calls": 15,
+        "median_us": 1361.01
+      },
+      "loop_adapter_up": {
+        "calls": 110,
+        "median_us": 1234.16
+      },
+      "REPEAT": {
+        "calls": 112,
+        "median_us": 1217.42
+      },
+      "MUL": {
+        "calls": 456,
+        "median_us": 1078.63
+      },
+      "attn_output": {
+        "calls": 15,
+        "median_us": 815.76
+      },
+      "ADD": {
+        "calls": 294,
+        "median_us": 674.67
+      },
+      "SSM_CONV+CONCAT+CPY+SILU": {
+        "calls": 56,
+        "median_us": 518.76
+      },
+      "RMS_NORM+MUL": {
+        "calls": 128,
+        "median_us": 500.49
+      },
+      "state_update": {
+        "calls": 4,
+        "median_us": 389.66
+      },
+      "RMS_NORM+SCALE": {
+        "calls": 112,
+        "median_us": 257.56
+      },
+      "CONCAT": {
+        "calls": 112,
+        "median_us": 248.91
+      },
+      "FLASH_ATTN_EXT": {
+        "calls": 15,
+        "median_us": 185.96
+      },
+      "attn_v+attn_q+ssm_alpha+ssm_beta": {
+        "calls": 1,
+        "median_us": 178.47
+      },
+      "SWIGLU+RMS_NORM": {
+        "calls": 56,
+        "median_us": 153.29
+      },
+      "SIGMOID": {
+        "calls": 56,
+        "median_us": 146.94
+      },
+      "REGLU": {
+        "calls": 53,
+        "median_us": 125.5
+      },
+      "SOFTPLUS": {
+        "calls": 56,
+        "median_us": 120.93
+      },
+      "PAD": {
+        "calls": 56,
+        "median_us": 104.46
+      },
+      "SET_ROWS": {
+        "calls": 30,
+        "median_us": 96.9
+      },
+      "attn_gate": {
+        "calls": 1,
+        "median_us": 55.66
+      },
+      "attn_k": {
+        "calls": 1,
+        "median_us": 51.0
+      },
+      "GET_ROWS": {
+        "calls": 2,
+        "median_us": 35.67
+      },
+      "SUB": {
+        "calls": 8,
+        "median_us": 19.92
+      },
+      "SIGMOID+MUL": {
+        "calls": 4,
+        "median_us": 17.41
+      }
+    },
+    "decode_batches": 2,
+    "graph_hits": {},
+    "blk_30_us": 64.0,
+    "blk_18_us": 62.999
+  },
+  "dual": {
+    "samples": 21,
+    "median_batch_us": 54839,
+    "median_gap_us": 88.34,
+    "logical_matrix_bytes": 4952457216,
+    "logical_GB_s": 90.16,
+    "hmx_tagged_us": 0.0,
+    "max_vtcm_bytes": 8368128,
+    "operators": {
+      "attn_v+attn_k+attn_q+ssm_alpha": {
+        "calls": 55,
+        "median_us": 10652.56
+      },
+      "ffn_up": {
+        "calls": 53,
+        "median_us": 10593.95
+      },
+      "ffn_down": {
+        "calls": 53,
+        "median_us": 9473.73
+      },
+      "output": {
+        "calls": 1,
+        "median_us": 3782.29
+      },
+      "ssm_beta+attn_gate": {
+        "calls": 55,
+        "median_us": 3301.29
+      },
+      "ssm_out": {
+        "calls": 56,
+        "median_us": 3129.67
+      },
+      "GATED_DELTA_NET+CPY": {
+        "calls": 56,
+        "median_us": 2636.78
+      },
+      "loop_adapter_down": {
+        "calls": 110,
+        "median_us": 1483.09
+      },
+      "attn_q+attn_v+attn_k": {
+        "calls": 15,
+        "median_us": 1370.59
+      },
+      "loop_adapter_up": {
+        "calls": 110,
+        "median_us": 1246.0
+      },
+      "REPEAT": {
+        "calls": 112,
+        "median_us": 1224.87
+      },
+      "MUL": {
+        "calls": 456,
+        "median_us": 1089.77
+      },
+      "attn_output": {
+        "calls": 15,
+        "median_us": 826.82
+      },
+      "ADD": {
+        "calls": 294,
+        "median_us": 679.17
+      },
+      "SSM_CONV+CONCAT+CPY+SILU": {
+        "calls": 56,
+        "median_us": 520.96
+      },
+      "RMS_NORM+MUL": {
+        "calls": 128,
+        "median_us": 502.62
+      },
+      "state_update": {
+        "calls": 4,
+        "median_us": 381.9
+      },
+      "RMS_NORM+SCALE": {
+        "calls": 112,
+        "median_us": 258.76
+      },
+      "CONCAT": {
+        "calls": 112,
+        "median_us": 250.02
+      },
+      "FLASH_ATTN_EXT": {
+        "calls": 15,
+        "median_us": 184.98
+      },
+      "attn_v+attn_q+ssm_alpha+ssm_beta": {
+        "calls": 1,
+        "median_us": 177.74
+      },
+      "SWIGLU+RMS_NORM": {
+        "calls": 56,
+        "median_us": 153.25
+      },
+      "SIGMOID": {
+        "calls": 56,
+        "median_us": 147.12
+      },
+      "REGLU": {
+        "calls": 53,
+        "median_us": 126.93
+      },
+      "SOFTPLUS": {
+        "calls": 56,
+        "median_us": 121.45
+      },
+      "PAD": {
+        "calls": 56,
+        "median_us": 104.7
+      },
+      "SET_ROWS": {
+        "calls": 30,
+        "median_us": 97.36
+      },
+      "attn_gate": {
+        "calls": 1,
+        "median_us": 56.07
+      },
+      "attn_k": {
+        "calls": 1,
+        "median_us": 50.6
+      },
+      "GET_ROWS": {
+        "calls": 2,
+        "median_us": 36.06
+      },
+      "SUB": {
+        "calls": 8,
+        "median_us": 19.95
+      },
+      "SIGMOID+MUL": {
+        "calls": 4,
+        "median_us": 17.74
+      }
+    },
+    "decode_batches": 2,
+    "graph_hits": {
+      "28": [
+        0,
+        3
+      ],
+      "4": [
+        0,
+        3
+      ],
+      "1": [
+        20,
+        21
+      ]
+    },
+    "blk_30_us": 65.0,
+    "blk_18_us": 61.999
+  },
+  "phases": {
+    "samples": 21,
+    "median_batch_us": 55455,
+    "median_gap_us": 87.08,
+    "logical_matrix_bytes": 4952457216,
+    "logical_GB_s": 89.16,
+    "hmx_tagged_us": 0.0,
+    "max_vtcm_bytes": 8368128,
+    "operators": {
+      "ffn_up": {
+        "calls": 53,
+        "median_us": 10807.95
+      },
+      "attn_v+attn_k+attn_q+ssm_alpha": {
+        "calls": 55,
+        "median_us": 10798.09
+      },
+      "ffn_down": {
+        "calls": 53,
+        "median_us": 9503.53
+      },
+      "output": {
+        "calls": 1,
+        "median_us": 3781.09
+      },
+      "ssm_beta+attn_gate": {
+        "calls": 55,
+        "median_us": 3378.0
+      },
+      "ssm_out": {
+        "calls": 56,
+        "median_us": 3179.26
+      },
+      "GATED_DELTA_NET+CPY": {
+        "calls": 56,
+        "median_us": 2639.85
+      },
+      "loop_adapter_down": {
+        "calls": 110,
+        "median_us": 1489.79
+      },
+      "attn_q+attn_v+attn_k": {
+        "calls": 15,
+        "median_us": 1400.27
+      },
+      "loop_adapter_up": {
+        "calls": 110,
+        "median_us": 1255.81
+      },
+      "REPEAT": {
+        "calls": 112,
+        "median_us": 1225.03
+      },
+      "MUL": {
+        "calls": 456,
+        "median_us": 1093.82
+      },
+      "attn_output": {
+        "calls": 15,
+        "median_us": 847.27
+      },
+      "ADD": {
+        "calls": 294,
+        "median_us": 680.52
+      },
+      "SSM_CONV+CONCAT+CPY+SILU": {
+        "calls": 56,
+        "median_us": 524.05
+      },
+      "RMS_NORM+MUL": {
+        "calls": 128,
+        "median_us": 506.27
+      },
+      "state_update": {
+        "calls": 4,
+        "median_us": 386.26
+      },
+      "RMS_NORM+SCALE": {
+        "calls": 112,
+        "median_us": 259.03
+      },
+      "CONCAT": {
+        "calls": 112,
+        "median_us": 255.09
+      },
+      "FLASH_ATTN_EXT": {
+        "calls": 15,
+        "median_us": 185.26
+      },
+      "attn_v+attn_q+ssm_alpha+ssm_beta": {
+        "calls": 1,
+        "median_us": 178.56
+      },
+      "SWIGLU+RMS_NORM": {
+        "calls": 56,
+        "median_us": 151.64
+      },
+      "SIGMOID": {
+        "calls": 56,
+        "median_us": 143.66
+      },
+      "REGLU": {
+        "calls": 53,
+        "median_us": 125.55
+      },
+      "SOFTPLUS": {
+        "calls": 56,
+        "median_us": 121.03
+      },
+      "PAD": {
+        "calls": 56,
+        "median_us": 104.89
+      },
+      "SET_ROWS": {
+        "calls": 30,
+        "median_us": 99.52
+      },
+      "attn_gate": {
+        "calls": 1,
+        "median_us": 56.19
+      },
+      "attn_k": {
+        "calls": 1,
+        "median_us": 51.09
+      },
+      "GET_ROWS": {
+        "calls": 2,
+        "median_us": 35.33
+      },
+      "SUB": {
+        "calls": 8,
+        "median_us": 19.87
+      },
+      "SIGMOID+MUL": {
+        "calls": 4,
+        "median_us": 18.46
+      }
+    },
+    "decode_batches": 2,
+    "graph_hits": {
+      "28": [
+        2,
+        3
+      ],
+      "4": [
+        2,
+        3
+      ],
+      "1": [
+        20,
+        21
+      ]
+    },
+    "blk_30_us": 63.999,
+    "blk_18_us": 62.0
+  },
+  "fold": {
+    "samples": 21,
+    "median_batch_us": 54164,
+    "median_gap_us": 0.0,
+    "logical_matrix_bytes": 4952457216,
+    "logical_GB_s": 91.43,
+    "hmx_tagged_us": 0.0,
+    "max_vtcm_bytes": 8368128,
+    "operators": {
+      "attn_v+attn_k+attn_q+ssm_alpha": {
+        "calls": 55,
+        "median_us": 10617.24
+      },
+      "ffn_up": {
+        "calls": 53,
+        "median_us": 10609.5
+      },
+      "ffn_down": {
+        "calls": 53,
+        "median_us": 9490.43
+      },
+      "output": {
+        "calls": 1,
+        "median_us": 3848.14
+      },
+      "ssm_beta+attn_gate": {
+        "calls": 55,
+        "median_us": 3280.41
+      },
+      "ssm_out": {
+        "calls": 56,
+        "median_us": 3127.65
+      },
+      "GATED_DELTA_NET+CPY": {
+        "calls": 56,
+        "median_us": 2627.2
+      },
+      "loop_adapter_down": {
+        "calls": 110,
+        "median_us": 1576.86
+      },
+      "attn_q+attn_v+attn_k": {
+        "calls": 15,
+        "median_us": 1381.77
+      },
+      "loop_adapter_up": {
+        "calls": 110,
+        "median_us": 1247.84
+      },
+      "REPEAT": {
+        "calls": 112,
+        "median_us": 1217.73
+      },
+      "attn_output": {
+        "calls": 15,
+        "median_us": 830.09
+      },
+      "MUL": {
+        "calls": 236,
+        "median_us": 574.64
+      },
+      "SSM_CONV+CONCAT+CPY+SILU": {
+        "calls": 56,
+        "median_us": 508.71
+      },
+      "RMS_NORM+MUL+ADD": {
+        "calls": 110,
+        "median_us": 464.54
+      },
+      "ADD": {
+        "calls": 184,
+        "median_us": 406.34
+      },
+      "state_update": {
+        "calls": 4,
+        "median_us": 383.76
+      },
+      "RMS_NORM+SCALE": {
+        "calls": 112,
+        "median_us": 249.85
+      },
+      "CONCAT": {
+        "calls": 112,
+        "median_us": 249.42
+      },
+      "FLASH_ATTN_EXT": {
+        "calls": 15,
+        "median_us": 185.41
+      },
+      "attn_v+attn_q+ssm_alpha+ssm_beta": {
+        "calls": 1,
+        "median_us": 177.65
+      },
+      "SWIGLU+RMS_NORM": {
+        "calls": 56,
+        "median_us": 146.56
+      },
+      "SIGMOID": {
+        "calls": 56,
+        "median_us": 146.39
+      },
+      "REGLU": {
+        "calls": 53,
+        "median_us": 123.07
+      },
+      "SOFTPLUS": {
+        "calls": 56,
+        "median_us": 119.21
+      },
+      "SET_ROWS": {
+        "calls": 30,
+        "median_us": 102.04
+      },
+      "PAD": {
+        "calls": 56,
+        "median_us": 101.79
+      },
+      "RMS_NORM+MUL": {
+        "calls": 18,
+        "median_us": 83.43
+      },
+      "attn_gate": {
+        "calls": 1,
+        "median_us": 54.96
+      },
+      "attn_k": {
+        "calls": 1,
+        "median_us": 50.41
+      },
+      "GET_ROWS": {
+        "calls": 2,
+        "median_us": 29.74
+      },
+      "SUB": {
+        "calls": 8,
+        "median_us": 20.11
+      },
+      "SIGMOID+MUL": {
+        "calls": 4,
+        "median_us": 17.68
+      }
+    },
+    "decode_batches": 1,
+    "graph_hits": {
+      "28": [
+        2,
+        3
+      ],
+      "4": [
+        2,
+        3
+      ],
+      "1": [
+        20,
+        21
+      ]
+    },
+    "blk_30_us": 62.001,
+    "blk_18_us": 61.001
+  }
+}

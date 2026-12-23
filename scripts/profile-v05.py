@@ -8,7 +8,7 @@ import re
 root = Path(".local/v05")
 
 
-def dsp(path):
+def dsp(path, *, expected_batches=2):
     passes = []
     current = None
     for line in path.open(errors="replace"):
@@ -54,11 +54,11 @@ def dsp(path):
         if vtcm:
             peak = max(peak,int(vtcm[1]))
         if op == "MUL_MAT" and args.startswith("output.weight"):
-            if calls["GATED_DELTA_NET+CPY"] != 56 or len(batches)!=2:
+            if calls["GATED_DELTA_NET+CPY"] != 56 or len(batches)!=expected_batches:
                 raise ValueError(calls)
             work = sum(batch[0] for batch in batches)
             rate = sum(batch[1] for batch in batches)/work
-            gap = (batches[1][2]-batches[0][2]-batches[0][1])/rate
+            gap = sum(b[2]-a[2]-a[1] for a,b in zip(batches,batches[1:]))/rate
             passes.append((current,calls,rate,work,gap,sum(weights.values()),hmx,peak))
             current = None
     if len(passes)!=21:

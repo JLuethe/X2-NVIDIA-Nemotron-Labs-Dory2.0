@@ -1,0 +1,406 @@
+{
+  "bf16": {
+    "1": [
+      {
+        "name": "algebra",
+        "answer": "11",
+        "target": "11",
+        "correct": true
+      },
+      {
+        "name": "cpp",
+        "answer": "6",
+        "target": "11",
+        "correct": false
+      },
+      {
+        "name": "order",
+        "answer": "Kim",
+        "target": "Kim",
+        "correct": true
+      },
+      {
+        "name": "python",
+        "answer": "0",
+        "target": "35",
+        "correct": false
+      },
+      {
+        "name": "repair",
+        "answer": "[2:]",
+        "target": "xs[-2:]",
+        "correct": false
+      },
+      {
+        "name": "slice",
+        "answer": "bdf",
+        "target": "bdf",
+        "correct": true
+      },
+      {
+        "name": "stock",
+        "answer": "23",
+        "target": "62",
+        "correct": false
+      },
+      {
+        "name": "tiles",
+        "answer": "12",
+        "target": "9",
+        "correct": false
+      }
+    ],
+    "2": [
+      {
+        "name": "algebra",
+        "answer": "11",
+        "target": "11",
+        "correct": true
+      },
+      {
+        "name": "cpp",
+        "answer": "0",
+        "target": "11",
+        "correct": false
+      },
+      {
+        "name": "order",
+        "answer": "Kim",
+        "target": "Kim",
+        "correct": true
+      },
+      {
+        "name": "python",
+        "answer": "15",
+        "target": "35",
+        "correct": false
+      },
+      {
+        "name": "repair",
+        "answer": "xs[-2:]",
+        "target": "xs[-2:]",
+        "correct": true
+      },
+      {
+        "name": "slice",
+        "answer": "bdf",
+        "target": "bdf",
+        "correct": true
+      },
+      {
+        "name": "stock",
+        "answer": "53",
+        "target": "62",
+        "correct": false
+      },
+      {
+        "name": "tiles",
+        "answer": "10",
+        "target": "9",
+        "correct": false
+      }
+    ],
+    "3": [
+      {
+        "name": "algebra",
+        "answer": "11",
+        "target": "11",
+        "correct": true
+      },
+      {
+        "name": "cpp",
+        "answer": "10",
+        "target": "11",
+        "correct": false
+      },
+      {
+        "name": "order",
+        "answer": "Kim",
+        "target": "Kim",
+        "correct": true
+      },
+      {
+        "name": "python",
+        "answer": "12",
+        "target": "35",
+        "correct": false
+      },
+      {
+        "name": "repair",
+        "answer": "xs[-2:]",
+        "target": "xs[-2:]",
+        "correct": true
+      },
+      {
+        "name": "slice",
+        "answer": "bdf",
+        "target": "bdf",
+        "correct": true
+      },
+      {
+        "name": "stock",
+        "answer": "56",
+        "target": "62",
+        "correct": false
+      },
+      {
+        "name": "tiles",
+        "answer": "10",
+        "target": "9",
+        "correct": false
+      }
+    ],
+    "4": [
+      {
+        "name": "algebra",
+        "answer": "11",
+        "target": "11",
+        "correct": true
+      },
+      {
+        "name": "cpp",
+        "answer": "10",
+        "target": "11",
+        "correct": false
+      },
+      {
+        "name": "order",
+        "answer": "Kim",
+        "target": "Kim",
+        "correct": true
+      },
+      {
+        "name": "python",
+        "answer": "10",
+        "target": "35",
+        "correct": false
+      },
+      {
+        "name": "repair",
+        "answer": "xs[-2:]",
+        "target": "xs[-2:]",
+        "correct": true
+      },
+      {
+        "name": "slice",
+        "answer": "bdf",
+        "target": "bdf",
+        "correct": true
+      },
+      {
+        "name": "stock",
+        "answer": "56",
+        "target": "62",
+        "correct": false
+      },
+      {
+        "name": "tiles",
+        "answer": "10",
+        "target": "9",
+        "correct": false
+      }
+    ]
+  },
+  "mixed": {
+    "1": [
+      {
+        "name": "algebra",
+        "answer": "11",
+        "target": "11",
+        "correct": true
+      },
+      {
+        "name": "cpp",
+        "answer": "6",
+        "target": "11",
+        "correct": false
+      },
+      {
+        "name": "order",
+        "answer": "Kim",
+        "target": "Kim",
+        "correct": true
+      },
+      {
+        "name": "python",
+        "answer": "15",
+        "target": "35",
+        "correct": false
+      },
+      {
+        "name": "repair",
+        "answer": "[2:]",
+        "target": "xs[-2:]",
+        "correct": false
+      },
+      {
+        "name": "slice",
+        "answer": "bdf",
+        "target": "bdf",
+        "correct": true
+      },
+      {
+        "name": "stock",
+        "answer": "23",
+        "target": "62",
+        "correct": false
+      },
+      {
+        "name": "tiles",
+        "answer": "12",
+        "target": "9",
+        "correct": false
+      }
+    ],
+    "2": [
+      {
+        "name": "algebra",
+        "answer": "11",
+        "target": "11",
+        "correct": true
+      },
+      {
+        "name": "cpp",
+        "answer": "0",
+        "target": "11",
+        "correct": false
+      },
+      {
+        "name": "order",
+        "answer": "Kim",
+        "target": "Kim",
+        "correct": true
+      },
+      {
+        "name": "python",
+        "answer": "15",
+        "target": "35",
+        "correct": false
+      },
+      {
+        "name": "repair",
+        "answer": "xs[-2:]",
+        "target": "xs[-2:]",
+        "correct": true
+      },
+      {
+        "name": "slice",
+        "answer": "bdf",
+        "target": "bdf",
+        "correct": true
+      },
+      {
+        "name": "stock",
+        "answer": "56",
+        "target": "62",
+        "correct": false
+      },
+      {
+        "name": "tiles",
+        "answer": "10",
+        "target": "9",
+        "correct": false
+      }
+    ],
+    "3": [
+      {
+        "name": "algebra",
+        "answer": "11",
+        "target": "11",
+        "correct": true
+      },
+      {
+        "name": "cpp",
+        "answer": "11",
+        "target": "11",
+        "correct": true
+      },
+      {
+        "name": "order",
+        "answer": "Kim",
+        "target": "Kim",
+        "correct": true
+      },
+      {
+        "name": "python",
+        "answer": "18",
+        "target": "35",
+        "correct": false
+      },
+      {
+        "name": "repair",
+        "answer": "xs[-2:]",
+        "target": "xs[-2:]",
+        "correct": true
+      },
+      {
+        "name": "slice",
+        "answer": "bdf",
+        "target": "bdf",
+        "correct": true
+      },
+      {
+        "name": "stock",
+        "answer": "65",
+        "target": "62",
+        "correct": false
+      },
+      {
+        "name": "tiles",
+        "answer": "10",
+        "target": "9",
+        "correct": false
+      }
+    ],
+    "4": [
+      {
+        "name": "algebra",
+        "answer": "11",
+        "target": "11",
+        "correct": true
+      },
+      {
+        "name": "cpp",
+        "answer": "10",
+        "target": "11",
+        "correct": false
+      },
+      {
+        "name": "order",
+        "answer": "Kim",
+        "target": "Kim",
+        "correct": true
+      },
+      {
+        "name": "python",
+        "answer": "10",
+        "target": "35",
+        "correct": false
+      },
+      {
+        "name": "repair",
+        "answer": "xs[-2:]",
+        "target": "xs[-2:]",
+        "correct": true
+      },
+      {
+        "name": "slice",
+        "answer": "bdf",
+        "target": "bdf",
+        "correct": true
+      },
+      {
+        "name": "stock",
+        "answer": "56",
+        "target": "62",
+        "correct": false
+      },
+      {
+        "name": "tiles",
+        "answer": "10",
+        "target": "9",
+        "correct": false
+      }
+    ]
+  }
+}
