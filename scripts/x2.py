@@ -22,7 +22,10 @@ parser.add_argument('--quick', action='store_true', help='Short 32 + 8 benchmark
 parser.add_argument('--bench', action='store_true', help='Use fixed 128 prompt and 16 output tokens')
 parser.add_argument('--low-memory', action='store_true',
                     help='Use partial HTP offload when FastRPC cannot allocate the full model')
+parser.add_argument('--prompt-tokens', type=int, choices=[64, 128, 256, 512])
 args = parser.parse_args()
+if args.prompt_tokens is not None and (not args.bench or args.quick or args.micro):
+    parser.error('--prompt-tokens requires --bench without --quick or --micro')
 if args.quick or args.micro:
     args.bench = True
 if args.low_memory and args.device != 'htp':
@@ -72,8 +75,10 @@ cmd = [str(SERVER), '-m', str(model), '--alias', 'dory', '--host', '127.0.0.1',
        '--cache-ram', '0', '--no-context-shift', '--override-kv',
        f'dory2.num_loops=int:{args.loops},dory2.recurrent_kv_cache_mode=str:{cache}', *params]
 if args.draft:
-    if args.loops != 4 or cache != 'per_loop':
-        parser.error('Draft requires a native four-loop per_loop target')
+    if args.loops not in (2, 4) or cache != 'per_loop':
+        parser.error('Draft requires a native two- or four-loop per_loop target')
+    if args.loops == 2 and model.resolve() != (ROOT / '.local/v04/verify2.gguf').resolve():
+        parser.error('Prepare the two-loop verifier with scripts/draft.py --verifier')
     i = cmd.index('--override-kv')
     del cmd[i:i+2]
     cmd.extend(['--spec-type', 'draft-simple', '--spec-draft-model', '.local/v02/draft.gguf',
@@ -95,6 +100,8 @@ if args.serve is not None:
         env['LLAMA_API_KEY'] = os.environ['DORY_API_KEY']
     os.execve(SERVER, cmd, env)
 suffix = 'micro' if args.micro else 'quick' if args.quick else 'bench' if args.bench else str(args.count)
+if args.prompt_tokens:
+    suffix += f'-p{args.prompt_tokens}'
 name = f'{args.device}-k{args.loops}-{suffix}'
 if rect:
     name = htp.name + '-' + name
@@ -139,6 +146,8 @@ with log.open('w') as f:
         logs = log.read_text(errors='replace')
         if not re.search(rf'n_layer\s+= {28 + 24 * args.loops}\b', logs):
             raise RuntimeError('Unexpected layer count')
+        if args.draft and not re.search(r'n_layer\s+= 52\b', logs):
+            raise RuntimeError('Missing one-loop draft model')
         if args.device == 'htp':
             placements = [s for s in logs.splitlines() if 'HTP0' in s and 'model buffer size' in s]
             if not any(float(m) > 0 for line in placements for m in re.findall(
@@ -149,7 +158,9 @@ with log.open('w') as f:
             n_in, n_out, trials = (32, 8, 3) if args.quick else (128, 16, 4)
             if args.micro:
                 n_in, n_out, trials = 4, 2, 1
-            text = ('The weather station records hourly temperature and wind speed. ' * 20)
+            if args.prompt_tokens:
+                n_in = args.prompt_tokens
+            text = ('The weather station records hourly temperature and wind speed. ' * 64)
             tokens = request(url + '/tokenize', {'content': text, 'add_special': True})['tokens'][:n_in]
             result['input'] = tokens
             for i in range(trials):

@@ -1,0 +1,59 @@
+--- a/src/rpcmem_linux.c
++++ b/src/rpcmem_linux.c
+@@ -49,6 +49,8 @@
+ #include "fastrpc_common.h"
+ #include "fastrpc_ioctl.h"
+ #include "rpcmem.h"
++#include <libdrm/msm_drm.h>
++#include <string.h>
+ #include "verify.h"
+ #include "fastrpc_mem.h"
+ 
+@@ -168,25 +170,30 @@
+     }
+     fd = dmabuf.fd;
+   } else {
+-    struct fastrpc_ioctl_alloc_dma_buf buf;
+-
+-    if (size > SIZE_MAX - PAGE_SIZE) {
+-      FARF(ERROR, "Error: size overflow detected, size %zu", size);
+-      goto bail;
+-    }
+-    buf.size = size + PAGE_SIZE;
+-    buf.fd = -1;
+-    buf.flags = 0;
+-
+-    nErr = ioctl(rpcfd, FASTRPC_IOCTL_ALLOC_DMA_BUFF, (unsigned long)&buf);
+-    if (nErr) {
+-      FARF(ERROR,
+-           "Error %d: Unable to allocate memory fastrpc fd %d, heapid %d, size "
+-           "%zu, flags %u",
+-           errno, rpcfd, heapid, size, flags);
++    // On X2 use exportable MSM buffers for internal RPC allocations too.
++    // Preserve the extra guard page in the upstream fallback.
++    if (size > SIZE_MAX - PAGE_SIZE) goto bail;
++    int dev = open("/dev/dri/renderD128", O_RDWR | O_CLOEXEC);
++    if (dev < 0) goto bail;
++    char name[16] = {0};
++    struct drm_version version = {0};
++    version.name = name;
++    version.name_len = sizeof(name) - 1;
++    struct drm_msm_gem_new req = {0};
++    req.size = size + PAGE_SIZE;
++    req.flags = MSM_BO_WC;
++    if (ioctl(dev, DRM_IOCTL_VERSION, &version) < 0 || strcmp(name, "msm") ||
++        ioctl(dev, DRM_IOCTL_MSM_GEM_NEW, &req) < 0) {
++      close(dev);
+       goto bail;
+     }
+-    fd = buf.fd;
++    struct drm_prime_handle prime = {0};
++    prime.handle = req.handle;
++    prime.flags = DRM_CLOEXEC | DRM_RDWR;
++    int rc = ioctl(dev, DRM_IOCTL_PRIME_HANDLE_TO_FD, &prime);
++    close(dev);
++    if (rc < 0) goto bail;
++    fd = prime.fd;
+   }
+   rinfo->buf = mmap(0, size, PROT_READ | PROT_WRITE, MAP_SHARED, fd, 0);
+   if (rinfo->buf == MAP_FAILED) {

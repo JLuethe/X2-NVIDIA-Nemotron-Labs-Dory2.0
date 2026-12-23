@@ -115,3 +115,18 @@ python3 scripts/profile.py
 ## Select v0.2
 
 The [release notes and short benchmark results](results/v02/) describe the eight-row MSM build. With this repository checked out and the prerequisites above in place, run `./install.sh`. It requires Python 3.11 or later, curl, Git, CMake, a C++ compiler, libdrm headers, Podman with amd64 emulation and access to CDSP and MSM. Set `FASTRPC_LIB` for both installation and chat if using an external FastRPC directory. Keep `./chat` for the original preview. The new launcher uses `./dory`.
+
+### X2 FastRPC allocation experiment
+
+When the system DMA heap is unavailable, internal rpcmem requests can still use the FastRPC allocation ioctl even with the large-buffer host patch. On our X2 the module reference count increased by three after each full model launch. [The post-boot trial](results/v04/) found no increase across ten loads after moving these requests to MSM PRIME.
+
+Start with the configured Decision FastRPC working tree described above, including the DSP queue changes, and libdrm headers. Build a private copy with `scripts/build-rpc-prime.sh /path/to/fastrpc-x2`. Run the printed export in the same shell before launching the tests. It selects the experimental library only for that environment. Unset FASTRPC_LIB to restore automatic discovery. This patch assumes an MSM device at /dev/dri/renderD128. It does not reclaim references from past runs.
+
+For a short strict reload on an existing source build with the v0.2 Select control, run the following.
+
+```bash
+DORY_MODEL=.local/v02/mixed/select.gguf DORY_CACHE=per_loop THREADS=4 \
+  HTP_BUILD=rect-eight-dma GGML_HEXAGON_GDN_SELECT=2 DORY_UBATCH=64 \
+  GGML_HEXAGON_MBUF=128M,256M python scripts/cool-run.py timeout -k 2 25 \
+  taskset -c 0-3 python scripts/snapdragon.py --reload rect
+```

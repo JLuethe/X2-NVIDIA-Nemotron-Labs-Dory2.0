@@ -1,0 +1,157 @@
+{
+  "median_us": {
+    "MLP projections": 21586.35,
+    "GDP QKV and alpha": 10796.28,
+    "conditioning": 6159.7,
+    "between batches": 5014.84,
+    "other operators": 4588.4,
+    "GDP state and output": 4149.41,
+    "GDP gates": 3375.29,
+    "GDP output projection": 3073.12,
+    "LM head": 2351.95,
+    "other attention projections": 2217.36,
+    "data movement": 2126.44,
+    "normalization": 849.65,
+    "batch time outside recorded operators": 580.75,
+    "other matrix operations": 380.2,
+    "attention kernel": 263.36
+  },
+  "samples": [
+    {
+      "calls": {
+        "other operators": 1709,
+        "normalization": 296,
+        "GDP QKV and alpha": 56,
+        "GDP gates": 56,
+        "data movement": 578,
+        "GDP state and output": 56,
+        "GDP output projection": 56,
+        "MLP projections": 106,
+        "other attention projections": 30,
+        "attention kernel": 15,
+        "conditioning": 360,
+        "other matrix operations": 4,
+        "LM head": 1
+      },
+      "cost_us": {
+        "other operators": 4611.9,
+        "normalization": 852.05,
+        "GDP QKV and alpha": 10809.32,
+        "GDP gates": 3367.74,
+        "data movement": 2121.78,
+        "GDP state and output": 4162.45,
+        "GDP output projection": 3076.94,
+        "MLP projections": 21573.57,
+        "other attention projections": 2197.49,
+        "attention kernel": 264.58,
+        "conditioning": 6198.56,
+        "other matrix operations": 387.31,
+        "LM head": 2349.13,
+        "batch time outside recorded operators": 582.18,
+        "between batches": 4872.17
+      }
+    },
+    {
+      "calls": {
+        "other operators": 1709,
+        "normalization": 296,
+        "GDP QKV and alpha": 56,
+        "GDP gates": 56,
+        "data movement": 578,
+        "GDP state and output": 56,
+        "GDP output projection": 56,
+        "MLP projections": 106,
+        "other attention projections": 30,
+        "attention kernel": 15,
+        "conditioning": 360,
+        "other matrix operations": 4,
+        "LM head": 1
+      },
+      "cost_us": {
+        "other operators": 4580.58,
+        "normalization": 856.86,
+        "GDP QKV and alpha": 10766.13,
+        "GDP gates": 3382.84,
+        "data movement": 2109.05,
+        "GDP state and output": 4143.44,
+        "GDP output projection": 3119.16,
+        "MLP projections": 21706.34,
+        "other attention projections": 2219.96,
+        "attention kernel": 264.79,
+        "conditioning": 6138.1,
+        "other matrix operations": 379.58,
+        "LM head": 2354.78,
+        "batch time outside recorded operators": 575.39,
+        "between batches": 4850.54
+      }
+    },
+    {
+      "calls": {
+        "other operators": 1709,
+        "normalization": 296,
+        "GDP QKV and alpha": 56,
+        "GDP gates": 56,
+        "data movement": 578,
+        "GDP state and output": 56,
+        "GDP output projection": 56,
+        "MLP projections": 106,
+        "other attention projections": 30,
+        "attention kernel": 15,
+        "conditioning": 360,
+        "other matrix operations": 4,
+        "LM head": 1
+      },
+      "cost_us": {
+        "other operators": 4596.22,
+        "normalization": 846.37,
+        "GDP QKV and alpha": 10787.15,
+        "GDP gates": 3354.2,
+        "data movement": 2131.28,
+        "GDP state and output": 4150.72,
+        "GDP output projection": 3061.33,
+        "MLP projections": 21493.81,
+        "other attention projections": 2223.65,
+        "attention kernel": 262.14,
+        "conditioning": 6168.26,
+        "other matrix operations": 373.32,
+        "LM head": 2370.23,
+        "batch time outside recorded operators": 579.32,
+        "between batches": 5655.13
+      }
+    },
+    {
+      "calls": {
+        "other operators": 1709,
+        "normalization": 296,
+        "GDP QKV and alpha": 56,
+        "GDP gates": 56,
+        "data movement": 578,
+        "GDP state and output": 56,
+        "GDP output projection": 56,
+        "MLP projections": 106,
+        "other attention projections": 30,
+        "attention kernel": 15,
+        "conditioning": 360,
+        "other matrix operations": 4,
+        "LM head": 1
+      },
+      "cost_us": {
+        "other operators": 4578.3,
+        "normalization": 847.25,
+        "GDP QKV and alpha": 10805.42,
+        "GDP gates": 3396.32,
+        "data movement": 2131.1,
+        "GDP state and output": 4148.1,
+        "GDP output projection": 3069.31,
+        "MLP projections": 21599.14,
+        "other attention projections": 2214.77,
+        "attention kernel": 256.0,
+        "conditioning": 6151.15,
+        "other matrix operations": 380.83,
+        "LM head": 2349.13,
+        "batch time outside recorded operators": 588.18,
+        "between batches": 5157.51
+      }
+    }
+  ]
+}

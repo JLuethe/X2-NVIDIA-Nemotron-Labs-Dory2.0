@@ -4,7 +4,7 @@
 
 **[v0.3 CPU preview](results/v03/)** · [2.65 GB Q8 Head and 2.45 GB Compact](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF) · [CPU checks](results/v03/quality.json)
 
-On Linux ARM64, run `./install.sh --cpu --head` followed by `./dory --head 2 --cpu`. For Compact, replace `--head` with `--compact` in both commands. The new files use loop-aware calibration. FastRPC session creation is blocking their Hexagon validation.
+On Linux ARM64, run `./install.sh --cpu --head` followed by `./dory --head 2 --cpu`. For Compact, replace `--head` with `--compact` in both commands. The new files use loop-aware calibration. [Post-reboot X2 checks](results/v04/) passed ten full NPU reloads with v0.2 Select and an experimental FastRPC allocator. The CPU preview package is unchanged.
 
 **[v0.2 Select](results/v02/)** · [2.65 GB GGUF](https://huggingface.co/Jpluethe/NVIDIA-Nemotron-Labs-Dory2.0-4B-Snapdragon-X2-GGUF/resolve/main/Dory2.0-4B-X2-Select-v0.2.gguf) · [Measured performance](results/v02/benchmarks.json)
 

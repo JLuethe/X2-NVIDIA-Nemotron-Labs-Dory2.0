@@ -31,8 +31,12 @@ if (($#==0)); then set -- 1 2 3 4; fi
 for k; do
     [[ $k =~ ^[1234]$ ]] || exit 2
     prev=()
-    for i in 0 5 10 15; do
-        collect .local/v03/head.gguf "$k" "part-$k-$i" "$root/corpus.txt" "$i" 5 128 "${prev[@]}"
+    offsets=(0 5 10 15)
+    if ((k == 4)); then offsets=(0 5 8 11 14); fi
+    for i in "${offsets[@]}"; do
+        chunks=5
+        if ((k == 4 && i >= 5)); then chunks=3; fi
+        collect .local/v03/head.gguf "$k" "part-$k-$i" "$root/corpus.txt" "$i" "$chunks" 128 "${prev[@]}"
         prev=(--in-file "$root/part-$k-$i.gguf")
     done
     cp "${prev[1]}" "$root/im-$k.gguf"
@@ -40,3 +44,6 @@ done
 export DORY_IMATRIX_DIR=$root
 .local/bench-env/bin/python scripts/combine-imatrix.py --baseline > "$root/coverage.json"
 .local/bench-env/bin/python scripts/combine-imatrix.py
+for policy in deep maximum select; do
+    DORY_IMATRIX_POLICY=$policy .local/bench-env/bin/python scripts/combine-imatrix.py
+done

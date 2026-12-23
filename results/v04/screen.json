@@ -1,0 +1,1278 @@
+{
+  "summary": [
+    {
+      "model": "ultra",
+      "cache": "per_loop",
+      "bytes": 3952137120,
+      "correct": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "solved": 6,
+      "median_seconds": 1.17415,
+      "seconds_per_correct": 3.3372,
+      "kv_mib": [
+        96.0,
+        144.0,
+        192.0,
+        240.0
+      ],
+      "rs_mib": [
+        20.21,
+        29.88,
+        39.55,
+        49.22
+      ]
+    },
+    {
+      "model": "q8",
+      "cache": "per_loop",
+      "bytes": 4386247392,
+      "correct": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "solved": 6,
+      "median_seconds": 1.18975,
+      "seconds_per_correct": 3.3983,
+      "kv_mib": [
+        96.0,
+        144.0,
+        192.0,
+        240.0
+      ],
+      "rs_mib": [
+        20.21,
+        29.88,
+        39.55,
+        49.22
+      ]
+    },
+    {
+      "model": "head",
+      "cache": "per_loop",
+      "bytes": 2654008032,
+      "correct": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "solved": 6,
+      "median_seconds": 1.577,
+      "seconds_per_correct": 4.4754,
+      "kv_mib": [
+        96.0,
+        144.0,
+        192.0,
+        240.0
+      ],
+      "rs_mib": [
+        20.21,
+        29.88,
+        39.55,
+        49.22
+      ]
+    },
+    {
+      "model": "head",
+      "cache": "last_loop",
+      "bytes": 2654008032,
+      "correct": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "solved": 6,
+      "median_seconds": 1.5952000000000002,
+      "seconds_per_correct": 4.4979,
+      "kv_mib": [
+        96.0,
+        96.0,
+        96.0,
+        96.0
+      ],
+      "rs_mib": [
+        20.21,
+        29.88,
+        39.55,
+        49.22
+      ]
+    },
+    {
+      "model": "quality",
+      "cache": "per_loop",
+      "bytes": 3142247328,
+      "correct": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "solved": 6,
+      "median_seconds": 2.9418499999999996,
+      "seconds_per_correct": 7.4257,
+      "kv_mib": [
+        96.0,
+        144.0,
+        192.0,
+        240.0
+      ],
+      "rs_mib": [
+        20.21,
+        29.88,
+        39.55,
+        49.22
+      ]
+    },
+    {
+      "model": "balanced",
+      "cache": "per_loop",
+      "bytes": 2835993504,
+      "correct": [
+        0,
+        2,
+        2,
+        2
+      ],
+      "solved": 6,
+      "median_seconds": 3.27285,
+      "seconds_per_correct": 9.2188,
+      "kv_mib": [
+        96.0,
+        144.0,
+        192.0,
+        240.0
+      ],
+      "rs_mib": [
+        20.21,
+        29.88,
+        39.55,
+        49.22
+      ]
+    }
+  ],
+  "runs": {
+    "balanced/per_loop": [
+      {
+        "model": "balanced",
+        "bytes": 2835993504,
+        "k": 1,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snapdragon",
+            "correct": false,
+            "seconds": 2.3043,
+            "prompt_ms": 2019.565,
+            "decode_ms": 282.145
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "68",
+            "correct": false,
+            "seconds": 2.1617,
+            "prompt_ms": 2017.197,
+            "decode_ms": 141.915
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "13",
+            "correct": false,
+            "seconds": 2.4296,
+            "prompt_ms": 2285.324,
+            "decode_ms": 141.865
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Mia",
+            "correct": false,
+            "seconds": 1.8807,
+            "prompt_ms": 1736.393,
+            "decode_ms": 141.756
+          }
+        ],
+        "KV": 96.0,
+        "RS": 20.21
+      },
+      {
+        "model": "balanced",
+        "bytes": 2835993504,
+        "k": 2,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 2.8744,
+            "prompt_ms": 2687.172,
+            "decode_ms": 184.122
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 2.8627,
+            "prompt_ms": 2675.505,
+            "decode_ms": 184.681
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "15",
+            "correct": false,
+            "seconds": 3.2447,
+            "prompt_ms": 3057.584,
+            "decode_ms": 184.639
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 2.4019,
+            "prompt_ms": 2306.519,
+            "decode_ms": 92.985
+          }
+        ],
+        "KV": 144.0,
+        "RS": 29.88
+      },
+      {
+        "model": "balanced",
+        "bytes": 2835993504,
+        "k": 3,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 3.9441,
+            "prompt_ms": 3686.458,
+            "decode_ms": 254.825
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 3.9283,
+            "prompt_ms": 3669.659,
+            "decode_ms": 256.1
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "25",
+            "correct": false,
+            "seconds": 4.4569,
+            "prompt_ms": 4198.884,
+            "decode_ms": 255.491
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 3.301,
+            "prompt_ms": 3169.68,
+            "decode_ms": 128.795
+          }
+        ],
+        "KV": 192.0,
+        "RS": 39.55
+      },
+      {
+        "model": "balanced",
+        "bytes": 2835993504,
+        "k": 4,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 4.9263,
+            "prompt_ms": 4608.162,
+            "decode_ms": 315.752
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 4.9052,
+            "prompt_ms": 4585.518,
+            "decode_ms": 317.15
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "25",
+            "correct": false,
+            "seconds": 5.5715,
+            "prompt_ms": 5251.424,
+            "decode_ms": 317.483
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 4.1193,
+            "prompt_ms": 3957.078,
+            "decode_ms": 159.617
+          }
+        ],
+        "KV": 240.0,
+        "RS": 49.22
+      }
+    ],
+    "head/last_loop": [
+      {
+        "model": "head",
+        "bytes": 2654008032,
+        "k": 1,
+        "cache": "last_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snapdragon",
+            "correct": false,
+            "seconds": 1.1336,
+            "prompt_ms": 936.711,
+            "decode_ms": 194.064
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "68",
+            "correct": false,
+            "seconds": 0.9477,
+            "prompt_ms": 847.36,
+            "decode_ms": 97.795
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "13",
+            "correct": false,
+            "seconds": 1.1121,
+            "prompt_ms": 1012.035,
+            "decode_ms": 97.397
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Ali",
+            "correct": false,
+            "seconds": 0.7847,
+            "prompt_ms": 732.953,
+            "decode_ms": 49.208
+          }
+        ],
+        "KV": 96.0,
+        "RS": 20.21
+      },
+      {
+        "model": "head",
+        "bytes": 2654008032,
+        "k": 2,
+        "cache": "last_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 1.5237,
+            "prompt_ms": 1383.345,
+            "decode_ms": 137.648
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.3784,
+            "prompt_ms": 1238.208,
+            "decode_ms": 137.678
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "15",
+            "correct": false,
+            "seconds": 1.6329,
+            "prompt_ms": 1492.322,
+            "decode_ms": 138.001
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.1426,
+            "prompt_ms": 1070.532,
+            "decode_ms": 69.505
+          }
+        ],
+        "KV": 96.0,
+        "RS": 29.88
+      },
+      {
+        "model": "head",
+        "bytes": 2654008032,
+        "k": 3,
+        "cache": "last_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 2.0634,
+            "prompt_ms": 1880.654,
+            "decode_ms": 179.489
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.8687,
+            "prompt_ms": 1686.833,
+            "decode_ms": 179.387
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "15",
+            "correct": false,
+            "seconds": 2.2309,
+            "prompt_ms": 2047.446,
+            "decode_ms": 180.842
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.5575,
+            "prompt_ms": 1464.026,
+            "decode_ms": 90.987
+          }
+        ],
+        "KV": 96.0,
+        "RS": 39.55
+      },
+      {
+        "model": "head",
+        "bytes": 2654008032,
+        "k": 4,
+        "cache": "last_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 2.5752,
+            "prompt_ms": 2351.877,
+            "decode_ms": 220.931
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 2.3299,
+            "prompt_ms": 2106.477,
+            "decode_ms": 220.863
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "15",
+            "correct": false,
+            "seconds": 2.7697,
+            "prompt_ms": 2546.301,
+            "decode_ms": 220.881
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.9365,
+            "prompt_ms": 1822.663,
+            "decode_ms": 111.311
+          }
+        ],
+        "KV": 96.0,
+        "RS": 49.22
+      }
+    ],
+    "head/per_loop": [
+      {
+        "model": "head",
+        "bytes": 2654008032,
+        "k": 1,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snapdragon",
+            "correct": false,
+            "seconds": 1.1339,
+            "prompt_ms": 937.401,
+            "decode_ms": 193.511
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "68",
+            "correct": false,
+            "seconds": 0.9474,
+            "prompt_ms": 847.545,
+            "decode_ms": 97.202
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "13",
+            "correct": false,
+            "seconds": 1.1125,
+            "prompt_ms": 1012.608,
+            "decode_ms": 97.349
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Ali",
+            "correct": false,
+            "seconds": 0.7842,
+            "prompt_ms": 732.609,
+            "decode_ms": 49.062
+          }
+        ],
+        "KV": 96.0,
+        "RS": 20.21
+      },
+      {
+        "model": "head",
+        "bytes": 2654008032,
+        "k": 2,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 1.5215,
+            "prompt_ms": 1381.239,
+            "decode_ms": 137.699
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.3788,
+            "prompt_ms": 1238.843,
+            "decode_ms": 137.308
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "13",
+            "correct": false,
+            "seconds": 1.6325,
+            "prompt_ms": 1492.429,
+            "decode_ms": 137.508
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.1422,
+            "prompt_ms": 1070.26,
+            "decode_ms": 69.317
+          }
+        ],
+        "KV": 144.0,
+        "RS": 29.88
+      },
+      {
+        "model": "head",
+        "bytes": 2654008032,
+        "k": 3,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 2.0262,
+            "prompt_ms": 1845.636,
+            "decode_ms": 178.131
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.8307,
+            "prompt_ms": 1649.583,
+            "decode_ms": 178.537
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "15",
+            "correct": false,
+            "seconds": 2.1756,
+            "prompt_ms": 1994.55,
+            "decode_ms": 178.43
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.5197,
+            "prompt_ms": 1426.975,
+            "decode_ms": 90.144
+          }
+        ],
+        "KV": 192.0,
+        "RS": 39.55
+      },
+      {
+        "model": "head",
+        "bytes": 2654008032,
+        "k": 4,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 2.5831,
+            "prompt_ms": 2358.058,
+            "decode_ms": 222.681
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 2.3346,
+            "prompt_ms": 2111.237,
+            "decode_ms": 220.762
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "15",
+            "correct": false,
+            "seconds": 2.7857,
+            "prompt_ms": 2561.047,
+            "decode_ms": 222.143
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.9441,
+            "prompt_ms": 1829.486,
+            "decode_ms": 112.076
+          }
+        ],
+        "KV": 240.0,
+        "RS": 49.22
+      }
+    ],
+    "q8/per_loop": [
+      {
+        "model": "q8",
+        "bytes": 4386247392,
+        "k": 1,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snapdragon",
+            "correct": false,
+            "seconds": 0.885,
+            "prompt_ms": 634.665,
+            "decode_ms": 247.392
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "68",
+            "correct": false,
+            "seconds": 0.7754,
+            "prompt_ms": 649.018,
+            "decode_ms": 123.939
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "13",
+            "correct": false,
+            "seconds": 0.8252,
+            "prompt_ms": 698.758,
+            "decode_ms": 124.031
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Mia",
+            "correct": false,
+            "seconds": 0.6674,
+            "prompt_ms": 541.035,
+            "decode_ms": 123.879
+          }
+        ],
+        "KV": 96.0,
+        "RS": 20.21
+      },
+      {
+        "model": "q8",
+        "bytes": 4386247392,
+        "k": 2,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 1.1005,
+            "prompt_ms": 923.796,
+            "decode_ms": 174.364
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.1223,
+            "prompt_ms": 945.426,
+            "decode_ms": 174.265
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "15",
+            "correct": false,
+            "seconds": 1.1937,
+            "prompt_ms": 1016.837,
+            "decode_ms": 174.325
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 0.8779,
+            "prompt_ms": 787.561,
+            "decode_ms": 87.739
+          }
+        ],
+        "KV": 144.0,
+        "RS": 29.88
+      },
+      {
+        "model": "q8",
+        "bytes": 4386247392,
+        "k": 3,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 1.4774,
+            "prompt_ms": 1247.761,
+            "decode_ms": 226.713
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.5085,
+            "prompt_ms": 1279.022,
+            "decode_ms": 226.909
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "25",
+            "correct": false,
+            "seconds": 1.6059,
+            "prompt_ms": 1376.502,
+            "decode_ms": 226.86
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.1858,
+            "prompt_ms": 1069.005,
+            "decode_ms": 114.212
+          }
+        ],
+        "KV": 192.0,
+        "RS": 39.55
+      },
+      {
+        "model": "q8",
+        "bytes": 4386247392,
+        "k": 4,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 1.8257,
+            "prompt_ms": 1544.352,
+            "decode_ms": 278.698
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.8653,
+            "prompt_ms": 1583.912,
+            "decode_ms": 278.766
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "25",
+            "correct": false,
+            "seconds": 2.0007,
+            "prompt_ms": 1717.733,
+            "decode_ms": 280.388
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.4731,
+            "prompt_ms": 1329.412,
+            "decode_ms": 141.019
+          }
+        ],
+        "KV": 240.0,
+        "RS": 49.22
+      }
+    ],
+    "quality/per_loop": [
+      {
+        "model": "quality",
+        "bytes": 3142247328,
+        "k": 1,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snapdragon",
+            "correct": false,
+            "seconds": 1.8351,
+            "prompt_ms": 1534.859,
+            "decode_ms": 297.544
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "68",
+            "correct": false,
+            "seconds": 1.7585,
+            "prompt_ms": 1607.04,
+            "decode_ms": 149.053
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "13",
+            "correct": false,
+            "seconds": 1.9025,
+            "prompt_ms": 1750.925,
+            "decode_ms": 149.087
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Mia",
+            "correct": false,
+            "seconds": 1.5091,
+            "prompt_ms": 1357.458,
+            "decode_ms": 149.214
+          }
+        ],
+        "KV": 96.0,
+        "RS": 20.21
+      },
+      {
+        "model": "quality",
+        "bytes": 3142247328,
+        "k": 2,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 2.8768,
+            "prompt_ms": 2631.303,
+            "decode_ms": 239.647
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 3.0812,
+            "prompt_ms": 2787.465,
+            "decode_ms": 290.96
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "15",
+            "correct": false,
+            "seconds": 2.6585,
+            "prompt_ms": 2453.575,
+            "decode_ms": 202.412
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.879,
+            "prompt_ms": 1774.655,
+            "decode_ms": 101.837
+          }
+        ],
+        "KV": 144.0,
+        "RS": 29.88
+      },
+      {
+        "model": "quality",
+        "bytes": 3142247328,
+        "k": 3,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 3.0069,
+            "prompt_ms": 2734.389,
+            "decode_ms": 269.457
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 3.1299,
+            "prompt_ms": 2857.343,
+            "decode_ms": 269.883
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "25",
+            "correct": false,
+            "seconds": 3.3867,
+            "prompt_ms": 3114.323,
+            "decode_ms": 269.829
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 2.5497,
+            "prompt_ms": 2411.369,
+            "decode_ms": 135.655
+          }
+        ],
+        "KV": 192.0,
+        "RS": 39.55
+      },
+      {
+        "model": "quality",
+        "bytes": 3142247328,
+        "k": 4,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 3.73,
+            "prompt_ms": 3394.276,
+            "decode_ms": 333.127
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 3.885,
+            "prompt_ms": 3549.823,
+            "decode_ms": 332.7
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "25",
+            "correct": false,
+            "seconds": 4.2031,
+            "prompt_ms": 3867.536,
+            "decode_ms": 332.984
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 3.1623,
+            "prompt_ms": 2992.196,
+            "decode_ms": 167.559
+          }
+        ],
+        "KV": 240.0,
+        "RS": 49.22
+      }
+    ],
+    "ultra/per_loop": [
+      {
+        "model": "ultra",
+        "bytes": 3952137120,
+        "k": 1,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snapdragon",
+            "correct": false,
+            "seconds": 0.8564,
+            "prompt_ms": 631.377,
+            "decode_ms": 222.194
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "68",
+            "correct": false,
+            "seconds": 0.7555,
+            "prompt_ms": 641.66,
+            "decode_ms": 111.363
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "13",
+            "correct": false,
+            "seconds": 0.8055,
+            "prompt_ms": 691.64,
+            "decode_ms": 111.375
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Mia",
+            "correct": false,
+            "seconds": 0.655,
+            "prompt_ms": 540.856,
+            "decode_ms": 111.693
+          }
+        ],
+        "KV": 96.0,
+        "RS": 20.21
+      },
+      {
+        "model": "ultra",
+        "bytes": 3952137120,
+        "k": 2,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 1.0819,
+            "prompt_ms": 921.062,
+            "decode_ms": 158.294
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.0982,
+            "prompt_ms": 936.932,
+            "decode_ms": 158.692
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "13",
+            "correct": false,
+            "seconds": 1.1718,
+            "prompt_ms": 1010.647,
+            "decode_ms": 158.578
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 0.8707,
+            "prompt_ms": 788.333,
+            "decode_ms": 79.8
+          }
+        ],
+        "KV": 144.0,
+        "RS": 29.88
+      },
+      {
+        "model": "ultra",
+        "bytes": 3952137120,
+        "k": 3,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 1.4551,
+            "prompt_ms": 1245.572,
+            "decode_ms": 206.722
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.4797,
+            "prompt_ms": 1270.055,
+            "decode_ms": 206.963
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "25",
+            "correct": false,
+            "seconds": 1.5788,
+            "prompt_ms": 1369.475,
+            "decode_ms": 206.777
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.1765,
+            "prompt_ms": 1069.948,
+            "decode_ms": 104.047
+          }
+        ],
+        "KV": 192.0,
+        "RS": 39.55
+      },
+      {
+        "model": "ultra",
+        "bytes": 3952137120,
+        "k": 4,
+        "cache": "per_loop",
+        "rows": [
+          {
+            "case": "slice",
+            "target": "snap",
+            "answer": "snap",
+            "correct": true,
+            "seconds": 1.81,
+            "prompt_ms": 1552.693,
+            "decode_ms": 254.75
+          },
+          {
+            "case": "math",
+            "target": "59",
+            "answer": "65",
+            "correct": false,
+            "seconds": 1.8255,
+            "prompt_ms": 1569.765,
+            "decode_ms": 253.094
+          },
+          {
+            "case": "loop",
+            "target": "41",
+            "answer": "25",
+            "correct": false,
+            "seconds": 1.9494,
+            "prompt_ms": 1693.479,
+            "decode_ms": 253.354
+          },
+          {
+            "case": "order",
+            "target": "Sol",
+            "answer": "Sol",
+            "correct": true,
+            "seconds": 1.4532,
+            "prompt_ms": 1323.175,
+            "decode_ms": 127.493
+          }
+        ],
+        "KV": 240.0,
+        "RS": 49.22
+      }
+    ]
+  }
+}

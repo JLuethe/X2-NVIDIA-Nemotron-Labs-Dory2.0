@@ -34,11 +34,13 @@ run_check() {
     python scripts/cool-run.py timeout -k 2 45 taskset -c 0-3 python scripts/snapdragon.py "$@"
 }
 # Benchmark mode never falls back. Keep stdout even if a later cycle fails.
-if ! run_check --reload rect --cycles 10 > "$root/reloads.jsonl"; then
-    python scripts/snapdragon.py > "$root/after.json"
-    echo 'Strict reload failed. Inspect .local/v04/reload/rect.'
-    exit 1
-fi
+for batch in {1..5}; do
+    if ! run_check --reload rect --cycles 2; then
+        python scripts/snapdragon.py > "$root/after.json"
+        echo 'Strict reload failed. Inspect .local/v04/reload/rect.' >&2
+        exit 1
+    fi
+done > "$root/reloads.jsonl"
 run_check --reload hybrid > "$root/hybrid.jsonl"
 for mbuf in 64M,128M 256M,512M; do
     GGML_HEXAGON_MBUF=$mbuf run_check --reload rect > "$root/buffer-$mbuf.jsonl"
