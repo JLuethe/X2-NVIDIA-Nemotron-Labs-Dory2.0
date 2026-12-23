@@ -30,9 +30,9 @@ parser.add_argument("--partial", action="store_true", help="Report only complete
 partial = parser.parse_args().partial
 runs = {}
 profiles = {}
-for group in ("control","pack4","direct","static","dual","phases","fold","pipeline","hmxdecode"):
+for group in ("control","pack4","direct","static","dual","phases","fold","pipeline","hmxdecode","decay"):
     runs[group] = {}
-    for k in ([4] if group in ("pipeline","hmxdecode") else range(1,5)):
+    for k in ([4] if group in ("pipeline","hmxdecode","decay") else range(1,5)):
         if partial and not list((root/group).glob(f"*-k{k}-quick-*.json")):
             print("missing",group,k)
             continue

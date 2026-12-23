@@ -78,7 +78,7 @@
       "max_output_error": "5.48288767e-06",
       "max_state_error": "8.51216095e-05",
       "kernel": "hmx-padded-scalar",
-      "us": 51
+      "us": 55
     },
     {
       "group": "rounding",
@@ -91,7 +91,7 @@
       "max_output_error": "2.07814758e-05",
       "max_state_error": "0.00012129374",
       "kernel": "hmx-padded-scalar",
-      "us": 49
+      "us": 50
     },
     {
       "group": "rounding",
@@ -104,7 +104,7 @@
       "max_output_error": "1.70208279e-05",
       "max_state_error": "0.000151261796",
       "kernel": "hmx-padded-scalar",
-      "us": 47
+      "us": 53
     },
     {
       "group": "rounding",
@@ -117,7 +117,7 @@
       "max_output_error": "1.47455106e-05",
       "max_state_error": "0.00012581934",
       "kernel": "hmx-padded-scalar",
-      "us": 50
+      "us": 54
     },
     {
       "group": "rounding",
@@ -130,7 +130,7 @@
       "max_output_error": "2.63379119e-05",
       "max_state_error": "0.0002151427",
       "kernel": "hmx-padded-scalar",
-      "us": 377
+      "us": 385
     }
   ]
 }

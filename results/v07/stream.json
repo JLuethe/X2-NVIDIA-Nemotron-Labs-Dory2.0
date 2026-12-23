@@ -37,6 +37,82 @@
       "target": "46"
     }
   ],
+  "static": [
+    {
+      "ms": 592.68,
+      "turns": 1,
+      "answer": "40",
+      "target": "40"
+    },
+    {
+      "ms": 594.14,
+      "turns": 1,
+      "answer": "41",
+      "target": "41"
+    },
+    {
+      "ms": 595.82,
+      "turns": 1,
+      "answer": "42",
+      "target": "42"
+    },
+    {
+      "ms": 591.3,
+      "turns": 1,
+      "answer": "43",
+      "target": "43"
+    },
+    {
+      "ms": 824.69,
+      "turns": 3,
+      "answer": "45",
+      "target": "45"
+    },
+    {
+      "ms": 823.09,
+      "turns": 3,
+      "answer": "46",
+      "target": "46"
+    }
+  ],
+  "dual": [
+    {
+      "ms": 589.79,
+      "turns": 1,
+      "answer": "40",
+      "target": "40"
+    },
+    {
+      "ms": 589.91,
+      "turns": 1,
+      "answer": "41",
+      "target": "41"
+    },
+    {
+      "ms": 591.21,
+      "turns": 1,
+      "answer": "42",
+      "target": "42"
+    },
+    {
+      "ms": 587.86,
+      "turns": 1,
+      "answer": "43",
+      "target": "43"
+    },
+    {
+      "ms": 817.22,
+      "turns": 3,
+      "answer": "45",
+      "target": "45"
+    },
+    {
+      "ms": 817.34,
+      "turns": 3,
+      "answer": "46",
+      "target": "46"
+    }
+  ],
   "phases": [
     {
       "ms": 608.51,
@@ -70,6 +146,44 @@
     },
     {
       "ms": 821.38,
+      "turns": 3,
+      "answer": "46",
+      "target": "46"
+    }
+  ],
+  "fold": [
+    {
+      "ms": 595.9,
+      "turns": 1,
+      "answer": "40",
+      "target": "40"
+    },
+    {
+      "ms": 582.7,
+      "turns": 1,
+      "answer": "41",
+      "target": "41"
+    },
+    {
+      "ms": 583.16,
+      "turns": 1,
+      "answer": "42",
+      "target": "42"
+    },
+    {
+      "ms": 582.96,
+      "turns": 1,
+      "answer": "43",
+      "target": "43"
+    },
+    {
+      "ms": 809.95,
+      "turns": 3,
+      "answer": "45",
+      "target": "45"
+    },
+    {
+      "ms": 809.56,
       "turns": 3,
       "answer": "46",
       "target": "46"

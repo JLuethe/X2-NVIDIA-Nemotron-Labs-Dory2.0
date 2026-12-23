@@ -35,7 +35,24 @@
     "4": {
       "max_output_error": 0.000158691591,
       "max_state_error": 0.00120447725
+    },
+    "5": {
+      "max_output_error": 0.000158691591,
+      "max_state_error": 0.00120447725
     }
   },
-  "decay": {}
+  "decay": {
+    "3": {
+      "max_output_error": 6.46798262e-05,
+      "max_state_error": 0.000436501178
+    },
+    "4": {
+      "max_output_error": 6.46798262e-05,
+      "max_state_error": 0.000436501178
+    },
+    "5": {
+      "max_output_error": 6.46798262e-05,
+      "max_state_error": 0.000436501178
+    }
+  }
 }

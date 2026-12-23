@@ -103,9 +103,9 @@
 +        HVX_Vector decay = hvx_vec_f32_to_f16(hvx_vec_exp_f32(d0), hvx_vec_exp_f32(d1));
 +        HVX_VectorPred lt = Q6_Q_vsetq2_R(2 * t);
 +        HVX_VectorPred le = t == 63 ? Q6_Q_vcmp_eq_VhVh(zero, zero) : Q6_Q_vsetq2_R(2 * (t+1));
-+        HVX_Vector m = Q6_V_vand_QV(lt, decay);
++        HVX_Vector m = t == 0 ? zero : Q6_V_vand_QV(lt, decay);
 +        hvx_vmem(head->decay_m + t * 64) = m;
-+        hvx_vmem(head->decay_a + t * 64) = Q6_V_vmux_QVV(Q6_Q_and_QQn(le, lt), one, m);
++        hvx_vmem(head->decay_a + t * 64) = t == 0 ? Q6_V_vand_QV(le, one) : Q6_V_vmux_QVV(Q6_Q_and_QQn(le, lt), one, m);
      }
  
      htp_trace_event_stop(tr, HTP_TRACE_EVT_HVX_GDN_PREP, info);

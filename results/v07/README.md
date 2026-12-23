@@ -1,6 +1,6 @@
 # Snapdragon X2 experiments after v0.6
 
-**Keep the existing preview and Select Q5/Q6 weights.** The most promising change was reusing three graphs on a warm server. Four-head packing worked inside Dory. The short runs provide little evidence of faster generation. FastRPC stopped accepting sessions during testing, so this is an interim report.
+**Keep the existing preview and Select Q5/Q6 weights.** The most promising change was reusing three graphs on a warm server. Four-head packing worked inside Dory. The short runs provide little evidence of faster generation. After rebooting and restoring device permissions, the full model loaded again and the interrupted tests completed.
 
 ## What changed on the X2
 
@@ -14,7 +14,7 @@ The control is the v0.5 views graph, Select Q5/Q6, per-loop cache, HMX selector 
 | Resident table | 29.39 | 22.61 | 17.91 | 14.63 |
 | Two graphs | 29.72 | 22.91 | 18.07 | 14.84 |
 | Three graphs | 29.57 | 22.79 | 18.46 | 14.72 |
-| Folded normalization and adapter gate | 29.90 | — | — | 14.69 |
+| Folded normalization and adapter gate | 29.90 | 23.24 | 18.43 | 14.69 |
 
 [Raw prompt and generation rates](speed.json) · [DSP profiles](profile.json) · [Streaming responses](stream.json)
 
@@ -22,9 +22,9 @@ The control is the v0.5 views graph, Select Q5/Q6, per-loop cache, HMX selector 
 
 The model now owns one immutable conditioning table on HTP0 in the experimental static graph. The four-loop log shows one 4,376,576-byte upload. The dual graph keeps separate schedulers for prefill and generation. The prompt splits into 28 prefix tokens and four final tokens, so the two shapes continuously displaced each other. A third scheduler for the output-producing tail fixed that. Across three requests, prefill reuse went from 0/6 to 4/6. Both versions reused 20/21 decode graphs. Extra schedulers cost memory and the code targets one sequence.
 
-At four loops, prompt processing rose from 76.92 to 78.96 tokens/s with three graphs. A separate streaming test measured time from sending the request until the first nonempty text delta. After warmup, median latency for three short arithmetic questions fell from 598.70 to 590.52 ms. The mean for two follow-ups fell from 833.18 to 822.51 ms. All six answers including warmup matched in each worker. The client sent the full conversation on each request with prompt caching disabled. This excludes server startup.
+At four loops, prompt processing rose from 76.92 to 78.96 tokens/s with three graphs. A separate streaming test measured time from sending the request until the first nonempty text delta. After warmup, median latency for three short arithmetic questions fell from 598.70 to 590.52 ms. The mean for two follow-ups fell from 833.18 to 822.51 ms. All six answers including warmup matched in each worker. The client sent the full conversation on each request with prompt caching disabled. This excludes server startup. After reboot the static, dual and folded variants measured 594.14, 589.91 and 582.96 ms respectively on the same three questions. All 30 responses across five variants matched their targets. Measurements from different boots may reflect different device conditions.
 
-Folding the RMS weight into the conditioning scale and applying the adapter gate inside the down projection reduced four-loop decode from two DSP batches to one on each of 21 profiled tokens. It still needed a separate adapter up projection. The single-batch graph did not show a clear generation gain.
+Folding the RMS weight into the conditioning scale and applying the adapter gate inside the down projection reduced four-loop decode from two DSP batches to one on each of 21 profiled tokens. It still needed a separate adapter up projection. The single-batch graph did not show a clear four-loop generation gain. The two- and three-loop folded samples were collected after reboot. The experimental scheduler reported compute buffer size warnings on teardown, so allocator accounting still needs checking.
 
 ### Matrix-vector kernels
 
@@ -44,7 +44,7 @@ There were 84 measurements per selected tensor and 21 decode passes for the per-
 
 The [four-head patch](../../kernels/pack4.patch) groups adjacent heads for both state-key and state-query products in the running HMX path. It computes independent diagonal tiles and handles leftover heads individually. All 177 error reports across selectors 3, 4 and 5 matched the original reports byte for byte. Peak absolute output and state errors were 0.000159 and 0.001204. This preserves the original HMX accuracy limitation.
 
-The [pipeline experiment](../../kernels/pipeline.patch) schedules the state-key product alongside HVX preparation, caps single-row matrix prefetch at two buffers and allows padded HMX for three recurrent steps under selector 3. Selectors 3 and 4 completed 59 operator cases each. For one 96-head, three-step decode case, padded HMX took 377 µs versus 62 µs for HVX. Maximum state error rose from 3.36e-8 to 2.15e-4. The paths use different intermediate precision. Keep HVX for decode. This isolated comparison cannot establish end-to-end DMA or overlap gains.
+The [pipeline experiment](../../kernels/pipeline.patch) schedules the state-key product alongside HVX preparation, caps single-row matrix prefetch at two buffers and allows padded HMX for three recurrent steps under selector 3. All three selectors completed 59 operator cases each. For one 96-head, three-step decode case, padded HMX took 385 µs on the rerun (377 µs originally) versus 62 µs for HVX. Maximum state error rose from 3.36e-8 to 2.15e-4. The paths use different intermediate precision. Keep HVX for decode. In the post-reboot four-loop benchmark, the pipeline with HVX decode averaged 14.68 tokens/s. Switching to HMX decode dropped that to 11.70 tokens/s. The separate FP32 decay build averaged 14.68 tokens/s. All three matched the eight control token IDs. The pipeline changes showed no clear gain over the earlier 14.67 control. The effect of DMA alone remains unmeasured.
 
 [Three-step measurements](three-steps.json) · [Maximum errors](errors.json)
 
@@ -52,7 +52,11 @@ The [pipeline experiment](../../kernels/pipeline.patch) schedules the state-key 
 
 The two-loop folded run failed mapping a 2 MiB buffer with error 0x1a. The pipeline selector 5 checker timed out opening a session. A fresh control checker traced two successful allocation calls followed by FASTRPC_IOCTL_INIT_CREATE returning errno 28 (ENOSPC) before loading weights. The CDSP reported running with no visible owner after cleanup and 27 driver references. The trace does not establish the cause. There is no evidence yet that the folded graph triggered the persistent failure.
 
-The FP32 decay experiment compiled but could not open a session. Its accuracy is unknown. Also pending are folded runs at two and three loops, the remaining streaming tests and pipeline end-to-end runs. Empty result groups mean unavailable measurements.
+After reboot and restoring device access, the one-loop smoke test placed 53/53 layers on HTP0, returned 42 for 17 + 25 and released its session. Driver references were zero before and after that test. This confirms recovery on this boot. The underlying failure could recur.
+
+### Decay precision
+
+The first FP32 decay build failed at eight steps with an output error of 0.0246. Explicitly zeroing the first strictly lower-triangular row and setting its diagonal to one fixed the failure. The revised kernel keeps prefix sums, differences and exponentials in FP32 before storing the FP16 decay tile. It passed the existing 0.01 HMX screening threshold on 59 cases per selector, 177 checks total. Peak absolute output error fell from 0.00015869 to 0.00006468 (59%). Peak state error fell from 0.00120448 to 0.00043650 (64%), still above the 0.0001 HVX tolerance. This improvement concerns the operator tests and does not establish better model answers.
 
 ## Model quality
 
